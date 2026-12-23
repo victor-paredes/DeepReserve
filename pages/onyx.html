@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Onyx geography &amp; science — Deep Reserve</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-page="pages/onyx.html" data-chapter="">
+  <header>
+    <div class="brand">DEEP RESERVE<small>GAME OVERVIEW · ONYX CAMPAIGN</small></div>
+    <button type="button" id="mobileNav" aria-controls="side" aria-expanded="true">Navigation</button>
+    <div class="toolbar">
+      <span id="saveStatus" role="status"></span>
+      <button type="button" id="editPage">Edit page</button>
+      <button type="button" id="saveHtml" class="primary">Save HTML</button>
+      <button type="button" id="discardDraft" hidden>Discard draft</button>
+      <button type="button" id="print">Print</button>
+    </div>
+  </header>
+  <div id="layout">
+    <aside id="side" aria-label="Site navigation"></aside>
+    <main class="content" id="main" tabindex="-1">
+      <div class="crumb">Deep Reserve / World design</div>
+      <h1 class="geo-title">Onyx — the atmospheric frontier</h1>
+      <p class="lead geo-intro">Onyx is the rocky remnant of an ancient gas-rich planet that has gradually lost much of its original atmosphere. Its remaining dense, chemically active atmosphere supports naturally buoyant, mineral-rich island formations, while recent advances in environmental protection, resource extraction and atmospheric engineering have made large-scale mining, settlement and localized terraforming economically viable for the first time.</p>
+      <section class="exec" id="executive">
+        <div class="eyebrow">Executive summary</div>
+        <h2>Onyx at a glance</h2>
+        <div class="exec-columns">
+          <article>
+            <h3>Geography</h3>
+            <ul>
+              <li>Onyx was once a gas-rich mini-Neptune; long-term atmospheric escape left a rocky remnant with a deep secondary atmosphere.</li>
+              <li>Early settlements occupy aeroliths: small to medium floating islands, mostly hollow, whose mineral-encrusted tops are supported by sealed light-gas cells and a porous lattice.</li>
+              <li>A three-dimensional archipelago drifts in the upper accessible atmosphere; the Veil and increasingly high-pressure layers conceal the true crust. No conventional global water ocean is required.</li>
+              <li>The crust is a later exploration frontier with vents, underground fluids and interconnected hydrothermal conduits.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Chemistry</h3>
+            <ul>
+              <li>A provisional dense CO₂–N₂ atmosphere with some methane, trace sulfur gases, minimal free oxygen and suspended organic/mineral aerosols. Actual ratios and climate are not finalized.</li>
+              <li>Muted violet haze arises from wavelength-dependent scattering and absorption; dim sage auroral curtains are separate high-altitude emissions, not proof of breathable oxygen.</li>
+              <li>Hydrogen in sealed cells is lighter than the ambient gas; floating islands obey buoyancy, not antigravity. Native lattice growth and large-scale aerial colonies are speculative.</li>
+              <li>Volcanic gases, aerosols and metal-bearing brines create corrosion, inhalation and contamination hazards. Oxygenation can change redox chemistry, fire risk and buoyancy.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Operations</h3>
+            <ul>
+              <li>Personnel need sealed suits and independent breathing systems; aircraft, thruster packs, lifts and aerostats traverse vertical geography.</li>
+              <li>Mining, payload, island damage, gas leakage and terraforming alter lift, drift, structural stability and the safety of entire settlements.</li>
+              <li>New surveying/extraction technology and development rights unlock commercially viable operations. The environment remains the primary hostile force; mission revisions will follow separately.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+      <figure class="geo-figure">
+        <img class="game-wide" alt="New Onyx atmospheric archipelago concept" src="../media/archipelago.png" loading="lazy" width="1672" height="941">
+        <figcaption>The atmospheric archipelago — new concept artwork. Dark mineral platforms float among deep violet aerosol bands; the hidden crust is not visible.</figcaption>
+      </figure>
+      <div class="game-jump"><a href="#origin">Planetary origin</a><a href="#layers">Vertical geography</a><a href="#aeroliths">Aerolith structure</a><a href="#chemistry">Atmospheric chemistry</a><a href="#resources">Resources</a><a href="#mechanics">Mechanics &amp; terraforming</a><a href="#equipment">Equipment</a><a href="#sources">Scientific references</a></div>
+      <section class="section geo-section" id="origin">
+        <h2>Planetary origin</h2>
+        <div class="geo-orbit">
+          <img class="game-wide" alt="New Onyx orbital concept" src="../media/planet.png" loading="lazy" width="1536" height="1024">
+          <div>
+            <p>Onyx is not a present-day gas giant; its atmosphere surrounds a solid rocky remnant. Stellar escape over billions of years removed much of an ancient light-gas envelope. Later outgassing produced a heavier secondary atmosphere. This history makes the setting plausible, but the chosen planet is fictional and its climate is not numerically modeled.</p>
+            <p>The accessible environment is above the crust, rather than the crust itself. The commercial breakthrough is recent technology and rights, not a sudden loss of an entire gas envelope.</p>
+          </div>
+        </div>
+        <div class="game-steps" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+          <div class="game-step">
+            <h3>01 · Formation</h3>
+            <p>Rocky interior and deep primordial light-gas envelope.</p>
+          </div>
+          <div class="game-step">
+            <h3>02 · Erosion</h3>
+            <p>Stellar escape reduces envelope over geological time.</p>
+          </div>
+          <div class="game-step">
+            <h3>03 · Transformation</h3>
+            <p>Outgassing, hydrothermal activity and evolving atmospheric chemistry.</p>
+          </div>
+          <div class="game-step">
+            <h3>04 · Development</h3>
+            <p>New detection, extraction and support technologies make aerolith settlements viable.</p>
+          </div>
+        </div>
+        <div class="geo-table-wrap">
+          <table class="geo-table">
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Working design</th>
+                <th scope="col">Qualification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Planet type</td>
+                <td>Rocky remnant of a former gas-rich world</td>
+                <td>Speculative history; real atmospheric escape precedent</td>
+              </tr>
+              <tr>
+                <td>Working gravity</td>
+                <td>~0.9–1.2 g</td>
+                <td>Placeholder; does not change buoyant mass balance</td>
+              </tr>
+              <tr>
+                <td>Habitable working altitude</td>
+                <td>~1–2 bar, temperate target</td>
+                <td>Illustrative local zone, not a measured surface pressure</td>
+              </tr>
+              <tr>
+                <td>Deep atmosphere</td>
+                <td>Pressure rises continuously; much greater near crust</td>
+                <td>Temperature/pressure profile requires climate modeling</td>
+              </tr>
+              <tr>
+                <td>Dominant gases</td>
+                <td>CO₂ + N₂; CH₄ and trace gases</td>
+                <td>Composition to be modeled; CO₂-rich mixture enables stronger lift</td>
+              </tr>
+              <tr>
+                <td>Ambient oxygen</td>
+                <td>Insufficient for human respiration</td>
+                <td>Independent supply required</td>
+              </tr>
+              <tr>
+                <td>Surface</td>
+                <td>Unknown rocky crust; brines, vents and stable minerals possible</td>
+                <td>No liquid water ocean assumed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section geo-section" id="layers">
+        <h2>Vertical geography</h2>
+        <figure class="geo-figure">
+          <img class="technical-diagram" src="../media/atmosphere-profile.svg" alt="Five atmospheric bands, from upper atmosphere through the archipelago and Veil to the crust" width="760" height="700">
+          <figcaption>Conceptual profile, not to scale. Pressure increases with descent; cloud opacity and hazards are distinct from a true liquid ocean. Exact altitude, pressure and temperature boundaries are not fixed.</figcaption>
+        </figure>
+        <div class="geo-table-wrap">
+          <table class="geo-table">
+            <thead>
+              <tr>
+                <th scope="col">Geographic band</th>
+                <th scope="col">Environment</th>
+                <th scope="col">Operations</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Upper atmosphere</td>
+                <td>Thinner, more sunlit; auroral emissions higher still.</td>
+                <td>Small lightweight colonies and atmospheric research; wind and UV exposure.</td>
+              </tr>
+              <tr>
+                <td>Atmospheric archipelago</td>
+                <td>Initial development zone, a provisional 1–2 bar working band.</td>
+                <td>Walkable aeroliths, ship-like drift, linked clusters, outposts, routes and extraction.</td>
+              </tr>
+              <tr>
+                <td>The Veil</td>
+                <td>Increasing optical depth, dense aerosol and cloud bands.</td>
+                <td>Instrument navigation, descending probes, communications relays and new deposits.</td>
+              </tr>
+              <tr>
+                <td>Deep atmosphere</td>
+                <td>Increasing pressure; potentially hot, chemically aggressive and dark.</td>
+                <td>Specialized vehicles, sealed pressure habitats and pressure-rated sensors.</td>
+              </tr>
+              <tr>
+                <td>The crust</td>
+                <td>Solid planetary ground beneath the atmosphere.</td>
+                <td>Unknown topography and geochemistry; mapped progressively, not literally impossible to detect.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="geo-figure">
+          <img class="game-wide" alt="New atmospheric regional map concept" src="../media/atmospheric-map.png" loading="lazy" width="1672" height="941">
+          <figcaption>Regional map concept: drifting island clusters, vertical connections, development corridors and settlements. Geography is three-dimensional.</figcaption>
+        </figure>
+        <figure class="geo-figure">
+          <img class="game-wide" alt="New atmospheric descent concept" src="../media/descent.png" loading="lazy" width="1536" height="1024">
+          <figcaption>A descent expedition pushes through the Veil; the deeper planetary surface remains the largely unexplored destination.</figcaption>
+        </figure>
+      </section>
+      <section class="section geo-section" id="aeroliths">
+        <h2>Aerolith anatomy and buoyancy</h2>
+        <figure class="geo-figure">
+          <img class="game-wide" alt="New aerolith structural cutaway concept" src="../media/lattice.png" loading="lazy" width="1536" height="1024">
+          <figcaption>Concept art of a thin mineral-encrusted crust and cellular skeleton. Illustration is not an engineering blueprint.</figcaption>
+        </figure>
+        <figure class="geo-figure">
+          <img class="technical-diagram" src="../media/aerolith-cutaway.svg" alt="Aerolith cutaway with thin crust, load-bearing lattice and sealed hydrogen cells" width="760" height="460">
+          <figcaption>Lattice cutaway: solid thin crust, porous structural trusses, isolated sealed gas chambers, colony and engineered load anchors.</figcaption>
+        </figure>
+        <div class="geo-grid">
+          <article class="geo-card">
+            <h3>Mineral skin</h3>
+            <p>Thin hard crust formed by collected and precipitated particles; textured, dark and locally crystalline. Must be much thinner than terrestrial bedrock.</p>
+          </article>
+          <article class="geo-card">
+            <h3>Load-bearing lattice</h3>
+            <p>Lightweight, porous biomineral-organic trusses distribute loads and resist local collapse. Inspired by reef skeletons, but the aerial material is fictional.</p>
+          </article>
+          <article class="geo-card">
+            <h3>Sealed gas chambers</h3>
+            <p>Individually isolated flexible cells trap hydrogen; living tissue or maintenance systems replenish losses and adjust effective displaced volume. Open pores alone provide no lift.</p>
+          </article>
+          <article class="geo-card">
+            <h3>Living colony</h3>
+            <p>Speculative organisms capture aerosols and dissolved condensates, build the lattice and generate/replenish gases using metabolic energy. Dead sections may degrade.</p>
+          </article>
+          <article class="geo-card">
+            <h3>Attachment systems</h3>
+            <p>Anchors spread facility loads across many trusses; tether systems join neighboring islands without assuming fixed position.</p>
+          </article>
+        </div>
+        <div class="math">Net gross lifting mass = (ambient gas density − lift gas density) × displaced volume</div>
+        <p style="margin-top:14px">At 2 bar and 290 K, pure CO₂ has ideal-gas density about 3.65 kg/m³, while hydrogen has about 0.17 kg/m³. A 30 m diameter sphere displaces ~14,137 m³, providing ~49 metric tonnes of gross lift before subtracting all structure, minerals, living tissue and equipment. A CO₂/N₂ mixture gives less lift; an irregular island gives different volume. A thick solid rock slab is not viable.</p>
+        <div class="geo-call"><strong>Equilibrium and stability:</strong> To remain aloft at a stable altitude, total supported mass must match the displaced gas mass. A rigid or volume-regulated cell structure generally finds neutral buoyancy as density changes; flexible gas cells need volume limits, gas regulation or other mechanisms. Lower gravity reduces force and structural load but does not magically increase buoyant mass capacity. Horizontal position requires tethers, propulsion or drift management.</div>
+        <div class="geo-table-wrap">
+          <table class="geo-table">
+            <thead>
+              <tr>
+                <th scope="col">Formation class</th>
+                <th scope="col">Indicative span</th>
+                <th scope="col">Use / limits</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Small</td>
+                <td>5–20 m</td>
+                <td>Survey stations and short-hop platforms; limited payload.</td>
+              </tr>
+              <tr>
+                <td>Medium</td>
+                <td>20–100 m</td>
+                <td>Research and mining outposts; support requires mostly hollow volume and strong lattice.</td>
+              </tr>
+              <tr>
+                <td>Large / colony clusters</td>
+                <td>Hundreds of meters</td>
+                <td>Rare interconnected formations; strength, weather, gas loss and total loading constrain growth.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section geo-section" id="chemistry">
+        <h2>Atmospheric chemistry and visual identity</h2>
+        <div class="geo-table-wrap">
+          <table class="geo-table">
+            <thead>
+              <tr>
+                <th scope="col">Constituent</th>
+                <th scope="col">Role</th>
+                <th scope="col">Implication</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>CO₂</td>
+                <td>Dense background gas / greenhouse effect</td>
+                <td>Non-breathable; raises density; excessive partial pressure is hazardous.</td>
+              </tr>
+              <tr>
+                <td>N₂</td>
+                <td>Background gas / haze precursor</td>
+                <td>Chemically relatively inert; no oxygen supplied.</td>
+              </tr>
+              <tr>
+                <td>CH₄</td>
+                <td>Greenhouse gas / organic haze precursor</td>
+                <td>Photochemistry can build aerosols; oxygenation may create combustible mixtures.</td>
+              </tr>
+              <tr>
+                <td>SO₂, H₂S</td>
+                <td>Volcanic trace gases</td>
+                <td>Toxic; sulfur gases can create acidic aerosols and condensates when conditions permit.</td>
+              </tr>
+              <tr>
+                <td>H₂</td>
+                <td>Sealed buoyancy chambers</td>
+                <td>Low molar mass provides lift; permeation and loss reduce buoyancy; combustion risk if mixed with oxidizer.</td>
+              </tr>
+              <tr>
+                <td>Organic &amp; mineral aerosols</td>
+                <td>Haze, light scattering, atmospheric deposits</td>
+                <td>Optical depth, particle size and chemistry set color; airborne contaminants affect visibility and exposure.</td>
+              </tr>
+              <tr>
+                <td>Metal-rich brines</td>
+                <td>Local pools and subsurface reservoirs</td>
+                <td>Corrosive; redox-sensitive metals can change solution color, precipitation and resource value.</td>
+              </tr>
+              <tr>
+                <td>O₂</td>
+                <td>Trace initially; introduced locally later</td>
+                <td>Needed for breathing; changes oxidation state, ecological conditions and gas/fire hazards.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="geo-call"><strong>Two distinct optical effects:</strong> smoky purple haze is scattering and absorption by gas and aerosol particles; aurora is light emitted by excited upper-atmosphere species. Green emission may require oxygen atoms at high altitude, not breathable oxygen in the settlement band. The precise purple daylight spectrum requires radiative-transfer modeling; Titan’s real haze is usually orange.</div>
+        <p>CO₂ and N₂ remain gas-like at the proposed working conditions. The deep atmosphere may gradually transition to denser or supercritical fluids depending on its pressure and temperature; there is no requirement for a sharp interface. Local condensates and metal-rich fluids can collect in shallow hollows or geological basins. Pure liquid methane seas would require much colder conditions and are not the default Onyx design.</p>
+        <p>Smoky charcoal and desaturated aubergine; slate-black aerolith crust; restrained sage-green auroral ribbons and muted dusty-orange industrial lights; never neon magenta. A native lattice is visually identifiable below each thin mineral surface, not conventional chunks of levitating bedrock. Local pools and chemical condensates are permitted, but broad cloud seas are gas and particles, not water. Existing images of roles, equipment and missions are legacy concepts with a unified visual grade; the new geography concept illustrations are the reference for world design.</p>
+        <div class="geo-swatches">
+          <div class="geo-swatch"><b style="background:#171420"></b>Charcoal<div class="geo-mini">#171420</div></div>
+          <div class="geo-swatch"><b style="background:#393247"></b>Smoky plum<div class="geo-mini">#393247</div></div>
+          <div class="geo-swatch"><b style="background:#685f78"></b>Haze<div class="geo-mini">#685f78</div></div>
+          <div class="geo-swatch"><b style="background:#a9bd9b"></b>Sage<div class="geo-mini">#a9bd9b</div></div>
+          <div class="geo-swatch"><b style="background:#d0a17a"></b>Dusty orange<div class="geo-mini">#d0a17a</div></div>
+        </div>
+      </section>
+      <section class="section geo-section" id="resources">
+        <h2>Two modes of mineralization</h2>
+        <figure class="geo-figure">
+          <img class="technical-diagram" src="../media/mineralization.svg" alt="Mineral deposition through atmospheric capture and deep hydrothermal systems" width="760" height="350">
+          <figcaption>Two possible resource systems: atmospheric deposition on aeroliths and hydrothermal deposition in the deep crust. The latter has strong terrestrial analogues; the former involves speculative native biology.</figcaption>
+        </figure>
+        <figure class="geo-figure">
+          <img class="game-wide" alt="New aerolith mining concept" src="../media/aerolith-mining.png" loading="lazy" width="1672" height="941">
+          <figcaption>Industrial extraction on an aerolith; payload margins and structural supports are part of operational planning.</figcaption>
+        </figure>
+        <p>Active colonies and deposition can rebuild certain surface deposits on appropriate timescales; not all resources regenerate, and ecological growth should not be confused with infinite ore supply. Deep underground ore is a separate resource system whose heat, water, metals and conduits affect the lower atmosphere. Metal-rich acidic brines and redox-sensitive vanadium compounds offer plausible local color and chemical hazards.</p>
+      </section>
+      <section class="section geo-section" id="mechanics">
+        <h2>Operational systems and terraforming</h2>
+        <div class="geo-grid">
+          <article class="geo-card">
+            <h3>Mining</h3>
+            <p>Removing dense surface deposits reduces weight and may induce ascent. Cutting trusses or releasing trapped gas can cause sag, tilt or descent. Isolated chamber damage is preferable to cascading failure.</p>
+          </article>
+          <article class="geo-card">
+            <h3>Construction</h3>
+            <p>Every structure, vehicle, cargo load and resident consumes payload margin. Account for mass distribution, structural strain and center of mass, not simply the total.</p>
+          </article>
+          <article class="geo-card">
+            <h3>Terraforming</h3>
+            <p>Replacing or warming dense ambient gas changes lift; oxygenation changes ecological and chemical behavior. Local enclosed habitats come before planetary-scale atmospheric alteration.</p>
+          </article>
+          <article class="geo-card">
+            <h3>Weather</h3>
+            <p>Wind gradients, turbulence, aerosol loading, lightning and precipitation alter drift, visibility and loads. Exposed islands may need anchors, routing or temporary shutdown.</p>
+          </article>
+          <article class="geo-card">
+            <h3>Ecology</h3>
+            <p>Aeroliths can be living habitats. Extraction may disturb growth or gas regeneration. Conservation, scientific discovery and competing legal rights become gameplay.</p>
+          </article>
+          <article class="geo-card">
+            <h3>Deep exploration</h3>
+            <p>Atmospheric corridors link island clusters. Descend via probes, controlled-buoyancy craft or pressure vessels. Deep data unlocks new resources and explains underground conduit networks.</p>
+          </article>
+        </div>
+        <div class="geo-call"><strong>Proposed simulation variables:</strong> altitude, ambient density, pressure, temperature, wind vectors, total payload, displaced volume, gas type and cell integrity, lift margin, center of mass, structural stress, ecological growth, aerosol concentration, corrosion, local breathable oxygen partial pressure and contamination. Local oxygenation and sealed habitats should not imply global habitability.</div>
+        <p>Regional operations manage territories, transport corridors, rights and evacuation plans; local maps govern unit movement, construction, extraction, protection and monitoring. As before, the game emphasizes slow, deliberate organizational decisions rather than constant combat.</p>
+      </section>
+      <section class="section geo-section" id="equipment"><h2>Personnel and equipment</h2><div class="geo-grid"><article class="geo-card"><h3>Civilian / field EPS</h3><p>Independent breathing gas, CO₂ removal if closed loop, sealed chemical barrier, visor, telemetry and temperature regulation.</p></article><article class="geo-card"><h3>Industrial EPS</h3><p>Reinforced gloves, boots and shell, corrosion protection, extra endurance, contamination monitoring and structural load precautions.</p></article><article class="geo-card"><h3>Security / rescue</h3><p>Armored modular shell, environmental seals, communications and emergency rescue/oxygen capability; optional short-hop thruster upgrade, not unlimited flight.</p></article><article class="geo-card"><h3>Aerostat / deep vehicle</h3><p>Buoyancy control, ballast, anchors, pressure and temperature rating, independent atmosphere, remote instruments and redundant descent/recovery systems.</p></article></div><p>Initial islands may have near-Earth atmospheric pressure, so a flexible chemical-protection suit may be sufficient, but breathing gas must be supplied independently. Deeper exploration requires pressure-rated equipment. Real industrial and space life-support concepts inform the design; actual protective performance is hypothetical and chemistry-dependent.</p><a href="../index.html" class="action-link">View original playable roles and equipment →</a></section>
+      <section class="section geo-section" id="sources">
+        <h2>Scientific basis and references</h2>
+        <p>These links support the component physics and chemistry, not the existence of Onyx or its airborne organisms. Aerolith biology, mineral accumulation at scale and the full atmospheric climate remain fictional design hypotheses.</p>
+        <div class="geo-sources">
+          <article class="geo-source"><a href="https://ntrs.nasa.gov/citations/20205008515" target="_blank" rel="noopener noreferrer">NASA — Settling Venus: A City in the Clouds? ↗</a><p>Real aerostat settlements at roughly 50 km in Venus’s atmosphere; habitable pressure/temperature band and non-breathable surroundings.</p></article>
+          <article class="geo-source"><a href="https://ntrs.nasa.gov/citations/20205008515/downloads/Venus_cities-AIAA-ASCEND-smaller.pdf" target="_blank" rel="noopener noreferrer">NASA — Venus city lifting-gas presentation ↗</a><p>Air is lighter than CO₂ at identical temperature and pressure. Hydrogen leaks and requires replenishment.</p></article>
+          <article class="geo-source"><a href="https://ntrs.nasa.gov/api/citations/20240004989/downloads/50th%20Anniversary%20Ed%20Scientific%20Ballooning%20Handbook.pdf" target="_blank" rel="noopener noreferrer">NASA — Scientific Ballooning Handbook / buoyancy ↗</a><p>Archimedes’ principle, net displaced-gas lift and equilibrium.</p></article>
+          <article class="geo-source"><a href="https://cdhc.noaa.gov/coral-biology/coral-skeleton/" target="_blank" rel="noopener noreferrer">NOAA — Coral skeleton ↗</a><p>Real colonial biomineralization and interconnected porous skeleton; not a flying island.</p></article>
+          <article class="geo-source"><a href="https://science.nasa.gov/missions/hubble/puffy-planets-lose-atmospheres-become-super-earths/" target="_blank" rel="noopener noreferrer">NASA — Puffy planets lose atmospheres ↗</a><p>Stellar radiation can erode mini-Neptune envelopes over geological time.</p></article>
+          <article class="geo-source"><a href="https://www.nasa.gov/general/the-titan-haze-simulation-experiment-on-cosmic/" target="_blank" rel="noopener noreferrer">NASA — Titan haze simulation ↗</a><p>UV and energetic chemistry creates organic aerosol from N₂ and methane; Titan’s actual haze is orange.</p></article>
+          <article class="geo-source"><a href="https://pubmed.ncbi.nlm.nih.gov/12570266/" target="_blank" rel="noopener noreferrer">Applied Optics — Modeling twilight’s purple light ↗</a><p>Red and blue components of atmospheric scattered light; purple daytime haze on Onyx remains a proposed extrapolation.</p></article>
+          <article class="geo-source"><a href="https://science.nasa.gov/sun/auroras/" target="_blank" rel="noopener noreferrer">NASA — Auroras ↗</a><p>Nitrogen emissions can be blue and pink; trace atomic oxygen can emit green or red at altitude.</p></article>
+          <article class="geo-source"><a href="https://www.usgs.gov/programs/VHP/volcanic-gases-can-be-harmful-health-vegetation-and-infrastructure" target="_blank" rel="noopener noreferrer">USGS — Volcanic gases ↗</a><p>Sulfur dioxide, hydrogen sulfide, acidic aerosols and their hazards.</p></article>
+          <article class="geo-source"><a href="https://www.usgs.gov/publications/hydrothermal-ore-forming-processes-light-studies-rock-buffered-systems-ii-some-general" target="_blank" rel="noopener noreferrer">USGS — Hydrothermal ore-forming processes ↗</a><p>Pressure, temperature, pH, and chemical changes transport and fix metals into mineral deposits.</p></article>
+          <article class="geo-source"><a href="https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2018.00011/full" target="_blank" rel="noopener noreferrer">Kawah Ijen hydrothermal brine study ↗</a><p>Real warm, extremely acidic, mineral-rich crater lake; analogous local fluids, not evidence of a global Onyx ocean.</p></article>
+          <article class="geo-source"><a href="https://www.mdpi.com/2227-9717/9/2/214" target="_blank" rel="noopener noreferrer">Vanadium chemistry review ↗</a><p>V(II), V(III), V(IV) and V(V) aqueous species can have characteristic violet, green, blue and yellow colors.</p></article>
+          <article class="geo-source"><a href="https://www.nasa.gov/centers-and-facilities/johnson/spacewalk-spacesuit-basics/" target="_blank" rel="noopener noreferrer">NASA — Spacewalk spacesuit basics ↗</a><p>Existing cooling, seals, oxygen and portable life support as design inspiration.</p></article>
+        </div>
+      </section>
+      <div class="game-cta"><h2>Continue to the original game design</h2><p>Campaign missions are intentionally preserved from v3 and will be updated separately.</p><a class="action-link primary" href="../index.html">Game overview</a> <a href="campaign.html" class="action-link">Campaign draft</a></div>
+    </main>
+  </div>
+  <script src="../assets/navigation.js"></script>
+  <script src="../assets/editor.js"></script>
+</body>
+</html>

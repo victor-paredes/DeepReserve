@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Game overview — Deep Reserve</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="index.html" data-chapter="">
+  <header>
+    <div class="brand">DEEP RESERVE<small>GAME OVERVIEW · ONYX CAMPAIGN</small></div>
+    <button type="button" id="mobileNav" aria-controls="side" aria-expanded="true">Navigation</button>
+    <div class="toolbar">
+      <span id="saveStatus" role="status"></span>
+      <button type="button" id="editPage">Edit page</button>
+      <button type="button" id="saveHtml" class="primary">Save HTML</button>
+      <button type="button" id="discardDraft" hidden>Discard draft</button>
+      <button type="button" id="print">Print</button>
+    </div>
+  </header>
+  <div id="layout">
+    <aside id="side" aria-label="Site navigation"></aside>
+    <main class="content" id="main" tabindex="-1">
+      <div class="game-hero">
+        <img class="hero-image" alt="New Onyx atmospheric archipelago concept" src="media/archipelago.png" loading="lazy" width="1672" height="941">
+        <div>
+          <div class="eyebrow">Game overview</div>
+          <h1>Deep Reserve</h1>
+          <h2>Expeditionary management across an atmospheric frontier</h2>
+          <p class="lead">Establish and sustain an industrial organization on a hostile frontier. Explore, terraform, develop resources, manage communities and negotiate with other stakeholders. The environment is the primary hostile force — not the only one. Success comes from understanding the world and choosing how to operate within it, not from clicking faster than an opponent.</p>
+        </div>
+      </div>
+      <section class="exec" id="executive">
+        <div class="eyebrow">Executive summary</div>
+        <h2>Onyx at a glance</h2>
+        <div class="exec-columns">
+          <article>
+            <h3>Geography</h3>
+            <ul>
+              <li>Onyx was once a gas-rich mini-Neptune; long-term atmospheric escape left a rocky remnant with a deep secondary atmosphere.</li>
+              <li>Early settlements occupy aeroliths: small to medium floating islands, mostly hollow, whose mineral-encrusted tops are supported by sealed light-gas cells and a porous lattice.</li>
+              <li>A three-dimensional archipelago drifts in the upper accessible atmosphere; the Veil and increasingly high-pressure layers conceal the true crust. No conventional global water ocean is required.</li>
+              <li>The crust is a later exploration frontier with vents, underground fluids and interconnected hydrothermal conduits.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Chemistry</h3>
+            <ul>
+              <li>A provisional dense CO₂–N₂ atmosphere with some methane, trace sulfur gases, minimal free oxygen and suspended organic/mineral aerosols. Actual ratios and climate are not finalized.</li>
+              <li>Muted violet haze arises from wavelength-dependent scattering and absorption; dim sage auroral curtains are separate high-altitude emissions, not proof of breathable oxygen.</li>
+              <li>Hydrogen in sealed cells is lighter than the ambient gas; floating islands obey buoyancy, not antigravity. Native lattice growth and large-scale aerial colonies are speculative.</li>
+              <li>Volcanic gases, aerosols and metal-bearing brines create corrosion, inhalation and contamination hazards. Oxygenation can change redox chemistry, fire risk and buoyancy.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Operations</h3>
+            <ul>
+              <li>Personnel need sealed suits and independent breathing systems; aircraft, thruster packs, lifts and aerostats traverse vertical geography.</li>
+              <li>Mining, payload, island damage, gas leakage and terraforming alter lift, drift, structural stability and the safety of entire settlements.</li>
+              <li>New surveying/extraction technology and development rights unlock commercially viable operations. The environment remains the primary hostile force; mission revisions will follow separately.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+      <div class="geography-preview">
+        <img class="game-wide" alt="New aerolith structural cutaway concept" src="media/lattice.png" loading="lazy" width="1536" height="1024">
+        <div><h2>Explore the vertical geography of Onyx</h2><p>From aerolith construction and atmospheric chemistry to deeper exploration, payload limits and real-world research.</p><a class="action-link primary" href="pages/onyx.html">Planetary geography &amp; science →</a></div>
+      </div>
+      <div class="game-jump" aria-label="Overview sections"><a href="#game-roles">Player roles</a><a href="#game-setting">The frontier: Onyx</a><a href="#game-scales">Two interconnected maps</a><a href="#game-loop">The operating cycle</a><a href="#game-environment">Environment as an active system</a><a href="#game-economy">Resources, logistics and industry</a><a href="#game-science">Research and technological discovery</a><a href="#game-citizens">People, settlements and workforce</a><a href="#game-combat">Deliberate tactical control</a><a href="#game-stakeholders">Stakeholders, rights and consequences</a><a href="#game-modes">Campaign and persistent multiplayer</a><a href="#game-identity">What makes Deep Reserve different</a></div>
+      <section class="section game-block" id="game-roles">
+        <h2>Four roles, one organization</h2>
+        <p>The player occupies four distinct organizational positions within Deep Reserve Inc., not four named heroes or separate factions. The campaign rotates responsibility between them. Each role inherits the same assets, people, resources, policy and consequences created by the others. You are an employee and decision-maker within a larger company — not an omnipotent ruler.</p>
+        <img class="game-wide" alt="Deep Reserve Inc. organizational chart.png" src="media/organization.png" loading="lazy" width="1672" height="941">
+        <p class="game-caption">Original organizational concept art · the four illustrations represent playable functions, not named protagonists.</p>
+        <div class="game-role-grid">
+          <article class="game-role">
+            <img class="role-art" alt="Burgundy director at the neon refinery.png" src="media/administrator.png" loading="lazy" width="1086" height="1448">
+            <div class="game-role-body">
+              <h3 style="color:#d4a94f">Administrator</h3>
+              <p>Set the organization’s direction. Manage budgets, development rights, jurisdiction, contracts, trade, infrastructure, resource allocation and policy. Decide how much each department can invest.</p>
+              <p><strong>Why it matters:</strong> A decision to cut research or security funding may improve short-term cash flow but leave those departments constrained later.</p>
+            </div>
+          </article>
+          <article class="game-role">
+            <img class="role-art" alt="Lab scientist with green mineral sample.png" src="media/research.png" loading="lazy" width="1086" height="1448">
+            <div class="game-role-body">
+              <h3 style="color:#7ab9c4">Research &amp; Development</h3>
+              <p>Investigate resources, invisible hazards and ecological conditions. Develop detection, extraction, processing, protective equipment, remediation and terraforming technologies. Decide whether to keep discoveries private, disclose them or license them.</p>
+              <p><strong>Why it matters:</strong> Research can make previously uneconomical deposits viable or reveal hazards that change an entire development plan.</p>
+            </div>
+          </article>
+          <article class="game-role">
+            <img class="role-art" alt="Green-Visored Security Officer.png" src="media/security.png" loading="lazy" width="1086" height="1448">
+            <div class="game-role-body">
+              <h3 style="color:#ce7866">Security Advisor</h3>
+              <p>Protect people, research expeditions and industrial assets. Conduct patrols, escorts, rescue, reconnaissance, defensive operations and tactical intervention when necessary. Direct individual units in real time.</p>
+              <p><strong>Why it matters:</strong> Operational decisions affect survival, equipment losses, wildlife harm and relationships. Combat is possible, not automatically necessary.</p>
+            </div>
+          </article>
+          <article class="game-role">
+            <img class="role-art" alt="Civilian Affairs Director in Settlement.png" src="media/civilian.png" loading="lazy" width="1086" height="1448">
+            <div class="game-role-body">
+              <h3 style="color:#85b47d">Civilian Affairs</h3>
+              <p>Manage the human side of the operation: accommodation, essential supplies, water, food, health, environmental exposure and workforce availability. Plan emergency services and settlement capacity.</p>
+              <p><strong>Why it matters:</strong> A profitable refinery is useless if exposure, inadequate housing or shortages leave it without a healthy workforce.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="section game-block" id="game-setting">
+        <h2>The frontier: Onyx</h2>
+        <div class="game-feature">
+          <div>
+            <img class="game-wide" alt="New Onyx atmospheric archipelago concept" src="media/archipelago.png" loading="lazy" width="1672" height="941">
+            <p class="game-caption">Deep Reserve · concept artwork</p>
+          </div>
+          <div>
+            <p>Onyx is a volatile-rich rocky remnant of an ancient mini-Neptune. A deep, layered atmosphere surrounds a mostly unexplored solid crust. Initial settlements occupy naturally buoyant aeroliths: insular platforms built by speculative native colonies from lightweight mineral-organic lattices and sealed light-gas chambers.</p>
+            <p>New extraction, atmospheric surveying and life-support technologies, together with newly available development rights, make the atmospheric frontier commercially viable. Local habitability improves unevenly; changes in atmospheric density, chemistry and island stability can make development itself dangerous. The solid planetary surface and its hydrothermal conduits remain a later exploration frontier.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section game-block" id="game-scales">
+        <h2>Two interconnected maps</h2>
+        <div class="game-feature">
+          <div>
+            <img class="game-wide" alt="New atmospheric regional map concept" src="media/atmospheric-map.png" loading="lazy" width="1672" height="941">
+            <p class="game-caption">Deep Reserve · concept artwork</p>
+          </div>
+          <div>
+            <p>Regional view: administer drifting island clusters, altitude corridors, territories, budgets, rights, trade, transport, contracts and resource flows. The map is a living atmospheric region, not simply a mission selection screen.</p>
+            <p>Local view: control personnel, vehicles and facilities on individual aeroliths and linked island platforms. Build infrastructure, survey structure, extract resources, recover equipment and intervene when circumstances require.</p>
+            <p>Decisions flow both ways. A local extraction operation can alter buoyancy, compromise a gas chamber or release pollutants into a shared atmospheric stream. Regional agreements and new vertical routes can open corridors and deposits. Persistent multiplayer is intended to coordinate both scales.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section game-block" id="game-loop">
+        <h2>The operating cycle</h2>
+        <div class="game-steps">
+          <div class="game-step">
+            <h3>Survey</h3>
+            <p>Identify deposits, terrain, exposure, weather, access and competing rights.</p>
+          </div>
+          <div class="game-step">
+            <h3>Plan</h3>
+            <p>Allocate funds, personnel, land, contracts and protective equipment.</p>
+          </div>
+          <div class="game-step">
+            <h3>Develop</h3>
+            <p>Establish shelters, processing facilities, transport and environmental monitoring.</p>
+          </div>
+          <div class="game-step">
+            <h3>Operate</h3>
+            <p>Automate routine extraction and deliveries; intervene when conditions demand it.</p>
+          </div>
+          <div class="game-step">
+            <h3>Evaluate and adapt</h3>
+            <p>Watch health, output, hazards, markets and obligations; improve the operation or change strategy.</p>
+          </div>
+        </div>
+        <p>The game supports patient development of a small, highly productive settlement as well as regional expansion. There is no requirement to build a military empire or constantly rush into the next objective.</p>
+      </section>
+      <section class="section game-block" id="game-environment">
+        <h2>Environment as an active system</h2>
+        <div class="game-feature">
+          <div>
+            <img class="game-wide" alt="New Onyx atmospheric archipelago concept" src="media/archipelago.png" loading="lazy" width="1672" height="941">
+            <p class="game-caption">Deep Reserve · concept artwork</p>
+          </div>
+          <div>
+            <p>Weather, atmospheric pressure, density, temperature, chemical interactions, wind, drifting islands and precipitation shape the economy. Contaminants travel along changing wind streams, potentially reaching other islands or lower atmospheric layers; thermal differences and elevation matter. Chemical condensates, brines and ice may accumulate locally rather than forming a conventional planetary ocean.</p>
+            <p>Resources and facilities can emit visible or invisible hazards. Detection equipment reveals what would otherwise be unknown. Pollutants can disperse, persist, react with one another, neutralize or create new substances; consequences can cross regional boundaries. Terrain, buildings, protective materials and remediation influence outcomes.</p>
+            <p>Terraforming, environmental monitoring, scientific countermeasures and conservation are strategic activities, not decorative effects. Native wildlife may be hostile, harmless or protected; disturbing habitats may create new pressures from scientists, regulators or activists.</p>
+            <p>Aerolith payload, structural damage, sealed chamber volume and gas composition determine net lift. A change in atmospheric density shifts each formation’s equilibrium altitude; the atmosphere and island ecology must be treated as a coupled system.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section game-block" id="game-economy">
+        <h2>Resources, logistics and industry</h2>
+        <div class="game-feature">
+          <div>
+            <img class="game-wide" alt="Deep Reserve Refinery with Twin Silos.png" src="media/refinery.png" loading="lazy" width="1403" height="1121">
+            <p class="game-caption">Deep Reserve · concept artwork</p>
+          </div>
+          <div>
+            <p>Resources possess physical and chemical properties rather than acting only as abstract currencies. Sources, deposits, extraction, transport, storage, processing and products are distinct systems. Deposits may compete for space, regenerate under suitable conditions or be exhausted. Resources may be profitable and dangerous at the same time.</p>
+            <p>Harvesters operate autonomously where possible, subject to compatible equipment, cargo capacity, local hazards and refinery storage/processing limits. Separate transports can recover cargo from disabled vehicles; breakdowns, corrosion and accidents interrupt operations. Routine logistics are automated so attention remains on decisions rather than repeated clicks.</p>
+            <p>Revenue may come from contracts, regional trade, sales and licensing discoveries. Research can increase extraction yield, safety and product value. Buying materials is not the same as acquiring recipes or manufacturing capability; manufacturing remains deliberately light rather than becoming a factory-automation game.</p>
+            <p>Minerals may accumulate on aerolith surfaces through biological deposition or settling aerosols, while deeper conduits may contain more conventional ore. Removing mineral mass can increase lift; compromising gas cells can reduce it. Both mining and construction must respect payload and structural limits.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section game-block" id="game-science">
+        <h2>Research and technological discovery</h2>
+        <p>Progress is based on understanding physical systems as much as unlocking improvements. Samples, surveys, monitoring stations and experiments reveal resource identities, interactions, previously invisible contaminants and new profitable applications. Technologies improve detection, processing, safety, protective gear, cleanup and habitability.</p>
+        <p>Information itself can become an economic and political asset. The player may disclose, license or retain discoveries; scientific findings can inform choices about what to mine, which areas to terraform and where industrial activity should be restricted.</p>
+        <p>R&amp;D develops altitude mapping, structural scans, atmospheric sensors, payload models, cell repair, aerostats and high-pressure descent technology. Native floatation biology is a research question, not assumed fully understood.</p>
+      </section>
+      <section class="section game-block" id="game-citizens">
+        <h2>People, settlements and workforce</h2>
+        <p>People are more than population totals. The design tracks residents, health, exposure and workforce availability, with accommodation, food, water, supplies, healthcare and emergency support. A settlement is the human foundation of an industrial operation, not a suburban zoning simulator.</p>
+        <p>Accidents, illness and hazards have consequences for real people in the simulation and for production, transport, staffing and costs. Local operations should become more sustainable as infrastructure, living conditions and safe working areas improve.</p>
+      </section>
+      <section class="section game-block" id="game-combat">
+        <h2>Deliberate tactical control</h2>
+        <div class="game-feature">
+          <div>
+            <img class="game-wide" alt="Deep Reserve frontier asset concept sheet.png" src="media/assets.png" loading="lazy" width="1448" height="1086">
+            <p class="game-caption">Deep Reserve · concept artwork</p>
+          </div>
+          <div>
+            <p>Direct RTS control is available when appropriate, especially in Security missions. Use move, attack, attack-move (A), guard (G), hold (H), patrol and formations. Hold fires without pursuing; guard permits pursuit within an adjustable movement area while allowing fire beyond it within weapon range. Planned custom polygon guard areas will provide alternatives to circular zones.</p>
+            <p>Vehicles and structures can be damaged or disabled, with recoverable cargo. A separate reusable explosion and damage system is planned to determine effects from event energy and entity properties, including variable component displacement and visual damage. These physical outcomes support clear tactical decisions without turning every encounter into an APM test.</p>
+            <p>Violence is an available path, not the expected answer to all disputes. Avoidance, defense, rescue, negotiation and economic or legal approaches are meaningful alternatives.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section game-block" id="game-stakeholders">
+        <h2>Stakeholders, rights and consequences</h2>
+        <p>A stakeholder may be a corporation, government, community, landowner, civilian organization or scientific institution. Stakeholders may have representatives, assets and contracts. Governments retain jurisdiction, laws and enforcement; other organizations own land and facilities, conduct trade and pursue their own interests.</p>
+        <p>Negotiate development rights, licenses, access, shared infrastructure and supply agreements. Respond to competing claims, regulatory pressure, bribery, security threats or sabotage. Poor choices can create lasting diplomatic, financial, humanitarian or military consequences. Relationship changes appear through behavior, dialogue and terms, not an artificial good/evil meter.</p>
+      </section>
+      <section class="section game-block" id="game-modes">
+        <h2>Campaign and persistent multiplayer</h2>
+        <p>The single-player campaign combines authored situations and decision points with a persistent world state. It starts in winter with a modest Security expedition, rotates across the four roles and progresses to a permanent operation by autumn. Events advance the story, but losses, success, alliances and environmental outcomes depend on decisions and simulation. The existing campaign draft will be revised separately to reflect the new geography; its mission text remains unchanged in this revision.</p>
+        <p>Long-term multiplayer is intended to allow friends to operate independent stakeholders in the same world: develop settlements, pursue different industries, trade, collaborate scientifically and manage competition or conflict. A shared world should last across multiple play sessions; hosting and offline progression are not finalized.</p>
+      </section>
+      <section class="section game-block" id="game-identity">
+        <h2>What makes Deep Reserve different</h2>
+        <p>Deep Reserve is a management game with RTS tactical capabilities, not an army-building contest; an environmental and economic simulation presented as a visually readable game, not an engineering dashboard; and an unfolding frontier story, not a chain of disposable matches.</p>
+        <p>The player should have time to observe, experiment, plan and build. Industrial activity, nature, human welfare, politics and combat are interconnected instruments of play. The environment changes what is possible, and choices can have lasting consequences. Godot is the intended engine; concept images illustrate the design rather than showing a finished product.</p>
+      </section>
+      <div class="game-cta"><h2>Explore the Onyx campaign</h2><p>The campaign demonstrates the game’s systems and roles through a continuous frontier story, from the opening winter expedition to the regional charter.</p><a class="action-link primary" href="pages/campaign.html">Campaign overview →</a> <a href="pages/mission-01.html" class="action-link">Start with mission 01</a></div>
+    </main>
+  </div>
+  <script src="assets/navigation.js"></script>
+  <script src="assets/editor.js"></script>
+</body>
+</html>
