@@ -16,7 +16,7 @@ a{color:var(--green);text-underline-offset:3px}a:hover{color:var(--accent)}.tag{
 
 
 
-/* Static page navigation and direct editing. */
+/* Static page navigation. */
 .navbtn,.actbtn{text-decoration:none;color:var(--text);cursor:pointer;display:flex}
 details.chapter{margin:3px 0}
 details.chapter>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:0 4px;gap:3px}
@@ -29,17 +29,10 @@ details.chapter[open]>.missionlist{margin-bottom:8px}
 .action-link:hover{background:#393142;color:var(--text)}.action-link.primary{background:var(--green);border-color:#bccdaf;color:#19251c}
 .act-choices .action-link{text-align:left;padding:16px;min-height:72px}.footer-nav .action-link{max-width:48%}
 .geo-figure .technical-diagram{height:auto;max-height:none;object-fit:contain;filter:none}
-.page-editor-bar{display:none;position:sticky;top:67px;z-index:4;background:#303d34;color:#e4ebdc;border:1px solid #62765f;border-radius:6px;padding:11px 15px;margin:0 0 16px;font-size:13px}
-body.editing .page-editor-bar{display:block}
-body.editing #main [contenteditable="true"]{outline:1px dashed #91a78a;outline-offset:3px;border-radius:3px;cursor:text}
-body.editing #main [contenteditable="true"]:focus{outline:2px solid var(--green);background:#27362b55}
-body.editing #main [contenteditable="true"] a{pointer-events:none}
-body.editing #main .action-link{pointer-events:none;opacity:.65}
-#saveStatus{font-size:12px;align-self:center;color:var(--green)}
-#discardDraft[hidden],#saveStatus[hidden]{display:none!important}
 #main img{max-width:100%}.game-wide{height:auto}.game-role img{height:100%}.game-hero img{height:100%}
 #side a:focus-visible,#side summary:focus-visible{outline:2px solid var(--green);outline-offset:1px}
 .log-text{white-space:pre-wrap}
-@media(max-width:810px){.page-editor-bar{position:static}.game-role img{height:auto}.game-role .role-art{height:100%}.toolbar{width:100%}.toolbar button{font-size:12px}}
-@media print{.page-editor-bar{display:none!important}.action-link{display:none}body.editing #main [contenteditable]{outline:0!important}}
 .geo-figure img{height:auto}
+
+@media(max-width:810px){.game-role img{height:auto}.game-role .role-art{height:100%}.toolbar{width:auto}.toolbar button{font-size:12px}}
+@media print{.action-link{display:none}}
