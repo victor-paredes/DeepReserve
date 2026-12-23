@@ -8,6 +8,15 @@
 <div class="navlabel">Deep Reserve</div>
 <a class="navbtn" data-link="index.html" href="index.html">Game overview</a>
 <a class="navbtn" data-link="pages/onyx.html" href="pages/onyx.html">Onyx geography &amp; science</a>
+<section class="role-key" aria-labelledby="role-key-title">
+  <h2 id="role-key-title">Role key</h2>
+  <ul>
+    <li><span class="role-dot" style="background:#d4a94f" aria-hidden="true"></span>Administrator</li>
+    <li><span class="role-dot" style="background:#7ab9c4" aria-hidden="true"></span>Research &amp; Development</li>
+    <li><span class="role-dot" style="background:#ce7866" aria-hidden="true"></span>Security Advisor</li>
+    <li><span class="role-dot" style="background:#85b47d" aria-hidden="true"></span>Civilian Affairs</li>
+  </ul>
+</section>
 <div class="navlabel">Campaign</div>
 <a class="navbtn" data-link="pages/campaign.html" href="pages/campaign.html">Campaign overview</a>
 <details class="chapter" data-chapter="1">
