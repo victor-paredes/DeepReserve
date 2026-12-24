@@ -144,7 +144,7 @@
         {
           "id": "temperature",
           "label": "Temperature",
-          "initial": false,
+          "initial": true,
           "color": "heat"
         },
         {
@@ -156,25 +156,25 @@
         {
           "id": "density",
           "label": "Gas density",
-          "initial": false,
+          "initial": true,
           "color": "density"
         },
         {
           "id": "aerosols",
           "label": "Aerosol density",
-          "initial": false,
+          "initial": true,
           "color": "haze"
         },
         {
           "id": "chemistry",
           "label": "Chemical activity",
-          "initial": false,
+          "initial": true,
           "color": "chemistry"
         },
         {
           "id": "visibility",
           "label": "Visibility",
-          "initial": false,
+          "initial": true,
           "color": "visibility"
         }
       ]
@@ -204,19 +204,19 @@
         {
           "id": "storms",
           "label": "Electrical storms",
-          "initial": false,
+          "initial": true,
           "color": "risk"
         },
         {
           "id": "precipitation",
           "label": "Precipitation",
-          "initial": false,
+          "initial": true,
           "color": "cold"
         },
         {
           "id": "turbulence",
           "label": "Turbulence zones",
-          "initial": false,
+          "initial": true,
           "color": "warm"
         }
       ]
@@ -240,7 +240,7 @@
         {
           "id": "flora",
           "label": "Native luminous organisms",
-          "initial": false,
+          "initial": true,
           "color": "flora"
         },
         {
@@ -252,7 +252,7 @@
         {
           "id": "minerals",
           "label": "Mineral deposits",
-          "initial": false,
+          "initial": true,
           "color": "mineral"
         }
       ]
@@ -270,25 +270,25 @@
         {
           "id": "routes",
           "label": "Transport routes",
-          "initial": false,
+          "initial": true,
           "color": "cold"
         },
         {
           "id": "relays",
           "label": "Communications relays",
-          "initial": false,
+          "initial": true,
           "color": "cold"
         },
         {
           "id": "sensors",
           "label": "Sensor coverage",
-          "initial": false,
+          "initial": true,
           "color": "density"
         },
         {
           "id": "hazards",
           "label": "Hazard zones",
-          "initial": false,
+          "initial": true,
           "color": "risk"
         },
         {

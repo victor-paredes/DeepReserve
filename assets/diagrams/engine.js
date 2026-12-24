@@ -32,7 +32,7 @@ class Diagram{
  setPaused(on){this.paused=!!on;this.last=0;this.request();}
  setSpeed(value){this.speed=Number(value)||1;this.request();}
  resetCamera(){this.yaw=-.18;this.request();}
- resize(){this.w=this.canvas.clientWidth;this.h=this.canvas.clientHeight;if(!this.w||!this.h)return;this.dpr=Math.min(devicePixelRatio||1,this.quality==="economy"?1:1.5);const w=Math.round(this.w*this.dpr),h=Math.round(this.h*this.dpr);if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}this.request();}
+ resize(){this.w=this.canvas.clientWidth;this.h=this.canvas.clientHeight;if(!this.w||!this.h)return;this.dpr=Math.min(devicePixelRatio||1,this.quality==="economy"?1:1.5,Math.sqrt(2200000/(this.w*this.h)));const w=Math.round(this.w*this.dpr),h=Math.round(this.h*this.dpr);if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}this.request();}
  stop(){if(this.frame)cancelAnimationFrame(this.frame);if(this.timer)clearTimeout(this.timer);this.frame=this.timer=0;}
  request(){if(this.destroyed||!this.visible||document.hidden)return;if(this.timer){clearTimeout(this.timer);this.timer=0;}if(!this.frame)this.frame=requestAnimationFrame(t=>this.tick(t));}
  tick(t){

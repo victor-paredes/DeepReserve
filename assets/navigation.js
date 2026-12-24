@@ -247,13 +247,22 @@
     if (e.target.closest("summary a")) e.stopPropagation();
   });
   const mobileNav = document.getElementById("mobileNav");
-  if (matchMedia("(max-width:810px)").matches) {
-    sidebar.classList.add("hide-mobile");
-    mobileNav.setAttribute("aria-expanded", "false");
+  const narrow = matchMedia("(max-width:810px)");
+  function setMobileNav(open) {
+    sidebar.classList.toggle("hide-mobile", narrow.matches && !open);
+    mobileNav.setAttribute("aria-expanded", String(!narrow.matches || open));
   }
-  mobileNav.addEventListener("click", () => {
-    const hidden = sidebar.classList.toggle("hide-mobile");
-    mobileNav.setAttribute("aria-expanded", String(!hidden));
+  setMobileNav(false);
+  narrow.addEventListener("change", () => setMobileNav(false));
+  mobileNav.addEventListener("click", () => setMobileNav(sidebar.classList.contains("hide-mobile")));
+  sidebar.addEventListener("click", e => {
+    if (narrow.matches && e.target.closest("a[href]")) setMobileNav(false);
   });
+  // Wide tables remain locally scrollable, never force page-level scrolling.
+  for (const wrap of document.querySelectorAll(".geo-table-wrap")) {
+    wrap.tabIndex = 0;
+    wrap.setAttribute("role", "region");
+    wrap.setAttribute("aria-label", "Scrollable reference table");
+  }
 })();
 

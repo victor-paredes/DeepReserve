@@ -245,3 +245,48 @@ details:not(.chapter)[open]>summary::before{transform:rotate(45deg)}
 .onyx-select-option[aria-disabled=true]{opacity:.4;cursor:not-allowed}
 .onyx-button{min-height:36px}
 @media(prefers-reduced-motion:reduce){.onyx-select-arrow{transition:none}}
+
+/* Shared responsive foundations for every Deep Reserve page. */
+@media screen{
+ .content,main,.section,.hero>*,.two>*,.game-role-body,.geo-card,.geo-figure,.geo-table-wrap{min-width:0;max-width:100%}
+ img,video{max-width:100%;height:auto}
+ .geo-figure svg{max-width:100%;height:auto}
+ .geo-table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-color:#5278a7 #0a1524}
+ .section h2,.section h3,.hero h1,.geo-title,.game-hero h1,.footer-nav a{overflow-wrap:anywhere}
+ .footer-nav{flex-wrap:wrap}
+ .mission-actions>*{max-width:100%;white-space:normal}
+}
+@media screen and (max-width:1050px) and (min-width:811px){
+ #layout{grid-template-columns:minmax(220px,25%) minmax(0,1fr)}
+ .hero{grid-template-columns:1fr}
+ .two{grid-template-columns:1fr}
+}
+@media screen and (max-width:810px){
+ #layout{grid-template-columns:minmax(0,1fr);padding-inline:clamp(6px,2vw,12px)}
+ .content{padding-inline:clamp(2px,1vw,8px)}
+ header .brand{min-width:0;flex:1 1 130px}
+ header .brand img{width:min(100%,265px);height:auto}
+ header .toolbar{margin-left:0;flex-wrap:wrap;gap:5px}
+ #mobileNav,.toolbar button{min-height:44px;white-space:normal}
+ aside{max-height:65svh;overscroll-behavior:contain}
+ aside .navbtn,aside .actbtn{min-height:44px}
+ .onyx-select .onyx-select-trigger,.onyx-select-option{min-height:44px}
+ .onyx-select-option{display:flex;align-items:center}
+ .onyx-check{min-height:44px}
+ .action-link,.mission-actions a,.footer-nav a,.game-jump a{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+ .footer-nav>*{flex:1 1 130px;text-align:center}
+ .section,.exec{padding:clamp(10px,3vw,17px)}
+ .game-hero{padding:clamp(14px,4vw,22px)}
+ .geo-table-wrap:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
+ .geo-table{font-size:13px}
+ .geo-swatch{min-width:0}
+ .geo-source,.geo-source a{overflow-wrap:anywhere}
+}
+@media screen and (max-width:400px){
+ header{padding:8px;gap:5px}
+ #mobileNav,.toolbar button{padding:8px!important;font-size:9px!important}
+ .content h1{font-size:clamp(22px,6.5vw,31px)}
+ .game-hero h1{font-size:clamp(19px,6vw,28px)}
+ .content h2{font-size:clamp(14px,4.5vw,20px)}
+ .content h3{overflow-wrap:anywhere}
+}

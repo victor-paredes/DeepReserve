@@ -52,3 +52,25 @@
 .chem-info a{display:block;padding:5px 0;overflow-wrap:anywhere}
 @media(max-width:740px){.chem-body{grid-template-columns:1fr}.chem-large{height:auto;max-height:340px}.chem-info{padding:12px}.chem-dialog{padding:12px}}
 @media(max-width:400px){.chem-viewbar{align-items:start;flex-direction:column}.chem-reset{align-self:end}}
+
+/* Chemistry cards on phones: model gets the full available width; readable
+   role and implication remain adjacent rather than a distant table column. */
+@media screen and (max-width:650px){
+ .chemistry-table{display:block;width:100%;min-width:0!important}
+ .chemistry-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .chemistry-table tbody,.chemistry-table tr,.chemistry-table td{display:block;width:100%;min-width:0}
+ .chemistry-table tr{padding:12px;border-bottom:1px solid #456b92}
+ .chemistry-table td{padding:7px 0!important;border:0;text-align:left}
+ .chemistry-table td.chemical-name{font-size:15px}
+ .chemistry-table .molecule-cell{padding:7px 0!important;min-width:0}
+ .chemistry-table .molecule{max-width:300px;margin:auto}
+ .chemistry-table td:nth-child(3)::before,.chemistry-table td:nth-child(4)::before{display:block;color:#a6c9e9;font:700 10px/1.5 var(--title-font);margin-bottom:3px}
+ .chemistry-table td:nth-child(3)::before{content:"Role"}
+ .chemistry-table td:nth-child(4)::before{content:"Implication"}
+ .chem-inspect{min-height:44px;padding:8px 14px!important}
+ .chem-dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);padding:12px}
+ .chem-head h2{overflow-wrap:anywhere}
+ .chem-close,.chem-reset{min-height:44px;min-width:44px}
+ .chem-controls{padding:9px}
+ .chemistry-exports .action-link{min-height:44px;white-space:normal;display:inline-flex;align-items:center}
+}
