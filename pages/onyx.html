@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Onyx geography &amp; science — Deep Reserve</title>
-  <link rel="stylesheet" href="../assets/site.css?v=4">
+  <link rel="stylesheet" href="../assets/site.css?v=5">
   <style>
     /* Onyx planetary science: interactive molecules and clickable swatches. */
     .chemistry-table{min-width:860px;table-layout:fixed}
@@ -30,7 +30,7 @@
     @media print{.molecule canvas{print-color-adjust:exact}.chemistry-table{min-width:0}.geo-swatch .swatch-copy{background:none;color:#222;box-shadow:none}.swatch-copy em{display:none}}
   </style>
   <link rel="stylesheet" href="../assets/chemistry/viewer.css?v=4">
-  <link rel="stylesheet" href="../assets/diagrams/diagram.css?v=3">
+  <link rel="stylesheet" href="../assets/diagrams/diagram.css?v=4">
 </head>
 <body data-page="pages/onyx.html" data-chapter="">
   <header>
@@ -128,18 +128,18 @@
               </tr>
               <tr>
                 <td>Working gravity</td>
-                <td>~0.9–1.2 g</td>
+                <td>~<span data-onyx-unit="acceleration" data-value="8.825985" data-digits="2" data-end="11.76798">0.9–1.2 g</span></td>
                 <td>Placeholder; does not change buoyant mass balance</td>
               </tr>
               <tr>
                 <td>Habitable working altitude</td>
-                <td>~1–2 bar, temperate target</td>
+                <td>~<span data-onyx-unit="pressure" data-value="1" data-digits="2" data-end="2">1–2 bar</span>, temperate target</td>
                 <td>Illustrative local zone, not a measured surface pressure</td>
               </tr>
               <tr>
                 <td>Deep atmosphere</td>
                 <td>Pressure rises continuously; much greater near crust</td>
-                <td>Atlas proposes a 30 bar surface reference; full climate modeling remains necessary</td>
+                <td>Atlas proposes a <span data-onyx-unit="pressure" data-value="30" data-digits="1">30 bar</span> surface reference; full climate modeling remains necessary</td>
               </tr>
               <tr>
                 <td>Dominant gases</td>
@@ -180,7 +180,7 @@
                 <noscript><img class="atlas-fallback" src="../media/atmosphere-profile.svg" alt="Conceptual vertical atmospheric profile" width="760" height="700"></noscript>
               </div>
               <div class="atlas-probe-control"><label for="atlas-depth">Research probe · model altitude and pressure</label><output class="atlas-depth-value" for="atlas-depth">23.3 km · 1.41 bar</output><input class="atlas-depth" id="atlas-depth" type="range" min="0" max="100" step="1" value="31"><div class="atlas-range-labels"><span>Upper atmosphere</span><span>Crust</span></div></div>
-              <p class="atlas-tip">Drag horizontally to orbit · Click a formation or band to inspect. The diagram uses schematic depth, not a linear altitude scale.</p><p class="atlas-profile-caption" aria-live="polite">Select a profile reading to focus its numerical axis.</p>
+              <p class="atlas-tip">Drag horizontally to orbit · Hover or tap any symbol to identify it. The diagram uses schematic depth, not a linear altitude scale.</p><p class="atlas-profile-caption" aria-live="polite">Select a profile reading to focus its numerical axis.</p>
             </div>
             <div class="atlas-inspector">
               <div class="atlas-inspector-head"><div class="eyebrow">Research probe</div><h3 class="atlas-region" aria-live="polite">The Archipelago</h3><p class="atlas-environment">Provisional working band.</p><p class="atlas-probe-location"></p><p class="atlas-model-status">Reference model · proposed values, not measurements</p></div>
@@ -193,7 +193,7 @@
           <div class="atlas-control-heading"><h3>Visualization layers</h3><span class="atlas-overlay-count">23 / 23 enabled</span></div>
           <div class="atlas-groups"></div>
           <div class="atlas-reference"><h3>Overlay reference</h3><p>Values follow the selected probe and scenario. Expand a group to identify every graphic, its units, scientific basis and remaining unknowns.</p><div class="atlas-reference-groups"></div></div>
-          <details class="atlas-reference-group atlas-model"><summary>Reference atmosphere · assumptions and scientific sources</summary><div class="atlas-model-body"><p><strong>Proposed model:</strong> 70% CO₂, 29% N₂, 0.98% CH₄ and 0.02% trace gases at the reference working level; 10 m/s² gravity, 1.5 bar / 290 K anchor, 30 bar surface target. Hydrostatic integration estimates elevation above crust. This is a game-design reference, not a measured planet or a climate simulation.</p><p><strong>Profiles:</strong> T = 290 (P / 1.5)<sup>0.14</sup>; ρ = PM / RT; optical range = −ln(0.05) / extinction. Sulfur gas and aerosol mass are provisional band inputs. All trace scales are independent; the highlighted trace uses the numeric axis. Data and assumptions are included in Scene data.</p><ul class="atlas-model-assumptions"></ul><h4>Scientific analogues</h4><ul class="atlas-model-sources"></ul></div></details>
+          <details class="atlas-reference-group atlas-model"><summary>Reference atmosphere · assumptions and scientific sources</summary><div class="atlas-model-body"><p><strong>Proposed model:</strong> 70% CO₂, 29% N₂, 0.98% CH₄ and 0.02% trace gases at the reference working level; <span data-onyx-unit="acceleration" data-value="10" data-digits="2">10 m/s²</span> gravity, <span data-onyx-unit="pressure" data-value="1.5" data-digits="2">1.5 bar</span> / <span data-onyx-unit="temperature" data-value="290" data-digits="0">290 K</span> anchor, <span data-onyx-unit="pressure" data-value="30" data-digits="1">30 bar</span> surface target. Hydrostatic integration estimates elevation above crust. This is a game-design reference, not a measured planet or a climate simulation.</p><p><strong>Profiles:</strong> T = 290 (P / 1.5)<sup>0.14</sup>; ρ = PM / RT; optical range = −ln(0.05) / extinction. Sulfur gas and aerosol mass are provisional band inputs. All trace scales are independent; the highlighted trace uses the numeric axis. Data and assumptions are included in Scene data.</p><ul class="atlas-model-assumptions"></ul><h4>Scientific analogues</h4><ul class="atlas-model-sources"></ul></div></details>
           <p class="atlas-qualification">Proposed reference values, not observations or finalized canon. Pressure and temperature are continuous model estimates; aerosol, sulfur chemistry and wind are band-specific design inputs. Surface readouts describe air just above the crust. The horizontal geometry is schematic; clouds are not liquid oceans.</p>
         </div>
         <div class="geo-table-wrap">
@@ -213,7 +213,7 @@
               </tr>
               <tr>
                 <td>Atmospheric archipelago</td>
-                <td>Initial development zone, a provisional 1–2 bar working band.</td>
+                <td>Initial development zone, a provisional <span data-onyx-unit="pressure" data-value="1" data-digits="2" data-end="2">1–2 bar</span> working band.</td>
                 <td>Walkable aeroliths, ship-like drift, linked clusters, outposts, routes and extraction.</td>
               </tr>
               <tr>
@@ -276,7 +276,7 @@
           </article>
         </div>
         <div class="math">Net gross lifting mass = (ambient gas density − lift gas density) × displaced volume</div>
-        <p style="margin-top:14px">At 2 bar and 290 K, pure CO₂ has ideal-gas density about 3.65 kg/m³, while hydrogen has about 0.17 kg/m³. A 30 m diameter sphere displaces ~14,137 m³, providing ~49 metric tonnes of gross lift before subtracting all structure, minerals, living tissue and equipment. A CO₂/N₂ mixture gives less lift; an irregular island gives different volume. A thick solid rock slab is not viable.</p>
+        <p style="margin-top:14px">At <span data-onyx-unit="pressure" data-value="2" data-digits="2">2 bar</span> and <span data-onyx-unit="temperature" data-value="290" data-digits="0">290 K</span>, pure CO₂ has ideal-gas density about <span data-onyx-unit="density" data-value="3.65" data-digits="2">3.65 kg/m³</span>, while hydrogen has about <span data-onyx-unit="density" data-value="0.17" data-digits="2">0.17 kg/m³</span>. A <span data-onyx-unit="length" data-value="30" data-digits="1">30 m</span> diameter sphere displaces ~<span data-onyx-unit="volume" data-value="14137" data-digits="0">14,137 m³</span>, providing ~<span data-onyx-unit="mass" data-value="49000" data-digits="0">49 metric tonnes</span> of gross lift before subtracting all structure, minerals, living tissue and equipment. A CO₂/N₂ mixture gives less lift; an irregular island gives different volume. A thick solid rock slab is not viable.</p>
         <div class="geo-call"><strong>Equilibrium and stability:</strong> To remain aloft at a stable altitude, total supported mass must match the displaced gas mass. A rigid or volume-regulated cell structure generally finds neutral buoyancy as density changes; flexible gas cells need volume limits, gas regulation or other mechanisms. Lower gravity reduces force and structural load but does not magically increase buoyant mass capacity. Horizontal position requires tethers, propulsion or drift management.</div>
         <div class="geo-table-wrap">
           <table class="geo-table">
@@ -290,12 +290,12 @@
             <tbody>
               <tr>
                 <td>Small</td>
-                <td>5–20 m</td>
+                <td><span data-onyx-unit="length" data-value="5" data-digits="1" data-end="20">5–20 m</span></td>
                 <td>Survey stations and short-hop platforms; limited payload.</td>
               </tr>
               <tr>
                 <td>Medium</td>
-                <td>20–100 m</td>
+                <td><span data-onyx-unit="length" data-value="20" data-digits="1" data-end="100">20–100 m</span></td>
                 <td>Research and mining outposts; support requires mostly hollow volume and strong lattice.</td>
               </tr>
               <tr>
@@ -324,7 +324,7 @@
             <tbody>
               <tr>
                 <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Carbon_dioxide" target="_blank" rel="noopener noreferrer">Carbon dioxide</a><span class="chemical-formula">CO₂</span></td>
-                <td class="molecule-cell"><figure class="molecule"><div class="chem-preview-frame"><canvas width="336" height="200" data-molecule="co2" tabindex="0" role="img" aria-label="Carbon dioxide, Linear · 180°. Drag or use arrow keys to rotate.">Linear · 180°</canvas><span class="chem-preview-status" role="status">Loading model…</span></div><figcaption>Linear · 180°</figcaption><button type="button" class="chem-inspect" disabled>Inspect</button></figure></td>
+                <td class="molecule-cell"><figure class="molecule"><div class="chem-preview-frame"><canvas width="336" height="200" data-molecule="co2" tabindex="0" role="img" aria-label="Carbon dioxide, Linear · 180°. Drag or use arrow keys to rotate.">Linear · <span data-onyx-unit="angle" data-value="180" data-digits="2">180°</span></canvas><span class="chem-preview-status" role="status">Loading model…</span></div><figcaption>Linear · <span data-onyx-unit="angle" data-value="180" data-digits="2">180°</span></figcaption><button type="button" class="chem-inspect" disabled>Inspect</button></figure></td>
                 <td>Dense background gas / greenhouse effect</td>
                 <td>Non-breathable; raises density; excessive partial pressure is hazardous.</td>
               </tr>
@@ -336,19 +336,19 @@
               </tr>
               <tr>
                 <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Methane" target="_blank" rel="noopener noreferrer">Methane</a><span class="chemical-formula">CH₄</span></td>
-                <td class="molecule-cell"><figure class="molecule"><div class="chem-preview-frame"><canvas width="336" height="200" data-molecule="ch4" tabindex="0" role="img" aria-label="Methane, Tetrahedral · 109.5°. Drag or use arrow keys to rotate.">Tetrahedral · 109.5°</canvas><span class="chem-preview-status" role="status">Loading model…</span></div><figcaption>Tetrahedral · 109.5°</figcaption><button type="button" class="chem-inspect" disabled>Inspect</button></figure></td>
+                <td class="molecule-cell"><figure class="molecule"><div class="chem-preview-frame"><canvas width="336" height="200" data-molecule="ch4" tabindex="0" role="img" aria-label="Methane, Tetrahedral · 109.5°. Drag or use arrow keys to rotate.">Tetrahedral · <span data-onyx-unit="angle" data-value="109.5" data-digits="2">109.5°</span></canvas><span class="chem-preview-status" role="status">Loading model…</span></div><figcaption>Tetrahedral · <span data-onyx-unit="angle" data-value="109.5" data-digits="2">109.5°</span></figcaption><button type="button" class="chem-inspect" disabled>Inspect</button></figure></td>
                 <td>Greenhouse gas / organic haze precursor</td>
                 <td>Photochemistry can build aerosols; oxygenation may create combustible mixtures.</td>
               </tr>
               <tr>
                 <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Sulfur_dioxide" target="_blank" rel="noopener noreferrer">Sulfur dioxide</a><span class="chemical-formula">SO₂</span></td>
-                <td class="molecule-cell"><figure class="molecule"><div class="chem-preview-frame"><canvas width="336" height="200" data-molecule="so2" tabindex="0" role="img" aria-label="Sulfur dioxide, Bent · ~119°. Drag or use arrow keys to rotate.">Bent · ~119°</canvas><span class="chem-preview-status" role="status">Loading model…</span></div><figcaption>Bent · ~119°</figcaption><button type="button" class="chem-inspect" disabled>Inspect</button></figure></td>
+                <td class="molecule-cell"><figure class="molecule"><div class="chem-preview-frame"><canvas width="336" height="200" data-molecule="so2" tabindex="0" role="img" aria-label="Sulfur dioxide, Bent · ~119°. Drag or use arrow keys to rotate.">Bent · ~<span data-onyx-unit="angle" data-value="119" data-digits="2">119°</span></canvas><span class="chem-preview-status" role="status">Loading model…</span></div><figcaption>Bent · ~<span data-onyx-unit="angle" data-value="119" data-digits="2">119°</span></figcaption><button type="button" class="chem-inspect" disabled>Inspect</button></figure></td>
                 <td>Volcanic trace gas</td>
                 <td>Toxic; sulfur gases can create acidic aerosols and condensates when conditions permit.</td>
               </tr>
               <tr>
                 <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Hydrogen_sulfide" target="_blank" rel="noopener noreferrer">Hydrogen sulfide</a><span class="chemical-formula">H₂S</span></td>
-                <td class="molecule-cell"><figure class="molecule"><div class="chem-preview-frame"><canvas width="336" height="200" data-molecule="h2s" tabindex="0" role="img" aria-label="Hydrogen sulfide, Bent · ~92°. Drag or use arrow keys to rotate.">Bent · ~92°</canvas><span class="chem-preview-status" role="status">Loading model…</span></div><figcaption>Bent · ~92°</figcaption><button type="button" class="chem-inspect" disabled>Inspect</button></figure></td>
+                <td class="molecule-cell"><figure class="molecule"><div class="chem-preview-frame"><canvas width="336" height="200" data-molecule="h2s" tabindex="0" role="img" aria-label="Hydrogen sulfide, Bent · ~92°. Drag or use arrow keys to rotate.">Bent · ~<span data-onyx-unit="angle" data-value="92" data-digits="2">92°</span></canvas><span class="chem-preview-status" role="status">Loading model…</span></div><figcaption>Bent · ~<span data-onyx-unit="angle" data-value="92" data-digits="2">92°</span></figcaption><button type="button" class="chem-inspect" disabled>Inspect</button></figure></td>
                 <td>Volcanic trace gas</td>
                 <td>Toxic; sulfur gases can create acidic aerosols and condensates when conditions permit.</td>
               </tr>
@@ -497,7 +497,7 @@
         <h2>Scientific basis and references</h2>
         <p>These links support the component physics and chemistry, not the existence of Onyx or its airborne organisms. Aerolith biology, mineral accumulation at scale and the full atmospheric climate remain fictional design hypotheses.</p>
         <div class="geo-sources">
-          <article class="geo-source"><a href="https://ntrs.nasa.gov/citations/20205008515" target="_blank" rel="noopener noreferrer">NASA — Settling Venus: A City in the Clouds? ↗</a><p>Real aerostat settlements at roughly 50 km in Venus’s atmosphere; habitable pressure/temperature band and non-breathable surroundings.</p></article>
+          <article class="geo-source"><a href="https://ntrs.nasa.gov/citations/20205008515" target="_blank" rel="noopener noreferrer">NASA — Settling Venus: A City in the Clouds? ↗</a><p>Real aerostat settlements at roughly <span data-onyx-unit="altitude" data-value="50" data-digits="1">50 km</span> in Venus’s atmosphere; habitable pressure/temperature band and non-breathable surroundings.</p></article>
           <article class="geo-source"><a href="https://ntrs.nasa.gov/citations/20205008515/downloads/Venus_cities-AIAA-ASCEND-smaller.pdf" target="_blank" rel="noopener noreferrer">NASA — Venus city lifting-gas presentation ↗</a><p>Air is lighter than CO₂ at identical temperature and pressure. Hydrogen leaks and requires replenishment.</p></article>
           <article class="geo-source"><a href="https://ntrs.nasa.gov/api/citations/20240004989/downloads/50th%20Anniversary%20Ed%20Scientific%20Ballooning%20Handbook.pdf" target="_blank" rel="noopener noreferrer">NASA — Scientific Ballooning Handbook / buoyancy ↗</a><p>Archimedes’ principle, net displaced-gas lift and equilibrium.</p></article>
           <article class="geo-source"><a href="https://cdhc.noaa.gov/coral-biology/coral-skeleton/" target="_blank" rel="noopener noreferrer">NOAA — Coral skeleton ↗</a><p>Real colonial biomineralization and interconnected porous skeleton; not a flying island.</p></article>
@@ -521,12 +521,13 @@
       <div class="game-cta"><h2>Continue to the original game design</h2><p>Campaign missions are intentionally preserved from v3 and will be updated separately.</p><a class="action-link primary" href="../index.html">Game overview</a> <a href="campaign.html" class="action-link">Campaign draft</a></div>
     </main>
   </div>
-  <script src="../assets/ui.js?v=1" data-onyx-ui defer></script>
+  <script src="../assets/ui.js?v=2" data-onyx-ui defer></script>
+  <script src="../assets/settings.js?v=1" data-onyx-settings defer></script>
   <script src="../assets/navigation.js"></script>
   <script src="../assets/scroll.js"></script>
-  <script src="../assets/chemistry/viewer.js?v=3" defer></script>
-  <script src="../assets/diagrams/engine.js?v=2" defer></script>
-  <script src="../assets/diagrams/atmosphere.js?v=3" defer></script>
+  <script src="../assets/chemistry/viewer.js?v=4" defer></script>
+  <script src="../assets/diagrams/engine.js?v=3" defer></script>
+  <script src="../assets/diagrams/atmosphere.js?v=4" defer></script>
   <script>
   (() => {
     "use strict";

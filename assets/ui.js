@@ -49,7 +49,7 @@ function dropdown(select){
  }
  function move(dir){let i=active;for(let n=0;n<items.length;n++){i=(i+dir+items.length)%items.length;if(!items[i].disabled){setActive(i);return;}}}
  function position(){
-  const r=trigger.getBoundingClientRect(), dialog=wrap.closest("dialog"),bounds=dialog?dialog.getBoundingClientRect():{top:0,bottom:innerHeight};
+  const r=trigger.getBoundingClientRect(), dialog=wrap.closest(".onyx-settings-body")||wrap.closest("dialog"),bounds=dialog?dialog.getBoundingClientRect():{top:0,bottom:innerHeight};
   const below=Math.max(0,Math.min(innerHeight,bounds.bottom)-r.bottom-12),above=Math.max(0,r.top-Math.max(0,bounds.top)-12);
   const preferred=Math.min(260,Math.max(64,menu.scrollHeight+2));const flip=below<preferred&&above>below;
   wrap.classList.toggle("opens-up",flip);menu.style.maxHeight=Math.max(54,Math.min(260,flip?above:below))+"px";

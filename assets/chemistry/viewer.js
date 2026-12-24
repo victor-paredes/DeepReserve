@@ -3,6 +3,8 @@
 const base = new URL(".", document.currentScript.src);
 const canvases = [...document.querySelectorAll("canvas[data-molecule]")];
 const rgb = (hex, a) => {const n=parseInt(hex.slice(1),16);return "rgba("+(n>>16)+","+((n>>8)&255)+","+(n&255)+","+a+")";};
+const pref=(k,fallback)=>window.OnyxSettings?.get(k)??fallback;
+const measure=(k,n,d=3)=>window.OnyxSettings?.format(k,n,d,false)??(n.toFixed(d)+" "+({molecularLength:"Å",molarMass:"g/mol",angle:"°"})[k]);
 const len=(a,b)=>Math.hypot(a[1]-b[1],a[2]-b[2],a[3]-b[3]);
 const $=(sel,root=document)=>root.querySelector(sel);
 // Shared raster cache: expensive soft glows and wire shells are baked once per
@@ -23,11 +25,11 @@ function atomSprite(col,mode,alpha){
 function mount(canvas,model,data,large=false){
  const ctx=canvas.getContext("2d"), E=data.elements,S=data.style;
  let yaw=model.kind==="illustration"?.38:model.geometry==="Bent"||model.geometry==="Linear"?0.08:.20,pitch=model.geometry==="Bent"?.06:.48,zoom=1,mode="hologram",labels=large,measure=false,common=false,vibration="off",frame=0,drag=null;
- const initial=[yaw,pitch];const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const initial=[yaw,pitch];let reduced=window.OnyxSettings?.reduced()??matchMedia("(prefers-reduced-motion: reduce)").matches;
  let w=0,h=0,dpr=1,visible=large||!("IntersectionObserver" in window),disposed=false;
  const center=[0,0,0];for(const a of model.atoms)for(let k=0;k<3;k++)center[k]+=a[k+1]/model.atoms.length;
  function radius(a){let [element,x,y,z,size]=a;let r=size??(mode==="space"?E[element].vdw:E[element].covalent*S.ball_radius_factor);if(model.kind==="illustration"&&!size)r=element==="Fe"?.24:element==="O"?.13:.085;return r;}
- function updateSize(){w=canvas.clientWidth;h=canvas.clientHeight;dpr=Math.min(devicePixelRatio||1,large?1.5:1.25);const pw=Math.round(w*dpr),ph=Math.round(h*dpr);if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;}redraw();}
+ function updateSize(){w=canvas.clientWidth;h=canvas.clientHeight;dpr=Math.min(devicePixelRatio||1,pref("quality","standard")==="economy"?1:large?1.5:1.25);const pw=Math.round(w*dpr),ph=Math.round(h*dpr);if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;}redraw();}
  function isAnimating(){return vibration!=="off"&&!reduced&&visible&&!document.hidden;}
  function render(time=0){
   if(!w||!h)return;
@@ -94,8 +96,8 @@ function mount(canvas,model,data,large=false){
   }
   if(measure&&model.kind==="molecule"){
    ctx.font="11px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
-   for(const [i,j] of model.bonds){const u=p[i],v=p[j],dx=v.x-u.x,dy=v.y-u.y,L=Math.hypot(dx,dy)||1,x=(u.x+v.x)/2-dy/L*14,y=(u.y+v.y)/2+dx/L*14;const text=len(model.atoms[i],model.atoms[j]).toFixed(3)+" Å";ctx.fillStyle="#071726dd";ctx.fillRect(x-23,y-8,46,16);ctx.fillStyle="#b6ecff";ctx.fillText(text,x,y);}
-   if(model.angle_deg!==null&&a.length>2){const center=p[0],u=p[1],v=p[2],a1=Math.atan2(u.y-center.y,u.x-center.x),a2=Math.atan2(v.y-center.y,v.x-center.x);let delta=(a2-a1+3*Math.PI)%(2*Math.PI)-Math.PI;const r=Math.min(25,Math.hypot(u.x-center.x,u.y-center.y)*.40,Math.hypot(v.x-center.x,v.y-center.y)*.40);ctx.strokeStyle="#79d6ff";ctx.beginPath();ctx.arc(center.x,center.y,r,a1,a1+delta,delta<0);ctx.stroke();ctx.fillStyle="#b6ecff";ctx.fillText(model.angle_deg.toFixed(1)+"°",center.x+Math.cos(a1+delta/2)*(r+17),center.y+Math.sin(a1+delta/2)*(r+17));}
+   for(const [i,j] of model.bonds){const u=p[i],v=p[j],dx=v.x-u.x,dy=v.y-u.y,L=Math.hypot(dx,dy)||1,x=(u.x+v.x)/2-dy/L*14,y=(u.y+v.y)/2+dx/L*14;const text=window.OnyxSettings?.format("molecularLength",len(model.atoms[i],model.atoms[j]),3,false)??(len(model.atoms[i],model.atoms[j]).toFixed(3)+" Å");const tw=ctx.measureText(text).width+10;ctx.fillStyle="#071726dd";ctx.fillRect(x-tw/2,y-8,tw,16);ctx.fillStyle="#b6ecff";ctx.fillText(text,x,y);}
+   if(model.angle_deg!==null&&a.length>2){const center=p[0],u=p[1],v=p[2],a1=Math.atan2(u.y-center.y,u.x-center.x),a2=Math.atan2(v.y-center.y,v.x-center.x);let delta=(a2-a1+3*Math.PI)%(2*Math.PI)-Math.PI;const r=Math.min(25,Math.hypot(u.x-center.x,u.y-center.y)*.40,Math.hypot(v.x-center.x,v.y-center.y)*.40);ctx.strokeStyle="#79d6ff";ctx.beginPath();ctx.arc(center.x,center.y,r,a1,a1+delta,delta<0);ctx.stroke();ctx.fillStyle="#b6ecff";ctx.fillText(window.OnyxSettings?.format("angle",model.angle_deg,2,false)??(model.angle_deg.toFixed(1)+"°"),center.x+Math.cos(a1+delta/2)*(r+17),center.y+Math.sin(a1+delta/2)*(r+17));}
   }
  }
  const redraw=()=>{if(!frame&&!disposed&&visible&&!document.hidden)frame=requestAnimationFrame(tick);};
@@ -111,8 +113,8 @@ function mount(canvas,model,data,large=false){
  const io=typeof IntersectionObserver!=="undefined"?new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)redraw();else if(frame){cancelAnimationFrame(frame);frame=0;}}):null;
  io?.observe(canvas);updateSize();
  const visibility=()=>{if(document.hidden&&frame){cancelAnimationFrame(frame);frame=0;}else redraw();};
- document.addEventListener("visibilitychange",visibility);
- return {set(key,value){if(key==="mode")mode=value;if(key==="labels")labels=value;if(key==="measure")measure=value;if(key==="common")common=value;if(key==="zoom")zoom=value;if(key==="vibration")vibration=value;redraw();},reset,destroy(){disposed=true;ro.disconnect();io?.disconnect();document.removeEventListener("visibilitychange",visibility);if(frame)cancelAnimationFrame(frame);}};
+ document.addEventListener("visibilitychange",visibility);const preferenceChange=()=>{reduced=window.OnyxSettings?.reduced()??matchMedia("(prefers-reduced-motion: reduce)").matches;updateSize();};window.addEventListener("onyx:settings",preferenceChange);
+ return {set(key,value){if(key==="mode")mode=value;if(key==="labels")labels=value;if(key==="measure")measure=value;if(key==="common")common=value;if(key==="zoom")zoom=value;if(key==="vibration")vibration=value;redraw();},reset,destroy(){disposed=true;ro.disconnect();io?.disconnect();document.removeEventListener("visibilitychange",visibility);window.removeEventListener("onyx:settings",preferenceChange);if(frame)cancelAnimationFrame(frame);}};
 }
 function inspect(model,data){
  const dialog=document.createElement("dialog");dialog.className="chem-dialog";dialog.setAttribute("aria-label",model.name+" molecular analysis");
@@ -130,17 +132,17 @@ function inspect(model,data){
    if(model.geometry==="Bent")modes.push({value:"bend",label:"Illustrative bend"});
    fields.append(ui.selectField({label:"Vibration",options:modes,value:"off",onChange:value=>view.set("vibration",value)}));
  }
- checks.append(ui.checkbox({label:"Atom symbols",checked:true,onChange:value=>view.set("labels",value)}));
+ view.set("labels",pref("atomSymbols",true));checks.append(ui.checkbox({label:"Atom symbols",checked:pref("atomSymbols",true),onChange:value=>view.set("labels",value)}));
  if(model.kind==="molecule"){
-  checks.append(ui.checkbox({label:"Bond measurements",onChange:value=>view.set("measure",value)}));
-  checks.append(ui.checkbox({label:"Common Å scale",onChange:value=>view.set("common",value)}));
+  view.set("measure",pref("bondMeasurements",false));view.set("common",pref("commonScale",false));checks.append(ui.checkbox({label:"Bond measurements",checked:pref("bondMeasurements",false),onChange:value=>view.set("measure",value)}));
+  checks.append(ui.checkbox({label:"Common molecular scale",checked:pref("commonScale",false),onChange:value=>view.set("common",value)}));
  }
  $(".chem-viewbar",dialog).append(ui.button({label:"Reset view",className:"chem-reset",onClick:()=>view.reset()}));
- const add=(label,value)=>{const row=document.createElement("div");row.className="chem-stat";const small=document.createElement("span");small.textContent=label;const strong=document.createElement("strong");strong.textContent=value;row.append(small,strong);info.append(row);};
- add("Geometry",model.geometry);if(model.kind==="molecule"){add("Molar mass",model.molar_mass_g_mol+" g/mol");add("Polarity",model.polarity);add("Atoms",String(model.atoms.length));if(model.angle_deg!==null)add("Bond angle",model.angle_deg+"°");add("Bond lengths",[...new Set(model.bonds.map(([i,j])=>len(model.atoms[i],model.atoms[j]).toFixed(3)+" Å"))].join(" / "));}
+ const propertyRows=new Map();const add=(label,value)=>{const row=document.createElement("div");row.className="chem-stat";const small=document.createElement("span");small.textContent=label;const strong=document.createElement("strong");strong.textContent=value;row.append(small,strong);info.append(row);propertyRows.set(label,strong);};
+ add("Geometry",model.geometry);if(model.kind==="molecule"){add("Molar mass",measure("molarMass",model.molar_mass_g_mol,3));add("Polarity",model.polarity);add("Atoms",String(model.atoms.length));if(model.angle_deg!==null)add("Bond angle",measure("angle",model.angle_deg,2));add("Bond lengths",[...new Set(model.bonds.map(([i,j])=>measure("molecularLength",len(model.atoms[i],model.atoms[j]),3)))].join(" / "));}
  const n=document.createElement("p");n.className="chem-note";n.textContent=(model.note?model.note+" ":"")+(model.kind==="molecule"?"Glowing shells are display geometry, not measured electron density. Vibrations are slowed schematic demonstrations. Angle arcs are projections; labels report the reference geometry.":"Mixture geometry is illustrative; no Å scale is implied.");info.append(n);
  if(model.source){const link=document.createElement("a");link.href=model.source;link.target="_blank";link.rel="noopener";link.textContent="NIST experimental geometry ↗";info.append(link);}
- $("button.chem-close",dialog).addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});dialog.addEventListener("close",()=>{view.destroy();dialog.remove();});$("button.chem-close",dialog).focus({preventScroll:true});
+ const updateUnits=()=>{if(model.kind==="molecule"){propertyRows.get("Molar mass").textContent=measure("molarMass",model.molar_mass_g_mol,3);if(model.angle_deg!==null)propertyRows.get("Bond angle").textContent=measure("angle",model.angle_deg,2);propertyRows.get("Bond lengths").textContent=[...new Set(model.bonds.map(([i,j])=>measure("molecularLength",len(model.atoms[i],model.atoms[j]),3)))].join(" / ");}};window.addEventListener("onyx:settings",updateUnits);$("button.chem-close",dialog).addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});dialog.addEventListener("close",()=>{window.removeEventListener("onyx:settings",updateUnits);view.destroy();dialog.remove();});$("button.chem-close",dialog).focus({preventScroll:true});
 }
 fetch(new URL("catalog.json",base)).then(r=>{if(!r.ok)throw Error("Catalog unavailable");return r.json();}).then(data=>{
  for(const c of canvases){

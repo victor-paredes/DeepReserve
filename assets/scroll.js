@@ -84,7 +84,7 @@
     const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     const endY = Math.min(maxY, Math.max(0,targetY));
     const distance = Math.abs(endY - startY);
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || distance < 2) {
+    if ((window.OnyxSettings?.reduced()??matchMedia("(prefers-reduced-motion: reduce)").matches) || window.OnyxSettings?.get("smoothScroll")===false || distance < 2) {
       window.scrollTo({left:startX, top:endY, behavior:"instant"});
       rememberScroll();
       return;

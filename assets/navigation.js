@@ -1,7 +1,12 @@
 /* Shared Onyx UI controls are loaded for all content pages. */
 (() => {
  if(document.querySelector("script[data-onyx-ui]")||window.OnyxUI)return;
- const s=document.createElement("script");s.src=new URL("ui.js?v=1",document.currentScript.src).href;s.dataset.onyxUi="";s.defer=true;document.head.append(s);
+ const s=document.createElement("script");s.src=new URL("ui.js?v=2",document.currentScript.src).href;s.dataset.onyxUi="";s.defer=true;document.head.append(s);
+})();
+/* Shared settings are loaded on every page, once. */
+(() => {
+ if(document.querySelector("script[data-onyx-settings]")||window.OnyxSettings)return;
+ const s=document.createElement("script");s.src=new URL("settings.js?v=1",document.currentScript.src).href;s.dataset.onyxSettings="";s.async=false;document.head.append(s);
 })();
 /* Edit the navigation labels and links here, in ordinary HTML markup.
    All content pages are real HTML files, so links also work on file://. */

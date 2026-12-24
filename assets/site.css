@@ -290,3 +290,32 @@ details:not(.chapter)[open]>summary::before{transform:rotate(45deg)}
  .content h2{font-size:clamp(14px,4.5vw,20px)}
  .content h3{overflow-wrap:anywhere}
 }
+
+/* Shared settings dialog and tooltip primitives. */
+.onyx-settings-button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;padding:8px!important;flex:none}
+.onyx-settings-button svg{width:23px;height:23px;display:block;pointer-events:none}
+.onyx-settings-dialog{width:min(840px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 28px);padding:0;overflow:visible;box-sizing:border-box;background:linear-gradient(155deg,#192f45,#091725);border:1px solid #5795c6;color:var(--ui-text);border-radius:0;box-shadow:0 12px 48px #0009;overscroll-behavior:contain}
+.onyx-settings-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.onyx-settings-dialog::backdrop{background:#030712ce}
+.onyx-settings-head,.onyx-settings-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:#102538}
+.onyx-settings-head{border-bottom:1px solid #42688c}
+.onyx-settings-head h2{margin:0;font:700 clamp(18px,3vw,25px)/1.2 var(--title-font)}
+.onyx-settings-close{min-width:44px;min-height:44px;padding:5px 11px!important;font-size:24px!important}
+.onyx-settings-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 18px;display:grid;gap:18px;scrollbar-color:#4b779e #091726}
+.onyx-settings-section{border:1px solid #355779;background:#0b1c2d;padding:14px;min-width:0;margin:0}
+.onyx-settings-section h3{font:700 14px/1.4 var(--title-font);color:#d8ecff;margin:0 0 6px}
+.onyx-settings-desc{font-size:12px;line-height:1.45;color:var(--ui-muted);margin:0 0 12px}
+.onyx-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.onyx-settings-grid .onyx-field{min-width:0}.onyx-settings-grid .onyx-field-label{white-space:normal;line-height:1.4}
+.onyx-settings-grid .onyx-check{min-height:44px}
+.onyx-settings-footer{border-top:1px solid #42688c;flex-wrap:wrap}
+.onyx-settings-status{flex:1;min-width:120px;font-size:11px;color:var(--ui-muted);margin:0}
+.onyx-settings-footer button{min-height:44px}
+.onyx-tooltip{position:fixed;z-index:40;pointer-events:none;max-width:min(320px,calc(100vw - 20px));padding:10px 12px;border:1px solid #75b9de;background:#0a1c2df5;box-shadow:0 6px 20px #0009;color:#e2f2ff;font:400 12px/1.45 var(--body-font);overflow-wrap:anywhere}
+.onyx-tooltip[hidden]{display:none!important}.onyx-tooltip strong{display:block;color:#bde9ff;font:700 12px/1.35 var(--title-font);margin-bottom:5px}.onyx-tooltip span{display:block;color:#b0cbe3}.onyx-tooltip .onyx-tip-value{color:#f0f8ff;font-weight:700;margin:4px 0}
+:root[data-onyx-motion=reduce] *, :root[data-onyx-motion=reduce] *::before,:root[data-onyx-motion=reduce] *::after{scroll-behavior:auto!important;transition:none!important;animation-duration:.01ms!important}
+:root[data-onyx-contrast=high]{--ui-muted:#c7e1f8;--ui-line:#82b8df;--ui-focus:#c1f0ff;--text:#f2f8ff;--muted:#c3d7ee}
+:root[data-onyx-contrast=high] .section,:root[data-onyx-contrast=high] aside,:root[data-onyx-contrast=high] .atlas-reference-card{border-color:#83b4dc}
+:root[data-onyx-contrast=high] .onyx-check,:root[data-onyx-contrast=high] .onyx-select-trigger{border-color:#91bee2}
+@media(max-width:600px){.onyx-settings-grid{grid-template-columns:minmax(0,1fr)}.onyx-settings-body{padding:9px;gap:10px}.onyx-settings-section{padding:10px}.onyx-settings-head,.onyx-settings-footer{padding:9px 11px}.onyx-settings-footer .onyx-settings-status{flex:1 1 100%}.onyx-settings-footer button{flex:1}.onyx-settings-button{width:44px;height:44px;min-width:44px}}
+@media print{.onyx-settings-button,.onyx-settings-dialog,.onyx-tooltip{display:none!important}}
