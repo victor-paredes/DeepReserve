@@ -558,6 +558,17 @@
       function draw(){
         ctx.clearRect(0,0,canvas.width,canvas.height);
         const p=model.atoms.map(project);
+        // Recenter the projected bounds and fit them with a small safety margin,
+        // so a molecule remains fully visible from every viewing angle.
+        const minX=Math.min(...p.map(a=>a.x-a.r)), maxX=Math.max(...p.map(a=>a.x+a.r));
+        const minY=Math.min(...p.map(a=>a.y-a.r)), maxY=Math.max(...p.map(a=>a.y+a.r));
+        const fit=Math.min(1,(canvas.width-20)/(maxX-minX),(canvas.height-20)/(maxY-minY));
+        const midX=(minX+maxX)/2, midY=(minY+maxY)/2;
+        for(const a of p){
+          a.x=canvas.width/2+(a.x-midX)*fit;
+          a.y=canvas.height/2+(a.y-midY)*fit;
+          a.r*=fit;
+        }
         // Sort bond segments and spheres on depth; spheres obscure their endpoints.
         const primitives=model.bonds.map(([a,b,o])=>({z:(p[a].z+p[b].z)/2,draw:()=>drawBond(p[a],p[b],o)}));
         // Draw sticks first, then rear-to-front spheres, for clear intersections.
