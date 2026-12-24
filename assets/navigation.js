@@ -4,6 +4,23 @@
   const scriptURL = document.currentScript.src;
   const siteRoot = new URL("../", scriptURL);
   const sidebar = document.getElementById("side");
+  // Shared header branding: one accessible, clickable logo on all pages.
+  const brand = document.querySelector("header .brand");
+  if (brand) {
+    const home = document.createElement("a");
+    home.href = new URL("index.html",siteRoot).href;
+    home.setAttribute("aria-label","Deep Reserve: The Age of Onyx — Game overview");
+    const logo = document.createElement("img");
+    logo.src = new URL("media/deep-reserve-logo.webp",siteRoot).href;
+    logo.alt = "Deep Reserve: The Age of Onyx";
+    logo.width = 1200;
+    logo.height = 229;
+    home.appendChild(logo);
+    const caption = document.createElement("small");
+    caption.textContent = "Game overview · Onyx campaign";
+    brand.replaceChildren(home,caption);
+  }
+
   sidebar.innerHTML = `
 <div class="navlabel">Deep Reserve</div>
 <a class="navbtn" data-link="index.html" href="index.html">Game overview</a>
@@ -183,7 +200,7 @@
     function updateOnyxSection() {
       queued = false;
       let active = onyxSections[0]?.id;
-      const threshold = 110;
+      const threshold = document.querySelector("header").getBoundingClientRect().height + 28;
       for (const {id,element} of onyxSections) {
         if (element.getBoundingClientRect().top <= threshold) active = id;
         else break;
@@ -234,3 +251,4 @@
     mobileNav.setAttribute("aria-expanded", String(!hidden));
   });
 })();
+
