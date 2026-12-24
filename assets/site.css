@@ -363,7 +363,8 @@ details:not(.chapter)[open]>summary::before{transform:rotate(45deg)}
 :root{--onyx-content-enter:340ms;--onyx-content-exit:260ms}
 @keyframes onyx-main-enter{from{opacity:0}to{opacity:1}}
 main.content{animation:onyx-main-enter var(--onyx-content-enter) var(--onyx-disclosure-ease,ease-out) both;transition:opacity var(--onyx-content-exit) ease-in-out}
-body.nav-page-leaving main.content{animation:none;opacity:0}
+@keyframes onyx-main-exit{from{opacity:1}to{opacity:.18}}
+body.nav-page-leaving main.content{animation:onyx-main-exit var(--onyx-content-exit) ease-in-out both}
 @media(prefers-reduced-motion:reduce){main.content{animation:none!important;transition:none!important}body.nav-page-leaving main.content{opacity:1}}
 :root[data-onyx-motion=reduce] main.content{animation:none!important;transition:none!important}
 :root[data-onyx-motion=reduce] body.nav-page-leaving main.content{opacity:1}

@@ -150,6 +150,16 @@
 <a class="navbtn" data-link="pages/characters.html" href="pages/characters.html">Characters &amp; stakeholders</a>
 <a class="navbtn" data-link="pages/branches.html" href="pages/branches.html">Branching paths</a>
   `;
+  // Version the actual HTML navigation as well as its assets: cached older
+  // documents can otherwise reintroduce the old sidebar on the next click.
+  const PAGE_REVISION="nav-motion-4";
+  try {
+    const clean=new URL(location.href);
+    if(clean.searchParams.has("__onyx_nav")){
+      clean.searchParams.delete("__onyx_nav");
+      history.replaceState(history.state,"",clean.href);
+    }
+  } catch {}
   const current = document.body.dataset.page;
   const navKey = "deep-reserve-nav-v2:" + siteRoot.href;
   const pageBranches = new Map();
@@ -398,7 +408,7 @@
   }
   async function navigateFromSidebar(link,path){
     cancelPageTransition();const intent=navigationIntent,url=new URL(link.href,location.href);
-    if(!animateNow()){location.assign(url.href);return;}
+    if(!animateNow()){const fresh=new URL(url);fresh.searchParams.set("__onyx_nav",PAGE_REVISION);location.assign(fresh.href);return;}
     const record=pageBranches.get(path);
     // Prepare offscreen. A closed destination grows from zero with all its
     // real headings, not an expanding placeholder followed by a sudden swap.
@@ -422,7 +432,7 @@
     if(intent!==navigationIntent)return;
     saveState();
     try{sessionStorage.setItem(transferKey,JSON.stringify({href:url.href,top:sidebar.scrollTop,time:Date.now()}));}catch{}
-    location.assign(url.href);
+    const fresh=new URL(url);fresh.searchParams.set("__onyx_nav",PAGE_REVISION);location.assign(fresh.href);
   }
   // Prewarm outlines only when the pointer actually rests on a destination.
   let warmTimer=0;
