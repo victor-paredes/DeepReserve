@@ -30,7 +30,7 @@
     @media print{.molecule canvas{print-color-adjust:exact}.chemistry-table{min-width:0}.geo-swatch .swatch-copy{background:none;color:#222;box-shadow:none}.swatch-copy em{display:none}}
   </style>
   <link rel="stylesheet" href="../assets/chemistry/viewer.css?v=4">
-  <link rel="stylesheet" href="../assets/diagrams/diagram.css?v=2">
+  <link rel="stylesheet" href="../assets/diagrams/diagram.css?v=3">
 </head>
 <body data-page="pages/onyx.html" data-chapter="">
   <header>
@@ -89,7 +89,7 @@
         <div class="geo-orbit">
           <img class="game-wide" alt="New Onyx orbital concept" src="../media/planet.png" loading="lazy" width="1536" height="1024">
           <div>
-            <p>Onyx is not a present-day gas giant; its atmosphere surrounds a solid rocky remnant. Stellar escape over billions of years removed much of an ancient light-gas envelope. Later outgassing produced a heavier secondary atmosphere. This history makes the setting plausible, but the chosen planet is fictional and its climate is not numerically modeled.</p>
+            <p>Onyx is not a present-day gas giant; its atmosphere surrounds a solid rocky remnant. Stellar escape over billions of years removed much of an ancient light-gas envelope. Later outgassing produced a heavier secondary atmosphere. This history makes the setting plausible, but the chosen planet is fictional and its climate is not yet fully simulated; the atlas supplies an explicitly provisional reference atmosphere.</p>
             <p>The accessible environment is above the crust, rather than the crust itself. The commercial breakthrough is recent technology and rights, not a sudden loss of an entire gas envelope.</p>
           </div>
         </div>
@@ -139,12 +139,12 @@
               <tr>
                 <td>Deep atmosphere</td>
                 <td>Pressure rises continuously; much greater near crust</td>
-                <td>Temperature/pressure profile requires climate modeling</td>
+                <td>Atlas proposes a 30 bar surface reference; full climate modeling remains necessary</td>
               </tr>
               <tr>
                 <td>Dominant gases</td>
                 <td>CO₂ + N₂; CH₄ and trace gases</td>
-                <td>Composition to be modeled; CO₂-rich mixture enables stronger lift</td>
+                <td>Atlas proposes a 70% CO₂ / 29% N₂ reference mixture; composition remains subject to review</td>
               </tr>
               <tr>
                 <td>Ambient oxygen</td>
@@ -179,20 +179,22 @@
                 <div class="atlas-loading" role="status">Loading atmospheric atlas…</div>
                 <noscript><img class="atlas-fallback" src="../media/atmosphere-profile.svg" alt="Conceptual vertical atmospheric profile" width="760" height="700"></noscript>
               </div>
-              <div class="atlas-probe-control"><label for="atlas-depth">Research probe · schematic depth</label><output class="atlas-depth-value" for="atlas-depth">31% · The Archipelago</output><input class="atlas-depth" id="atlas-depth" type="range" min="0" max="100" step="1" value="31"><div class="atlas-range-labels"><span>Upper atmosphere</span><span>Crust</span></div></div>
-              <p class="atlas-tip">Drag horizontally to orbit · Click a formation or band to inspect · Profile traces are relative and illustrative.</p>
+              <div class="atlas-probe-control"><label for="atlas-depth">Research probe · model altitude and pressure</label><output class="atlas-depth-value" for="atlas-depth">23.3 km · 1.41 bar</output><input class="atlas-depth" id="atlas-depth" type="range" min="0" max="100" step="1" value="31"><div class="atlas-range-labels"><span>Upper atmosphere</span><span>Crust</span></div></div>
+              <p class="atlas-tip">Drag horizontally to orbit · Click a formation or band to inspect. The diagram uses schematic depth, not a linear altitude scale.</p><p class="atlas-profile-caption" aria-live="polite">Select a profile reading to focus its numerical axis.</p>
             </div>
             <div class="atlas-inspector">
-              <div class="atlas-inspector-head"><div class="eyebrow">Research probe</div><h3 class="atlas-region" aria-live="polite">The Archipelago</h3><p class="atlas-environment">Provisional working band.</p></div>
+              <div class="atlas-inspector-head"><div class="eyebrow">Research probe</div><h3 class="atlas-region" aria-live="polite">The Archipelago</h3><p class="atlas-environment">Provisional working band.</p><p class="atlas-probe-location"></p><p class="atlas-model-status">Reference model · proposed values, not measurements</p></div>
               <div class="atlas-readings" aria-label="Enabled environmental profiles"></div>
               <div class="atlas-facts"><div><span class="atlas-mini-label">Operations</span><p class="atlas-operations"></p></div><div><span class="atlas-mini-label">Exposure</span><p class="atlas-hazard"></p></div></div>
               <div class="atlas-object" hidden><span class="atlas-mini-label">Selected object</span><h4 class="atlas-object-name"></h4><p class="atlas-object-detail"></p></div>
               <p class="atlas-scenario-note"></p>
             </div>
           </div>
-          <div class="atlas-control-heading"><h3>Visualization layers</h3><span>Toggle independent overlays</span></div>
+          <div class="atlas-control-heading"><h3>Visualization layers</h3><span class="atlas-overlay-count">23 / 23 enabled</span></div>
           <div class="atlas-groups"></div>
-          <p class="atlas-qualification">Conceptual profile, not to scale. Depth is normalized, not measured altitude. Profile traces and scenario changes are illustrative; actual atmospheric composition, pressure and temperature boundaries are not finalized. The only quantitative working-band values are the provisional 1–2 bar range and the 290 K reference example. Cloud opacity is not a liquid ocean.</p>
+          <div class="atlas-reference"><h3>Overlay reference</h3><p>Values follow the selected probe and scenario. Expand a group to identify every graphic, its units, scientific basis and remaining unknowns.</p><div class="atlas-reference-groups"></div></div>
+          <details class="atlas-reference-group atlas-model"><summary>Reference atmosphere · assumptions and scientific sources</summary><div class="atlas-model-body"><p><strong>Proposed model:</strong> 70% CO₂, 29% N₂, 0.98% CH₄ and 0.02% trace gases at the reference working level; 10 m/s² gravity, 1.5 bar / 290 K anchor, 30 bar surface target. Hydrostatic integration estimates elevation above crust. This is a game-design reference, not a measured planet or a climate simulation.</p><p><strong>Profiles:</strong> T = 290 (P / 1.5)<sup>0.14</sup>; ρ = PM / RT; optical range = −ln(0.05) / extinction. Sulfur gas and aerosol mass are provisional band inputs. All trace scales are independent; the highlighted trace uses the numeric axis. Data and assumptions are included in Scene data.</p><ul class="atlas-model-assumptions"></ul><h4>Scientific analogues</h4><ul class="atlas-model-sources"></ul></div></details>
+          <p class="atlas-qualification">Proposed reference values, not observations or finalized canon. Pressure and temperature are continuous model estimates; aerosol, sulfur chemistry and wind are band-specific design inputs. Surface readouts describe air just above the crust. The horizontal geometry is schematic; clouds are not liquid oceans.</p>
         </div>
         <div class="geo-table-wrap">
           <table class="geo-table">
@@ -524,7 +526,7 @@
   <script src="../assets/scroll.js"></script>
   <script src="../assets/chemistry/viewer.js?v=3" defer></script>
   <script src="../assets/diagrams/engine.js?v=2" defer></script>
-  <script src="../assets/diagrams/atmosphere.js?v=2" defer></script>
+  <script src="../assets/diagrams/atmosphere.js?v=3" defer></script>
   <script>
   (() => {
     "use strict";

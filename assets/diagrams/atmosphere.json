@@ -3,7 +3,7 @@
   "id": "onyx-atmosphere",
   "title": "Onyx atmospheric atlas",
   "registry": "registry.json",
-  "coordinate_system": "Normalized depth 0–1, not actual altitude or scale; horizontal geometry illustrative.",
+  "coordinate_system": "Schematic normalized pressure-coordinate bands with hydrostatic altitude estimates; horizontal geometry illustrative. Atmospheric domain ends at 0.86; crust below.",
   "layers": [
     {
       "id": "upper",
@@ -29,6 +29,30 @@
         "visibility": 0.9,
         "aerosols": 0.12,
         "chemistry": 0.23
+      },
+      "model": {
+        "pressure_bar": [
+          0.2,
+          1
+        ],
+        "aerosol_mg_m3": 0.12,
+        "SO2_ppmv": 30,
+        "H2S_ppmv": 10,
+        "wind_m_s": 35,
+        "gust_increment_m_s": 10,
+        "wind_direction": "eastward"
+      },
+      "reference_sample": {
+        "depth": 0.095,
+        "pressure_bar": 0.44721,
+        "temperature_K": 244.8,
+        "density_kg_m3": 0.85909,
+        "altitude_km": 29.816,
+        "aerosol_mg_m3": 0.12,
+        "sulfur_ppmv": 40,
+        "extinction_km_inverse": 0.15,
+        "optical_range_km": 19.972,
+        "gross_hydrogen_lift_kg_m3": 0.8148
       }
     },
     {
@@ -55,6 +79,30 @@
         "visibility": 0.65,
         "aerosols": 0.4,
         "chemistry": 0.45
+      },
+      "model": {
+        "pressure_bar": [
+          1,
+          2
+        ],
+        "aerosol_mg_m3": 0.6,
+        "SO2_ppmv": 100,
+        "H2S_ppmv": 40,
+        "wind_m_s": 18,
+        "gust_increment_m_s": 8,
+        "wind_direction": "westward"
+      },
+      "reference_sample": {
+        "depth": 0.31,
+        "pressure_bar": 1.4142,
+        "temperature_K": 287.62,
+        "density_kg_m3": 2.3123,
+        "altitude_km": 23.313,
+        "aerosol_mg_m3": 0.6,
+        "sulfur_ppmv": 140,
+        "extinction_km_inverse": 0.63,
+        "optical_range_km": 4.7551,
+        "gross_hydrogen_lift_kg_m3": 2.1931
       }
     },
     {
@@ -81,6 +129,30 @@
         "visibility": 0.24,
         "aerosols": 0.85,
         "chemistry": 0.65
+      },
+      "model": {
+        "pressure_bar": [
+          2,
+          8
+        ],
+        "aerosol_mg_m3": 8,
+        "SO2_ppmv": 180,
+        "H2S_ppmv": 80,
+        "wind_m_s": 55,
+        "gust_increment_m_s": 25,
+        "wind_direction": "eastward"
+      },
+      "reference_sample": {
+        "depth": 0.54,
+        "pressure_bar": 4,
+        "temperature_K": 332.69,
+        "density_kg_m3": 5.6542,
+        "altitude_km": 16.468,
+        "aerosol_mg_m3": 8,
+        "sulfur_ppmv": 260,
+        "extinction_km_inverse": 8.03,
+        "optical_range_km": 0.37307,
+        "gross_hydrogen_lift_kg_m3": 5.3626
       }
     },
     {
@@ -107,6 +179,30 @@
         "visibility": 0.06,
         "aerosols": 0.72,
         "chemistry": 0.9
+      },
+      "model": {
+        "pressure_bar": [
+          8,
+          30
+        ],
+        "aerosol_mg_m3": 4,
+        "SO2_ppmv": 400,
+        "H2S_ppmv": 150,
+        "wind_m_s": 30,
+        "gust_increment_m_s": 18,
+        "wind_direction": "opposing shear lanes"
+      },
+      "reference_sample": {
+        "depth": 0.755,
+        "pressure_bar": 15.492,
+        "temperature_K": 402.12,
+        "density_kg_m3": 18.117,
+        "altitude_km": 5.9209,
+        "aerosol_mg_m3": 4,
+        "sulfur_ppmv": 550,
+        "extinction_km_inverse": 4.03,
+        "optical_range_km": 0.74336,
+        "gross_hydrogen_lift_kg_m3": 17.183
       }
     },
     {
@@ -117,7 +213,7 @@
         0.86,
         1
       ],
-      "environment": "Solid terrain, deep conduits and possible hydrothermal vents.",
+      "environment": "Solid terrain; readings refer to the air immediately above the crust.",
       "operations": "Later robotic surveys and resource exploration.",
       "temperature": "Unmeasured; thermal anomalies possible",
       "pressure": "Surface pressure unknown",
@@ -133,6 +229,30 @@
         "visibility": null,
         "aerosols": null,
         "chemistry": 0.97
+      },
+      "model": {
+        "pressure_bar": [
+          30,
+          30
+        ],
+        "aerosol_mg_m3": 2,
+        "SO2_ppmv": 550,
+        "H2S_ppmv": 250,
+        "wind_m_s": 3,
+        "gust_increment_m_s": 2,
+        "wind_direction": "variable near ground"
+      },
+      "reference_sample": {
+        "depth": 0.86,
+        "pressure_bar": 30,
+        "temperature_K": 441.11,
+        "density_kg_m3": 31.983,
+        "altitude_km": 0,
+        "aerosol_mg_m3": 2,
+        "sulfur_ppmv": 800,
+        "extinction_km_inverse": 2.03,
+        "optical_range_km": 1.4757,
+        "gross_hydrogen_lift_kg_m3": 30.334
       }
     }
   ],
@@ -145,37 +265,91 @@
           "id": "temperature",
           "label": "Temperature",
           "initial": true,
-          "color": "heat"
+          "color": "heat",
+          "reference": {
+            "basis": "Derived",
+            "glyph": "Temperature wash and orange line.",
+            "description": "Thermal profile is anchored at 290 K / 1.5 bar; subadiabatic slope is a design choice. Affects heat stress, density and buoyancy.",
+            "source_ids": [
+              "gas",
+              "venus"
+            ]
+          }
         },
         {
           "id": "pressure",
           "label": "Pressure",
           "initial": true,
-          "color": "pressure"
+          "color": "pressure",
+          "reference": {
+            "basis": "Model + derived",
+            "glyph": "Purple isobars and dashed line; logarithmic axis in bar, absolute pressure.",
+            "description": "P grows downwards from 0.2 bar to 30 bar at the crust. 1 bar = 100 kPa. The 1–2 bar band is existing Onyx design; surface target is new.",
+            "source_ids": [
+              "venus",
+              "jupiter"
+            ]
+          }
         },
         {
           "id": "density",
           "label": "Gas density",
           "initial": true,
-          "color": "density"
+          "color": "density",
+          "reference": {
+            "basis": "Derived",
+            "glyph": "Teal dots and graph; kilograms of ambient gas per cubic metre.",
+            "description": "Ideal gas ρ = PM/(RT). Approximation is less reliable at high pressure. H₂ cell buoyancy follows this density, not pressure alone.",
+            "source_ids": [
+              "gas",
+              "venus"
+            ]
+          }
         },
         {
           "id": "aerosols",
           "label": "Aerosol density",
           "initial": true,
-          "color": "haze"
+          "color": "haze",
+          "reference": {
+            "basis": "Design estimate",
+            "glyph": "Violet haze and profile trace; suspended mass in mg/m³.",
+            "description": "Organic/mineral aerosol estimate, scenario-adjusted. Effective 1 µm radius, density 1500 kg/m³ and Qext=2 are simplifying assumptions, not a measured size distribution.",
+            "source_ids": [
+              "titan",
+              "clouds"
+            ]
+          }
         },
         {
           "id": "chemistry",
           "label": "Chemical activity",
           "initial": true,
-          "color": "chemistry"
+          "color": "chemistry",
+          "reference": {
+            "basis": "Design estimate",
+            "glyph": "Gold crosses and trace show total sulfur-gas mixing ratio.",
+            "description": "SO₂ and H₂S are tracers of potential chemical exposure; they do not measure reaction rates, pH or corrosivity. Trace O₂ is not breathable. No chemical kinetics solved.",
+            "source_ids": [
+              "venus",
+              "titan"
+            ]
+          }
         },
         {
           "id": "visibility",
           "label": "Visibility",
           "initial": true,
-          "color": "visibility"
+          "color": "visibility",
+          "reference": {
+            "basis": "Derived estimate",
+            "glyph": "Pale horizontal bars and trace indicate daylight optical range.",
+            "description": "5% transmission range, MOR = −ln(0.05)/extinction. It is not visibility at night, or a sensor detection radius.",
+            "source_ids": [
+              "mor",
+              "clouds"
+            ]
+          }
         }
       ]
     },
@@ -187,37 +361,89 @@
           "id": "clouds",
           "label": "Cloud bands",
           "initial": true,
-          "color": "fog"
+          "color": "fog",
+          "reference": {
+            "basis": "Design estimate",
+            "glyph": "Animated violet cloud bands concentrated in the Veil and deep atmosphere.",
+            "description": "Clouds are aerosols, organic/mineral particles and possible acidic condensate, not water oceans. Particle abundance is estimated; thickness spans the diagram's bands, not a prediction of cloud microphysics.",
+            "source_ids": [
+              "clouds",
+              "titan"
+            ]
+          }
         },
         {
           "id": "winds",
           "label": "Wind currents",
           "initial": true,
-          "color": "cold"
+          "color": "cold",
+          "reference": {
+            "basis": "Design estimate",
+            "glyph": "Moving arrows indicate assumed layer flow direction; timeline is accelerated for readability.",
+            "description": "Venus cloud winds can approach 100–120 m/s; Jupiter probe winds reached ~180 m/s in deeper layers. Onyx values are deliberately lower working design targets, with counterflow and shear.",
+            "source_ids": [
+              "clouds",
+              "jupiter"
+            ]
+          }
         },
         {
           "id": "aurora",
           "label": "Aurora",
           "initial": true,
-          "color": "aurora"
+          "color": "aurora",
+          "reference": {
+            "basis": "Analogue + hypothesis",
+            "glyph": "Sage luminous ribbons represent emissions high above all working bands.",
+            "description": "Atomic oxygen 557.7 nm is a real green emission; Onyx magnetosphere, altitude and brightness are unknown. The ribbon is projected above the cloud layers, not located at 0.2 bar.",
+            "source_ids": [
+              "aurora"
+            ]
+          }
         },
         {
           "id": "storms",
           "label": "Electrical storms",
           "initial": true,
-          "color": "risk"
+          "color": "risk",
+          "reference": {
+            "basis": "Design hypothesis",
+            "glyph": "Two dashed storm cells with lightning flashes.",
+            "description": "Charge separation in convective clouds/particles is plausible; Jupiter provides an analogue. Flash animation is accelerated; real flash rate, storm radius, charge and energy are unknown.",
+            "source_ids": [
+              "juno"
+            ]
+          }
         },
         {
           "id": "precipitation",
           "label": "Precipitation",
           "initial": true,
-          "color": "cold"
+          "color": "cold",
+          "reference": {
+            "basis": "Design hypothesis",
+            "glyph": "Falling dashes depict deposition of coarse particles or acid-bearing droplets.",
+            "description": "No global water rain assumed; phase depends on local chemistry, humidity and temperature. Fall-rate and precipitation flux are not yet modeled; particles may evaporate or settle.",
+            "source_ids": [
+              "clouds",
+              "juno"
+            ]
+          }
         },
         {
           "id": "turbulence",
           "label": "Turbulence zones",
           "initial": true,
-          "color": "warm"
+          "color": "warm",
+          "reference": {
+            "basis": "Design estimate",
+            "glyph": "Amber rotating arcs show potential shear/eddy regions.",
+            "description": "Gust increment above nominal flow is a provisional game parameter; not turbulence kinetic energy or a measured eddy radius.",
+            "source_ids": [
+              "jupiter",
+              "clouds"
+            ]
+          }
         }
       ]
     },
@@ -229,31 +455,63 @@
           "id": "islands",
           "label": "Aeroliths",
           "initial": true,
-          "color": "lattice"
+          "color": "lattice",
+          "reference": {
+            "basis": "Onyx design + derived",
+            "glyph": "Wireframe mineral/lattice formations; six schematic aeroliths.",
+            "description": "Small 5–20 m, medium 20–100 m; colony clusters can be hundreds of metres. Actual mass and volume not yet surveyed. Gross H₂ lift excludes structure, living mass, payload and leakage.",
+            "source_ids": [
+              "gas"
+            ]
+          }
         },
         {
           "id": "settlements",
           "label": "Settlements",
           "initial": true,
-          "color": "settlement"
+          "color": "settlement",
+          "reference": {
+            "basis": "Onyx design",
+            "glyph": "Habitat modules represent industrial and research settlements.",
+            "description": "Four illustrated modules across two aeroliths; not a census. Population, actual facility dimensions, installed mass and production remain unspecified.",
+            "source_ids": []
+          }
         },
         {
           "id": "flora",
           "label": "Native luminous organisms",
           "initial": true,
-          "color": "flora"
+          "color": "flora",
+          "reference": {
+            "basis": "Onyx design hypothesis",
+            "glyph": "Pulsing cyan markers represent dispersed luminous colonies, not individual organism counts.",
+            "description": "Light signals may be associated with feeding, communication or reproduction. Density, brightness, wavelength and growth rates are unmeasured; marker frequency is purely visual.",
+            "source_ids": []
+          }
         },
         {
           "id": "terrain",
           "label": "Crust & conduits",
           "initial": true,
-          "color": "warm"
+          "color": "warm",
+          "reference": {
+            "basis": "Onyx design",
+            "glyph": "Angular ground and orange branches depict crust and geological conduits.",
+            "description": "Atmosphere ends at the surface datum; rock pressure and subsurface depths are not plotted. Vents and hydrothermal circulation are plausible, but network depths, flow and composition remain unknown.",
+            "source_ids": []
+          }
         },
         {
           "id": "minerals",
           "label": "Mineral deposits",
           "initial": true,
-          "color": "mineral"
+          "color": "mineral",
+          "reference": {
+            "basis": "Onyx design hypothesis",
+            "glyph": "Two crystal markers indicate prospective deposits.",
+            "description": "Atmospheric deposition and deep hydrothermal deposits are distinct systems. Deposit grade, mass and mineral species are unconfirmed; markers are not resource reserves.",
+            "source_ids": []
+          }
         }
       ]
     },
@@ -265,37 +523,78 @@
           "id": "vehicles",
           "label": "Descent vehicles",
           "initial": true,
-          "color": "visibility"
+          "color": "visibility",
+          "reference": {
+            "basis": "Onyx design",
+            "glyph": "Two symbols distinguish the descent aerostat and remote probe.",
+            "description": "Vehicles require thermal, pressure and corrosion ratings. Local readings describe design loads; actual vehicle rating, mass, descent rate and endurance are not finalized.",
+            "source_ids": [
+              "jupiter"
+            ]
+          }
         },
         {
           "id": "routes",
           "label": "Transport routes",
           "initial": true,
-          "color": "cold"
+          "color": "cold",
+          "reference": {
+            "basis": "Onyx design",
+            "glyph": "Four dashed segments connect survey and settlement nodes.",
+            "description": "Links are conceptual corridors, not distances. Actual route length, fuel use, transit time and drift are not modeled because horizontal scale is undefined.",
+            "source_ids": []
+          }
         },
         {
           "id": "relays",
           "label": "Communications relays",
           "initial": true,
-          "color": "cold"
+          "color": "cold",
+          "reference": {
+            "basis": "Onyx design",
+            "glyph": "Two antenna symbols mark communications repeaters.",
+            "description": "Placement enables planned links between settlement and Veil. Radio frequency, power, range and data rate are not specified; haze MOR does not equal radio range.",
+            "source_ids": []
+          }
         },
         {
           "id": "sensors",
           "label": "Sensor coverage",
           "initial": true,
-          "color": "density"
+          "color": "density",
+          "reference": {
+            "basis": "Onyx design",
+            "glyph": "Dashed teal ellipses around four relay/vehicle nodes denote coverage.",
+            "description": "Coverage is schematic, not distance or beam geometry. Sensor type, range and resolution require equipment specifications; optical MOR is not sensor range.",
+            "source_ids": []
+          }
         },
         {
           "id": "hazards",
           "label": "Hazard zones",
           "initial": true,
-          "color": "risk"
+          "color": "risk",
+          "reference": {
+            "basis": "Design estimate",
+            "glyph": "Dashed red bands denote proposed weather/exposure regions.",
+            "description": "Veil: aerosol, turbulence and electrical exposure. Deep: increasing pressure, heat and chemical attack. No quantified probability or safety threshold; the entire atmosphere is non-breathable.",
+            "source_ids": []
+          }
         },
         {
           "id": "probe",
           "label": "Research probe",
           "initial": true,
-          "color": "accent"
+          "color": "accent",
+          "reference": {
+            "basis": "Derived / schematic",
+            "glyph": "Cyan crosshair and depth slider select the location at which the reference model is evaluated.",
+            "description": "Read pressure, temperature, density, altitude, sulfur gas and optical range. Percent is schematic depth, not altitude or rock penetration. Probe does not imply a real measurement.",
+            "source_ids": [
+              "gas",
+              "mor"
+            ]
+          }
         }
       ]
     }
@@ -318,7 +617,7 @@
       "pollution": 0.6,
       "visibility": 1,
       "settlement": 1,
-      "note": "Early frontier; no finalized atmosphere model."
+      "note": "Reference frontier: atmospheric baseline; proposed values, not observations."
     },
     {
       "id": "industry",
@@ -329,7 +628,7 @@
       "pollution": 1.3,
       "visibility": 0.75,
       "settlement": 1.55,
-      "note": "Illustrative increased industrial aerosol and local activity."
+      "note": "Industrial development: increased aerosol loading, circulation and settlement activity. Bulk P/T held fixed."
     },
     {
       "id": "terraform",
@@ -340,7 +639,7 @@
       "pollution": 0.45,
       "visibility": 1.18,
       "settlement": 1.25,
-      "note": "Hypothetical local atmospheric clearing, not global oxygenation."
+      "note": "Localized terraforming: reduced aerosol loading, not global oxygenation. Bulk P/T held fixed."
     },
     {
       "id": "deterioration",
@@ -351,7 +650,7 @@
       "pollution": 1.7,
       "visibility": 0.5,
       "settlement": 0.7,
-      "note": "Illustrative adverse weather and contamination scenario."
+      "note": "Deterioration: elevated aerosols, winds and storm activity. Bulk P/T held fixed."
     }
   ],
   "objects": [
@@ -519,5 +818,151 @@
       "size": 0.04,
       "detail": "Illustrative unidentified deposit; not an established resource."
     }
-  ]
+  ],
+  "science": {
+    "version": "Onyx reference atmosphere 1.0",
+    "status": "Proposed game reference scenario; not observed data or a complete climate simulation.",
+    "gravity_m_s2": 10,
+    "mean_molar_mass_kg_mol": 0.0391,
+    "gas_constant": 8.314462618,
+    "reference_pressure_bar": 1.5,
+    "reference_temperature_K": 290,
+    "thermal_exponent": 0.14,
+    "surface_pressure_bar": 30,
+    "composition_mole_percent": {
+      "CO2": 70,
+      "N2": 29,
+      "CH4": 0.98,
+      "SO2": 0.01,
+      "H2S": 0.004,
+      "O2": 0.001,
+      "H2O": 0.005
+    },
+    "aerosol": {
+      "effective_radius_um": 1,
+      "particle_density_kg_m3": 1500,
+      "extinction_efficiency": 2,
+      "background_extinction_km_inverse": 0.03,
+      "contrast_threshold": 0.05
+    },
+    "equations": {
+      "pressure": "Interpolate log(P) between the pressure boundaries at each diagram depth; clamp at the air–ground interface.",
+      "temperature": "T = 290 × (P_bar / 1.5)^0.14; selected subadiabatic reference profile, not a climate prediction.",
+      "density": "ρ = 100000 P_bar × M / (R T); ideal-gas approximation; uncertainty increases near crust.",
+      "altitude": "z_km = R × (T_surface − T) / (M × g × 0.14 × 1000), hydrostatic, constant g, altitude above crust.",
+      "aerosol": "β_aerosol = 3 Q C / (4 r ρ_particle) with SI units; scenario multiplies mass concentration relative to the frontier.",
+      "visibility": "MOR_km = −ln(0.05)/(β_background + β_aerosol) with extinction in km⁻¹. Daylight optical range only; actual visibility varies with illumination and particle spectrum.",
+      "lift": "Gross lifting mass per displaced m³ = ρ_ambient − ρ_H2 at the same T and P; excludes structure and payload."
+    },
+    "reference_sources": [
+      {
+        "id": "venus",
+        "title": "NASA Venus fact sheet — dense CO₂ atmosphere and rocky surface",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+      },
+      {
+        "id": "jupiter",
+        "title": "NASA Galileo probe — pressure and wind measurements",
+        "url": "https://ntrs.nasa.gov/citations/20030053065"
+      },
+      {
+        "id": "juno",
+        "title": "NASA Juno — lightning and condensed particles",
+        "url": "https://science.nasa.gov/photojournal/a-mushball-and-shallow-lightning-factory-illustration/"
+      },
+      {
+        "id": "titan",
+        "title": "NASA Titan — methane–nitrogen aerosol photochemistry",
+        "url": "https://www.nasa.gov/general/the-titan-haze-simulation-experiment-on-cosmic/"
+      },
+      {
+        "id": "clouds",
+        "title": "Clouds and Hazes of Venus — measured particle sizes and cloud circulation",
+        "url": "https://link.springer.com/article/10.1007/s11214-018-0552-z"
+      },
+      {
+        "id": "aurora",
+        "title": "NOAA — atomic oxygen auroral emissions",
+        "url": "https://prod-02-asg-www-swpc.woc.noaa.gov/content/aurora-tutorial"
+      },
+      {
+        "id": "gas",
+        "title": "NASA Glenn — ideal gas equation",
+        "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/equation-of-state-ideal-gas-2/"
+      },
+      {
+        "id": "mor",
+        "title": "WMO — meteorological optical range",
+        "url": "https://space.oscar.wmo.int/variables/view/meteorological_optical_range_mor_surface"
+      },
+      {
+        "id": "escape",
+        "title": "NASA — atmospheric loss from mini-Neptunes",
+        "url": "https://science.nasa.gov/missions/hubble/puffy-planets-lose-atmospheres-become-super-earths/"
+      }
+    ],
+    "notes": [
+      "The existing 1–2 bar working band, 290 K example and 0.9–1.2 g gravity range are retained. The new 30 bar surface pressure, reference composition and thermal slope are proposed, not established canon.",
+      "Venus has a rocky surface, ~92 bar and ~737 K at the surface; Jupiter is primarily H₂/He and Galileo reached ~22 bar. Neither is an exact Onyx analogue.",
+      "Top of drawn working atmosphere is 0.2 bar, not the top of the atmosphere. Aurora is a symbolic high-altitude projection above the true working-air scale.",
+      "Band geometry is a schematic pressure-coordinate display; vertical and horizontal distances are not to scale. Crust readings refer to air immediately above ground, not rock.",
+      "Approximate visibility uses a single effective particle radius and excludes detailed multiple scattering, cloud microphysics and daylight variations. All chemistry and weather values are proposed simulation inputs."
+    ],
+    "profiles": {
+      "temperature": {
+        "unit": "K",
+        "short": "Temp",
+        "min": 200,
+        "max": 450,
+        "scale": "linear",
+        "basis": "Derived",
+        "legend": "Warm/cool wash and orange trace. Kelvin (and °C in readouts)."
+      },
+      "pressure": {
+        "unit": "bar",
+        "short": "Pressure",
+        "min": 0.2,
+        "max": 30,
+        "scale": "log",
+        "basis": "Model / derived",
+        "legend": "Purple isobars and dashed trace; equal horizontal distances denote equal pressure ratios."
+      },
+      "density": {
+        "unit": "kg/m³",
+        "short": "Density",
+        "min": 0.3,
+        "max": 40,
+        "scale": "log",
+        "basis": "Derived",
+        "legend": "Teal speckling indicates increasing gas mass per volume; not aerosol concentration."
+      },
+      "aerosols": {
+        "unit": "mg/m³",
+        "short": "Aerosol",
+        "min": 0.03,
+        "max": 50,
+        "scale": "log",
+        "basis": "Design estimate",
+        "legend": "Violet wash indicates suspended particle mass, distinct from gas density."
+      },
+      "chemistry": {
+        "unit": "ppmv",
+        "short": "S gases",
+        "min": 0,
+        "max": 1000,
+        "scale": "linear",
+        "basis": "Design estimate",
+        "legend": "Gold crosses and trace represent SO₂ + H₂S mixing ratio only, not a chemical reaction rate."
+      },
+      "visibility": {
+        "unit": "km",
+        "short": "Visibility",
+        "min": 0.05,
+        "max": 100,
+        "scale": "log",
+        "basis": "Derived estimate",
+        "legend": "Horizontal range bars and pale trace represent daylight optical range, not radio or radar range."
+      }
+    }
+  }
 }
