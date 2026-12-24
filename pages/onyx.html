@@ -30,6 +30,7 @@
     @media print{.molecule canvas{print-color-adjust:exact}.chemistry-table{min-width:0}.geo-swatch .swatch-copy{background:none;color:#222;box-shadow:none}.swatch-copy em{display:none}}
   </style>
   <link rel="stylesheet" href="../assets/chemistry/viewer.css?v=3">
+  <link rel="stylesheet" href="../assets/diagrams/diagram.css?v=1">
 </head>
 <body data-page="pages/onyx.html" data-chapter="">
   <header>
@@ -161,10 +162,38 @@
       </section>
       <section class="section geo-section" id="layers">
         <h2>Vertical geography</h2>
-        <figure class="geo-figure">
-          <img class="technical-diagram" src="../media/atmosphere-profile.svg" alt="Five atmospheric bands, from upper atmosphere through the archipelago and Veil to the crust" width="760" height="700">
-          <figcaption>Conceptual profile, not to scale. Pressure increases with descent; cloud opacity and hazards are distinct from a true liquid ocean. Exact altitude, pressure and temperature boundaries are not fixed.</figcaption>
-        </figure>
+        <div class="atlas" data-onyx-atlas>
+          <div class="atlas-heading">
+            <div><div class="eyebrow">Planetary research terminal</div><h3>Atmospheric atlas</h3></div>
+            <div class="atlas-exports"><a class="action-link atlas-export" href="../assets/diagrams/atmosphere.json" download>Scene data</a><a class="action-link atlas-export" href="../assets/diagrams/registry.json" download>Asset registry</a></div>
+          </div>
+          <div class="atlas-toolbar">
+            <div class="atlas-scenario"></div><div class="atlas-quality"></div><div class="atlas-speed"></div>
+            <div class="atlas-actions"></div>
+          </div>
+          <div class="atlas-main">
+            <div class="atlas-visual">
+              <div class="atlas-stage">
+                <canvas class="atlas-canvas" width="760" height="620" tabindex="0" role="img" aria-label="Interactive schematic 3D atmospheric cross-section. Drag horizontally or use left and right arrow keys to orbit. Select a band or object to inspect."></canvas>
+                <div class="atlas-bands" aria-label="Atmospheric regions"></div>
+                <div class="atlas-loading" role="status">Loading atmospheric atlas…</div>
+                <noscript><img class="atlas-fallback" src="../media/atmosphere-profile.svg" alt="Conceptual vertical atmospheric profile" width="760" height="700"></noscript>
+              </div>
+              <div class="atlas-probe-control"><label for="atlas-depth">Research probe · schematic depth</label><output class="atlas-depth-value" for="atlas-depth">31% · The Archipelago</output><input class="atlas-depth" id="atlas-depth" type="range" min="0" max="100" step="1" value="31"><div class="atlas-range-labels"><span>Upper atmosphere</span><span>Crust</span></div></div>
+              <p class="atlas-tip">Drag horizontally to orbit · Click a formation or band to inspect · Profile traces are relative and illustrative.</p>
+            </div>
+            <div class="atlas-inspector">
+              <div class="atlas-inspector-head"><div class="eyebrow">Research probe</div><h3 class="atlas-region" aria-live="polite">The Archipelago</h3><p class="atlas-environment">Provisional working band.</p></div>
+              <div class="atlas-readings" aria-label="Enabled environmental profiles"></div>
+              <div class="atlas-facts"><div><span class="atlas-mini-label">Operations</span><p class="atlas-operations"></p></div><div><span class="atlas-mini-label">Exposure</span><p class="atlas-hazard"></p></div></div>
+              <div class="atlas-object" hidden><span class="atlas-mini-label">Selected object</span><h4 class="atlas-object-name"></h4><p class="atlas-object-detail"></p></div>
+              <p class="atlas-scenario-note"></p>
+            </div>
+          </div>
+          <div class="atlas-control-heading"><h3>Visualization layers</h3><span>Toggle independent overlays</span></div>
+          <div class="atlas-groups"></div>
+          <p class="atlas-qualification">Conceptual profile, not to scale. Depth is normalized, not measured altitude. Profile traces and scenario changes are illustrative; actual atmospheric composition, pressure and temperature boundaries are not finalized. The only quantitative working-band values are the provisional 1–2 bar range and the 290 K reference example. Cloud opacity is not a liquid ocean.</p>
+        </div>
         <div class="geo-table-wrap">
           <table class="geo-table">
             <thead>
@@ -494,6 +523,8 @@
   <script src="../assets/navigation.js"></script>
   <script src="../assets/scroll.js"></script>
   <script src="../assets/chemistry/viewer.js?v=3" defer></script>
+  <script src="../assets/diagrams/engine.js?v=1" defer></script>
+  <script src="../assets/diagrams/atmosphere.js?v=1" defer></script>
   <script>
   (() => {
     "use strict";

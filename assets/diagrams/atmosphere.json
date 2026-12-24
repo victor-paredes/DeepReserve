@@ -1,0 +1,523 @@
+{
+  "schema_version": 1,
+  "id": "onyx-atmosphere",
+  "title": "Onyx atmospheric atlas",
+  "registry": "registry.json",
+  "coordinate_system": "Normalized depth 0–1, not actual altitude or scale; horizontal geometry illustrative.",
+  "layers": [
+    {
+      "id": "upper",
+      "name": "Upper atmosphere",
+      "short": "UPPER ATMOSPHERE",
+      "range": [
+        0,
+        0.19
+      ],
+      "environment": "Thinner, more sunlit; auroral emissions at higher altitudes.",
+      "operations": "Lightweight colonies and observation stations.",
+      "temperature": "Cooler in this illustrative profile; unmeasured",
+      "pressure": "Lower than working band",
+      "density": "Relatively low",
+      "visibility": "Relatively open",
+      "aerosols": "Low",
+      "chemistry": "Background atmosphere; UV exposure",
+      "hazard": "Radiation and wind",
+      "levels": {
+        "temperature": 0.18,
+        "pressure": 0.1,
+        "density": 0.12,
+        "visibility": 0.9,
+        "aerosols": 0.12,
+        "chemistry": 0.23
+      }
+    },
+    {
+      "id": "archipelago",
+      "name": "The Archipelago",
+      "short": "THE ARCHIPELAGO",
+      "range": [
+        0.19,
+        0.43
+      ],
+      "environment": "Provisional 1–2 bar working band; buoyant islands and settlements.",
+      "operations": "Mining, logistics, exploration and local terraforming.",
+      "temperature": "290 K / 17°C reference example only",
+      "pressure": "~1–2 bar (provisional)",
+      "density": "Moderate; composition dependent",
+      "visibility": "Variable haze",
+      "aerosols": "Moderate",
+      "chemistry": "CO₂–N₂ with methane and sulfur gases",
+      "hazard": "Drift, payload and chemical exposure",
+      "levels": {
+        "temperature": 0.42,
+        "pressure": 0.33,
+        "density": 0.35,
+        "visibility": 0.65,
+        "aerosols": 0.4,
+        "chemistry": 0.45
+      }
+    },
+    {
+      "id": "veil",
+      "name": "The Veil",
+      "short": "THE VEIL",
+      "range": [
+        0.43,
+        0.65
+      ],
+      "environment": "Dense aerosol bands and reduced visibility; not an ocean.",
+      "operations": "Instrument navigation, relay networks and descent probes.",
+      "temperature": "Unknown; illustrative profile trends warmer",
+      "pressure": "Increasing with descent",
+      "density": "Increasing",
+      "visibility": "Low",
+      "aerosols": "High",
+      "chemistry": "Suspended organic and mineral particles",
+      "hazard": "Turbulence, contamination and loss of visibility",
+      "levels": {
+        "temperature": 0.57,
+        "pressure": 0.56,
+        "density": 0.62,
+        "visibility": 0.24,
+        "aerosols": 0.85,
+        "chemistry": 0.65
+      }
+    },
+    {
+      "id": "deep",
+      "name": "Deep atmosphere",
+      "short": "DEEP ATMOSPHERE",
+      "range": [
+        0.65,
+        0.86
+      ],
+      "environment": "Dark, high-pressure, chemically active atmosphere.",
+      "operations": "Pressure-rated aerostats, probes, remote instruments.",
+      "temperature": "Potentially hot; unconstrained",
+      "pressure": "High; unquantified",
+      "density": "Potentially high; state dependent",
+      "visibility": "Very low",
+      "aerosols": "Variable; condensates possible",
+      "chemistry": "Potential aggressive gases and condensates",
+      "hazard": "Pressure, heat and corrosion",
+      "levels": {
+        "temperature": 0.83,
+        "pressure": 0.9,
+        "density": 0.87,
+        "visibility": 0.06,
+        "aerosols": 0.72,
+        "chemistry": 0.9
+      }
+    },
+    {
+      "id": "crust",
+      "name": "Planetary crust",
+      "short": "PLANETARY CRUST",
+      "range": [
+        0.86,
+        1
+      ],
+      "environment": "Solid terrain, deep conduits and possible hydrothermal vents.",
+      "operations": "Later robotic surveys and resource exploration.",
+      "temperature": "Unmeasured; thermal anomalies possible",
+      "pressure": "Surface pressure unknown",
+      "density": "Solid terrain; gas density not applicable",
+      "visibility": "Unmapped",
+      "aerosols": "Not established",
+      "chemistry": "Potential brines and hydrothermal minerals",
+      "hazard": "Unmapped terrain and extreme conditions",
+      "levels": {
+        "temperature": 0.94,
+        "pressure": 1,
+        "density": null,
+        "visibility": null,
+        "aerosols": null,
+        "chemistry": 0.97
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "atmosphere",
+      "name": "Atmospheric profiles",
+      "items": [
+        {
+          "id": "temperature",
+          "label": "Temperature",
+          "initial": false,
+          "color": "heat"
+        },
+        {
+          "id": "pressure",
+          "label": "Pressure",
+          "initial": true,
+          "color": "pressure"
+        },
+        {
+          "id": "density",
+          "label": "Gas density",
+          "initial": false,
+          "color": "density"
+        },
+        {
+          "id": "aerosols",
+          "label": "Aerosol density",
+          "initial": false,
+          "color": "haze"
+        },
+        {
+          "id": "chemistry",
+          "label": "Chemical activity",
+          "initial": false,
+          "color": "chemistry"
+        },
+        {
+          "id": "visibility",
+          "label": "Visibility",
+          "initial": false,
+          "color": "visibility"
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "name": "Weather & circulation",
+      "items": [
+        {
+          "id": "clouds",
+          "label": "Cloud bands",
+          "initial": true,
+          "color": "fog"
+        },
+        {
+          "id": "winds",
+          "label": "Wind currents",
+          "initial": true,
+          "color": "cold"
+        },
+        {
+          "id": "aurora",
+          "label": "Aurora",
+          "initial": true,
+          "color": "aurora"
+        },
+        {
+          "id": "storms",
+          "label": "Electrical storms",
+          "initial": false,
+          "color": "risk"
+        },
+        {
+          "id": "precipitation",
+          "label": "Precipitation",
+          "initial": false,
+          "color": "cold"
+        },
+        {
+          "id": "turbulence",
+          "label": "Turbulence zones",
+          "initial": false,
+          "color": "warm"
+        }
+      ]
+    },
+    {
+      "id": "geography",
+      "name": "Geography & ecology",
+      "items": [
+        {
+          "id": "islands",
+          "label": "Aeroliths",
+          "initial": true,
+          "color": "lattice"
+        },
+        {
+          "id": "settlements",
+          "label": "Settlements",
+          "initial": true,
+          "color": "settlement"
+        },
+        {
+          "id": "flora",
+          "label": "Native luminous organisms",
+          "initial": false,
+          "color": "flora"
+        },
+        {
+          "id": "terrain",
+          "label": "Crust & conduits",
+          "initial": true,
+          "color": "warm"
+        },
+        {
+          "id": "minerals",
+          "label": "Mineral deposits",
+          "initial": false,
+          "color": "mineral"
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "name": "Operations & instruments",
+      "items": [
+        {
+          "id": "vehicles",
+          "label": "Descent vehicles",
+          "initial": true,
+          "color": "visibility"
+        },
+        {
+          "id": "routes",
+          "label": "Transport routes",
+          "initial": false,
+          "color": "cold"
+        },
+        {
+          "id": "relays",
+          "label": "Communications relays",
+          "initial": false,
+          "color": "cold"
+        },
+        {
+          "id": "sensors",
+          "label": "Sensor coverage",
+          "initial": false,
+          "color": "density"
+        },
+        {
+          "id": "hazards",
+          "label": "Hazard zones",
+          "initial": false,
+          "color": "risk"
+        },
+        {
+          "id": "probe",
+          "label": "Research probe",
+          "initial": true,
+          "color": "accent"
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    "temperature",
+    "pressure",
+    "density",
+    "aerosols",
+    "chemistry",
+    "visibility"
+  ],
+  "scenarios": [
+    {
+      "id": "frontier",
+      "label": "Original frontier",
+      "cloud": 0.92,
+      "wind": 0.8,
+      "storm": 0.65,
+      "pollution": 0.6,
+      "visibility": 1,
+      "settlement": 1,
+      "note": "Early frontier; no finalized atmosphere model."
+    },
+    {
+      "id": "industry",
+      "label": "Industrial development",
+      "cloud": 1.13,
+      "wind": 1,
+      "storm": 0.78,
+      "pollution": 1.3,
+      "visibility": 0.75,
+      "settlement": 1.55,
+      "note": "Illustrative increased industrial aerosol and local activity."
+    },
+    {
+      "id": "terraform",
+      "label": "Localized terraforming",
+      "cloud": 0.69,
+      "wind": 0.75,
+      "storm": 0.55,
+      "pollution": 0.45,
+      "visibility": 1.18,
+      "settlement": 1.25,
+      "note": "Hypothetical local atmospheric clearing, not global oxygenation."
+    },
+    {
+      "id": "deterioration",
+      "label": "Environmental deterioration",
+      "cloud": 1.25,
+      "wind": 1.4,
+      "storm": 1.35,
+      "pollution": 1.7,
+      "visibility": 0.5,
+      "settlement": 0.7,
+      "note": "Illustrative adverse weather and contamination scenario."
+    }
+  ],
+  "objects": [
+    {
+      "id": "upper-island",
+      "name": "Upper survey aerolith",
+      "model": "aerolith",
+      "layer": "islands",
+      "x": 0.38,
+      "y": 0.105,
+      "z": 0.3,
+      "size": 0.1,
+      "detail": "Lightweight observation platform in the thinner working atmosphere."
+    },
+    {
+      "id": "upper-fragment",
+      "name": "High-altitude formation",
+      "model": "aerolith",
+      "layer": "islands",
+      "x": -0.62,
+      "y": 0.135,
+      "z": -0.1,
+      "size": 0.065,
+      "detail": "Illustrative small buoyant fragment."
+    },
+    {
+      "id": "harbor",
+      "name": "Main settlement aerolith",
+      "model": "aerolith",
+      "layer": "islands",
+      "x": 0.1,
+      "y": 0.295,
+      "z": 0.02,
+      "size": 0.235,
+      "detail": "Mineral skin, load-bearing lattice and sealed hydrogen chambers. Payload determines equilibrium altitude.",
+      "children": [
+        {
+          "model": "habitat",
+          "layer": "settlements",
+          "x": -0.32,
+          "y": -0.04,
+          "z": 0.03,
+          "size": 0.28
+        },
+        {
+          "model": "habitat",
+          "layer": "settlements",
+          "x": 0.08,
+          "y": -0.04,
+          "z": -0.16,
+          "size": 0.22
+        },
+        {
+          "model": "habitat",
+          "layer": "settlements",
+          "x": 0.4,
+          "y": -0.04,
+          "z": 0.11,
+          "size": 0.17
+        },
+        {
+          "model": "relay",
+          "layer": "relays",
+          "x": -0.66,
+          "y": -0.04,
+          "z": 0.02,
+          "size": 0.16
+        }
+      ]
+    },
+    {
+      "id": "satellite",
+      "name": "Satellite aerolith",
+      "model": "aerolith",
+      "layer": "islands",
+      "x": -0.63,
+      "y": 0.36,
+      "z": 0.37,
+      "size": 0.114,
+      "detail": "Smaller neighboring island with independent buoyancy."
+    },
+    {
+      "id": "east",
+      "name": "Industrial satellite",
+      "model": "aerolith",
+      "layer": "islands",
+      "x": 0.7,
+      "y": 0.25,
+      "z": -0.22,
+      "size": 0.098,
+      "detail": "Potential extraction site, illustrated only.",
+      "children": [
+        {
+          "model": "habitat",
+          "layer": "settlements",
+          "x": 0.04,
+          "y": -0.05,
+          "z": 0,
+          "size": 0.4
+        }
+      ]
+    },
+    {
+      "id": "veil-island",
+      "name": "Veil formation",
+      "model": "aerolith",
+      "layer": "islands",
+      "x": 0.04,
+      "y": 0.565,
+      "z": -0.2,
+      "size": 0.135,
+      "detail": "Partially obscured by aerosol bands; survey instruments required.",
+      "children": [
+        {
+          "model": "relay",
+          "layer": "relays",
+          "x": 0.21,
+          "y": -0.04,
+          "z": 0.06,
+          "size": 0.24
+        }
+      ]
+    },
+    {
+      "id": "descent",
+      "name": "Pressure-rated aerostat",
+      "model": "aerostat",
+      "layer": "vehicles",
+      "x": 0.31,
+      "y": 0.755,
+      "z": 0.24,
+      "size": 0.09,
+      "detail": "Hypothetical deep-atmosphere research vehicle; operating limits remain provisional."
+    },
+    {
+      "id": "deep-probe",
+      "name": "Remote descent probe",
+      "model": "observationProbe",
+      "layer": "vehicles",
+      "x": -0.44,
+      "y": 0.715,
+      "z": -0.25,
+      "size": 0.045,
+      "detail": "Remote sensor package for pressure, temperature and atmospheric chemistry."
+    },
+    {
+      "id": "deposit-a",
+      "name": "Potential crust deposit",
+      "model": "mineral",
+      "layer": "minerals",
+      "x": -0.45,
+      "y": 0.955,
+      "z": 0.05,
+      "size": 0.05,
+      "detail": "Unconfirmed mineralization near a hypothetical conduit."
+    },
+    {
+      "id": "deposit-b",
+      "name": "Potential crust deposit",
+      "model": "mineral",
+      "layer": "minerals",
+      "x": 0.46,
+      "y": 0.925,
+      "z": -0.31,
+      "size": 0.04,
+      "detail": "Illustrative unidentified deposit; not an established resource."
+    }
+  ]
+}

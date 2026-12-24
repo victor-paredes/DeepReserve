@@ -1,0 +1,905 @@
+{
+  "schema_version": 1,
+  "name": "Onyx visualization registry",
+  "description": "Shared palette, named reusable materials, original parametric 3D model meshes and linked domain catalogs. Model units are illustrative.",
+  "catalogs": {
+    "chemistry": "../chemistry/catalog.json"
+  },
+  "ui": {
+    "stylesheet": "../site.css",
+    "components": "../ui.js",
+    "guide": "../UI_COMPONENTS.md"
+  },
+  "theme": {
+    "chemistry_style": "catalogs.chemistry.style",
+    "colors": {
+      "sky": "#0D1D30",
+      "deep": "#080F1B",
+      "bandPurple": "#504865",
+      "fog": "#716986",
+      "haze": "#998BAE",
+      "aurora": "#A9BD9B",
+      "warm": "#D0A17A",
+      "cold": "#86CDE7",
+      "heat": "#E8A16F",
+      "pressure": "#C5A3F5",
+      "density": "#78C6B7",
+      "chemistry": "#E0BA73",
+      "visibility": "#A6B7CE",
+      "risk": "#E98292",
+      "mineral": "#A1D4C8",
+      "rock": "#35455E",
+      "rockFace": "#26384D",
+      "lattice": "#6FA4BB",
+      "surface": "#56728B",
+      "settlement": "#A9BD9B",
+      "flora": "#87CDD9",
+      "midSky": "#1D263C",
+      "midVeil": "#29243C",
+      "panel": "#071522",
+      "temperatureNeutral": "#BBADC3"
+    },
+    "material_style": {
+      "face_opacity": 0.52,
+      "edge_opacity": 0.92,
+      "wire_opacity": 0.52
+    }
+  },
+  "materials": {
+    "rock": {
+      "color": "rock"
+    },
+    "rockFace": {
+      "color": "rockFace"
+    },
+    "surface": {
+      "color": "surface"
+    },
+    "settlement": {
+      "color": "settlement"
+    },
+    "lattice": {
+      "color": "lattice"
+    },
+    "metal": {
+      "color": "visibility"
+    },
+    "warm": {
+      "color": "warm"
+    },
+    "mineral": {
+      "color": "mineral"
+    },
+    "flora": {
+      "color": "flora"
+    }
+  },
+  "models": {
+    "aerolith": {
+      "vertices": [
+        [
+          -1,
+          0,
+          -0.1
+        ],
+        [
+          -0.55,
+          0,
+          -0.7
+        ],
+        [
+          0.3,
+          0,
+          -0.65
+        ],
+        [
+          1,
+          0,
+          -0.15
+        ],
+        [
+          0.65,
+          0,
+          0.55
+        ],
+        [
+          -0.4,
+          0,
+          0.68
+        ],
+        [
+          -0.72,
+          0.4,
+          -0.072
+        ],
+        [
+          -0.396,
+          0.4,
+          -0.504
+        ],
+        [
+          0.216,
+          0.4,
+          -0.46799999999999997
+        ],
+        [
+          0.72,
+          0.4,
+          -0.108
+        ],
+        [
+          0.46799999999999997,
+          0.4,
+          0.396
+        ],
+        [
+          -0.288,
+          0.4,
+          0.48960000000000004
+        ],
+        [
+          0.08,
+          0.85,
+          0.04
+        ],
+        [
+          -0.32,
+          -0.055,
+          -0.16
+        ],
+        [
+          0.18,
+          -0.035,
+          0.14
+        ],
+        [
+          0.56,
+          -0.035,
+          -0.11
+        ]
+      ],
+      "faces": [
+        {
+          "v": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "material": "surface"
+        },
+        {
+          "v": [
+            0,
+            1,
+            7,
+            6
+          ],
+          "material": "rock"
+        },
+        {
+          "v": [
+            1,
+            2,
+            8,
+            7
+          ],
+          "material": "rockFace"
+        },
+        {
+          "v": [
+            2,
+            3,
+            9,
+            8
+          ],
+          "material": "rock"
+        },
+        {
+          "v": [
+            3,
+            4,
+            10,
+            9
+          ],
+          "material": "rockFace"
+        },
+        {
+          "v": [
+            4,
+            5,
+            11,
+            10
+          ],
+          "material": "rock"
+        },
+        {
+          "v": [
+            5,
+            0,
+            6,
+            11
+          ],
+          "material": "rockFace"
+        },
+        {
+          "v": [
+            6,
+            7,
+            12
+          ],
+          "material": "rockFace"
+        },
+        {
+          "v": [
+            7,
+            8,
+            12
+          ],
+          "material": "rock"
+        },
+        {
+          "v": [
+            8,
+            9,
+            12
+          ],
+          "material": "rockFace"
+        },
+        {
+          "v": [
+            9,
+            10,
+            12
+          ],
+          "material": "rock"
+        },
+        {
+          "v": [
+            10,
+            11,
+            12
+          ],
+          "material": "rockFace"
+        },
+        {
+          "v": [
+            11,
+            6,
+            12
+          ],
+          "material": "rock"
+        }
+      ],
+      "edges": [
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ]
+      ]
+    },
+    "habitat": {
+      "vertices": [
+        [
+          -0.5,
+          0,
+          -0.5
+        ],
+        [
+          0.5,
+          0,
+          -0.5
+        ],
+        [
+          0.5,
+          0,
+          0.5
+        ],
+        [
+          -0.5,
+          0,
+          0.5
+        ],
+        [
+          -0.5,
+          -0.8,
+          -0.5
+        ],
+        [
+          0.5,
+          -0.8,
+          -0.5
+        ],
+        [
+          0.5,
+          -0.8,
+          0.5
+        ],
+        [
+          -0.5,
+          -0.8,
+          0.5
+        ]
+      ],
+      "faces": [
+        {
+          "v": [
+            0,
+            1,
+            5,
+            4
+          ],
+          "material": "settlement"
+        },
+        {
+          "v": [
+            1,
+            2,
+            6,
+            5
+          ],
+          "material": "rock"
+        },
+        {
+          "v": [
+            2,
+            3,
+            7,
+            6
+          ],
+          "material": "surface"
+        },
+        {
+          "v": [
+            3,
+            0,
+            4,
+            7
+          ],
+          "material": "rock"
+        },
+        {
+          "v": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "material": "settlement"
+        }
+      ]
+    },
+    "relay": {
+      "vertices": [
+        [
+          -0.22,
+          0,
+          -0.22
+        ],
+        [
+          0.22,
+          0,
+          -0.22
+        ],
+        [
+          0.22,
+          0,
+          0.22
+        ],
+        [
+          -0.22,
+          0,
+          0.22
+        ],
+        [
+          0,
+          -1.5,
+          0
+        ],
+        [
+          -0.48,
+          -0.7,
+          0
+        ],
+        [
+          0.48,
+          -0.7,
+          0
+        ]
+      ],
+      "faces": [
+        {
+          "v": [
+            0,
+            1,
+            4
+          ],
+          "material": "metal"
+        },
+        {
+          "v": [
+            1,
+            2,
+            4
+          ],
+          "material": "surface"
+        },
+        {
+          "v": [
+            2,
+            3,
+            4
+          ],
+          "material": "metal"
+        },
+        {
+          "v": [
+            3,
+            0,
+            4
+          ],
+          "material": "surface"
+        }
+      ],
+      "edges": [
+        [
+          5,
+          6
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    "aerostat": {
+      "vertices": [
+        [
+          0,
+          -0.5,
+          -0.8
+        ],
+        [
+          0,
+          -0.5,
+          0.8
+        ],
+        [
+          -0.8,
+          -0.5,
+          0
+        ],
+        [
+          0.8,
+          -0.5,
+          0
+        ],
+        [
+          0,
+          -1.02,
+          0
+        ],
+        [
+          0,
+          0.02,
+          0
+        ],
+        [
+          -0.23,
+          0.23,
+          -0.22
+        ],
+        [
+          0.23,
+          0.23,
+          -0.22
+        ],
+        [
+          0.23,
+          0.23,
+          0.22
+        ],
+        [
+          -0.23,
+          0.23,
+          0.22
+        ],
+        [
+          -0.23,
+          0.57,
+          -0.22
+        ],
+        [
+          0.23,
+          0.57,
+          -0.22
+        ],
+        [
+          0.23,
+          0.57,
+          0.22
+        ],
+        [
+          -0.23,
+          0.57,
+          0.22
+        ]
+      ],
+      "faces": [
+        {
+          "v": [
+            0,
+            2,
+            4
+          ],
+          "material": "metal"
+        },
+        {
+          "v": [
+            2,
+            1,
+            4
+          ],
+          "material": "metal"
+        },
+        {
+          "v": [
+            1,
+            3,
+            4
+          ],
+          "material": "metal"
+        },
+        {
+          "v": [
+            3,
+            0,
+            4
+          ],
+          "material": "metal"
+        },
+        {
+          "v": [
+            0,
+            2,
+            5
+          ],
+          "material": "metal"
+        },
+        {
+          "v": [
+            2,
+            1,
+            5
+          ],
+          "material": "metal"
+        },
+        {
+          "v": [
+            1,
+            3,
+            5
+          ],
+          "material": "metal"
+        },
+        {
+          "v": [
+            3,
+            0,
+            5
+          ],
+          "material": "metal"
+        },
+        {
+          "v": [
+            6,
+            7,
+            11,
+            10
+          ],
+          "material": "warm"
+        },
+        {
+          "v": [
+            7,
+            8,
+            12,
+            11
+          ],
+          "material": "surface"
+        },
+        {
+          "v": [
+            8,
+            9,
+            13,
+            12
+          ],
+          "material": "warm"
+        },
+        {
+          "v": [
+            9,
+            6,
+            10,
+            13
+          ],
+          "material": "surface"
+        },
+        {
+          "v": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "material": "rock"
+        }
+      ],
+      "edges": [
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ]
+      ]
+    },
+    "mineral": {
+      "vertices": [
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          -0.48,
+          -0.2,
+          -0.48
+        ],
+        [
+          0.48,
+          -0.2,
+          -0.48
+        ],
+        [
+          0.48,
+          -0.2,
+          0.48
+        ],
+        [
+          -0.48,
+          -0.2,
+          0.48
+        ],
+        [
+          0,
+          0.25,
+          0
+        ]
+      ],
+      "faces": [
+        {
+          "v": [
+            0,
+            1,
+            2
+          ],
+          "material": "mineral"
+        },
+        {
+          "v": [
+            0,
+            2,
+            3
+          ],
+          "material": "mineral"
+        },
+        {
+          "v": [
+            0,
+            3,
+            4
+          ],
+          "material": "mineral"
+        },
+        {
+          "v": [
+            0,
+            4,
+            1
+          ],
+          "material": "mineral"
+        },
+        {
+          "v": [
+            5,
+            2,
+            1
+          ],
+          "material": "mineral"
+        },
+        {
+          "v": [
+            5,
+            3,
+            2
+          ],
+          "material": "mineral"
+        },
+        {
+          "v": [
+            5,
+            4,
+            3
+          ],
+          "material": "mineral"
+        },
+        {
+          "v": [
+            5,
+            1,
+            4
+          ],
+          "material": "mineral"
+        }
+      ]
+    },
+    "observationProbe": {
+      "vertices": [
+        [
+          0,
+          -0.65,
+          0
+        ],
+        [
+          0.45,
+          0,
+          0
+        ],
+        [
+          0,
+          0.45,
+          0
+        ],
+        [
+          -0.45,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0.45
+        ],
+        [
+          0,
+          0,
+          -0.45
+        ]
+      ],
+      "faces": [
+        {
+          "v": [
+            0,
+            1,
+            4
+          ],
+          "material": "metal"
+        },
+        {
+          "v": [
+            0,
+            4,
+            3
+          ],
+          "material": "metal"
+        },
+        {
+          "v": [
+            0,
+            3,
+            5
+          ],
+          "material": "metal"
+        },
+        {
+          "v": [
+            0,
+            5,
+            1
+          ],
+          "material": "metal"
+        },
+        {
+          "v": [
+            2,
+            4,
+            1
+          ],
+          "material": "metal"
+        },
+        {
+          "v": [
+            2,
+            3,
+            4
+          ],
+          "material": "metal"
+        },
+        {
+          "v": [
+            2,
+            5,
+            3
+          ],
+          "material": "metal"
+        },
+        {
+          "v": [
+            2,
+            1,
+            5
+          ],
+          "material": "metal"
+        }
+      ]
+    }
+  }
+}
