@@ -200,26 +200,77 @@
     }
     return outlineCache.get(path);
   }
-  let groupCounter=0;
-  const groups=new WeakMap();
+  // All generated levels share the same disclosure controller. Keep the
+  // native details open during exit so its content can animate to zero.
+  // Native named-details exclusivity is deliberately replaced with logical
+  // sibling state; otherwise the browser hides the previous branch instantly.
+  const disclosureStates=new WeakMap();
+  let animateNavigation=false;
+  const motionQuery=matchMedia("(prefers-reduced-motion: reduce)");
+  const reduceMotion=()=>window.OnyxSettings?.reduced()??motionQuery.matches;
+  const expanded=d=>d.dataset.navExpanded==="true";
+  const animateNow=()=>animateNavigation&&!reduceMotion();
   function assignBranch(details,key){
-    details.dataset.navKey=key;
-    const parent=details.parentElement;
-    if(!groups.has(parent))groups.set(parent,"onyx-side-"+(++groupCounter));
-    // Native named details enforce exclusive siblings where supported.
-    // Explicit sibling closing below also covers older browsers.
-    details.setAttribute("name",groups.get(parent));
+    details.dataset.navKey=key;details.removeAttribute("name");
+    const summary=details.querySelector(":scope > summary");
+    const content=details.querySelector(":scope > .missionlist");
+    const shell=node("div","nav-disclosure"),clip=node("div","nav-disclosure-clip");
+    content.before(shell);shell.append(clip);clip.append(content);
+    const initial=details.open;
+    details.dataset.navExpanded=String(initial);
+    summary.setAttribute("aria-expanded",String(initial));shell.inert=!initial;
+    const state={summary,shell,timer:0};disclosureStates.set(details,state);
+    shell.addEventListener("transitionend",e=>{
+      if(e.target===shell&&e.propertyName==="grid-template-rows"&&!expanded(details))finishClose(details);
+    });
+  }
+  function finishClose(details){
+    const state=disclosureStates.get(details);if(!state||expanded(details))return;
+    clearTimeout(state.timer);state.timer=0;details.open=false;
+  }
+  function setBranch(details,on){
+    if(!managed(details))return;
+    const state=disclosureStates.get(details);if(!state||expanded(details)===on)return;
+    clearTimeout(state.timer);state.timer=0;
+    if(on){
+      if(!details.open){
+        details.open=true;
+        // Establish the collapsed geometry before entering; prevents first-open
+        // flashes and works with Safari's native details content box.
+        if(animateNow())state.shell.getBoundingClientRect();
+      }
+      details.dataset.navExpanded="true";
+      state.summary.setAttribute("aria-expanded","true");state.shell.inert=false;
+      const record=pageBranches.get(details.dataset.navKey);
+      if(record&&record.path!==current)loadBranch(record);
+    }else{
+      if(state.shell.contains(document.activeElement))state.summary.focus({preventScroll:true});
+      details.dataset.navExpanded="false";
+      state.summary.setAttribute("aria-expanded","false");state.shell.inert=true;
+      if(animateNow()&&details.open)state.timer=setTimeout(()=>finishClose(details),440);
+      else finishClose(details);
+    }
+    if(animateNavigation)saveState();
   }
   function closePeers(details){
-    for(const peer of directBranches(details.parentElement))if(peer!==details&&peer.open)peer.open=false;
+    for(const peer of directBranches(details.parentElement))if(peer!==details&&expanded(peer))setBranch(peer,false);
   }
-  function openBranch(details){if(!managed(details))return;closePeers(details);details.open=true;}
+  function openBranch(details){if(!managed(details))return;closePeers(details);setBranch(details,true);}
+  function toggleBranch(details){if(expanded(details))setBranch(details,false);else openBranch(details);}
   function reveal(el){
     const parents=[];for(let d=el.closest("details[data-nav-key]");d;d=d.parentElement.closest("details[data-nav-key]"))parents.unshift(d);
     for(const d of parents)openBranch(d);
   }
   function saveState(){
-    try{sessionStorage.setItem(navKey,JSON.stringify([...sidebar.querySelectorAll("details[data-nav-key][open]")].map(d=>d.dataset.navKey)));}catch{}
+    try{sessionStorage.setItem(navKey,JSON.stringify([...sidebar.querySelectorAll('details[data-nav-key][data-nav-expanded="true"]')].map(d=>d.dataset.navKey)));}catch{}
+  }
+  function showOutline(record,show){
+    const shell=record.outlineShell;
+    if(show&&shell.dataset.revealed!=="true"){
+      record.outline.hidden=false;
+      if(animateNow())shell.getBoundingClientRect();
+      shell.dataset.revealed="true";
+    }else if(!show){shell.dataset.revealed="false";record.outline.hidden=true;}
   }
 
   function renderOutline(items,parent,path){
@@ -240,7 +291,7 @@
     record.loaded=true;record.loading=false;
     record.outline.replaceChildren();
     renderOutline(items,record.outline,record.path);
-    record.outline.hidden=!items.length;
+    showOutline(record,!!items.length);record.branch.removeAttribute("data-nav-loading");record.branch.querySelector(":scope > summary")?.removeAttribute("aria-busy");
     if(!items.length&&!record.hasChildren){
       // An empty page remains a normal navigation destination, with no
       // misleading disclosure or placeholder.
@@ -256,13 +307,12 @@
   }
   function loadBranch(record){
     if(record.loaded||record.loading)return;
-    record.loading=true;record.outline.hidden=false;
-    record.outline.replaceChildren(node("span","nav-section-status","Loading sections…"));
+    record.loading=true;record.branch.dataset.navLoading="true";record.branch.querySelector(":scope > summary")?.setAttribute("aria-busy","true");
     getOutline(record.path).then(items=>installOutline(record,items)).catch(()=>{
-      record.loading=false;record.outline.replaceChildren();
+      record.loading=false;record.branch.removeAttribute("data-nav-loading");record.branch.querySelector(":scope > summary")?.removeAttribute("aria-busy");record.outline.replaceChildren();
       const retry=node("button","navbtn nav-section-retry","Retry loading sections");retry.type="button";
       retry.addEventListener("click",()=>loadBranch(record));
-      record.outline.append(node("span","nav-section-status","Sections unavailable here. Open the page to see its headings."),retry);
+      record.outline.append(node("span","nav-section-status","Sections unavailable here. Open the page to see its headings."),retry);showOutline(record,true);
     });
   }
 
@@ -280,9 +330,9 @@
     }else branch.classList.add("nav-page-branch");
     const children=branch.querySelector(":scope > .missionlist");
     const outline=node("nav","nav-page-outline");outline.setAttribute("aria-label","Page sections");
-    outline.hidden=true;children.prepend(outline);
+    const outlineShell=node("div","nav-outline-reveal"),outlineClip=node("div","nav-disclosure-clip");outlineShell.dataset.revealed="false";outlineShell.append(outlineClip);outlineClip.append(outline);outline.hidden=true;children.prepend(outlineShell);
     assignBranch(branch,path);
-    const record={path,branch,link,outline,hasChildren,loaded:false,loading:false};
+    const record={path,branch,link,outline,outlineShell,hasChildren,loaded:false,loading:false};
     pageBranches.set(path,record);
     if(path===current){link.classList.add("active");link.setAttribute("aria-current","page");}
   }
@@ -306,15 +356,6 @@
   }
   function refreshSection(){if(!queued){queued=true;requestAnimationFrame(updateSection);}}
   function revealHash(){const link=headingLinks.get(decodedHash());if(link){reveal(link);saveState();}refreshSection();}
-  sidebar.addEventListener("toggle",event=>{
-    const d=event.target;if(!managed(d))return;
-    if(d.open){
-      closePeers(d);
-      const record=pageBranches.get(d.dataset.navKey);if(record)loadBranch(record);
-    }
-    saveState();
-  },true);
-
   const currentRecord=pageBranches.get(current);
   if(currentRecord){
     // The current page wins over any previously expanded sibling.
@@ -322,19 +363,24 @@
     installOutline(currentRecord,localOutline);
     revealHash();
   }
+  // Initial restored state is laid out immediately, before enabling motion.
+  saveState();requestAnimationFrame(()=>{animateNavigation=true;sidebar.classList.add("nav-motion-ready");});
+  const settleReducedMotion=()=>{if(reduceMotion())for(const d of sidebar.querySelectorAll('details[data-nav-key][data-nav-expanded="false"][open]'))finishClose(d);};
+  motionQuery.addEventListener("change",settleReducedMotion);window.addEventListener("onyx:settings",settleReducedMotion);
   window.addEventListener("scroll",refreshSection,{passive:true});
   window.addEventListener("hashchange",revealHash);
   window.addEventListener("resize",refreshSection);
   window.addEventListener("load",()=>{refreshSection();const hash=decodedHash(),target=hash&&document.getElementById(hash);if(hash.startsWith("nav-")&&target&&performance.getEntriesByType("navigation")[0]?.type==="navigate"&&Math.abs(target.getBoundingClientRect().top)>window.innerHeight)target.scrollIntoView({block:"start"});},{once:true});
   refreshSection();
-  // A label navigates; the remaining summary area is its disclosure control.
+  // Native summary activation (pointer or keyboard) is intercepted centrally.
+  // Labels retain their existing navigation behavior and modified-click links.
   sidebar.addEventListener("click",e=>{
-    const link=e.target.closest("summary a");
-    if(!link)return;
+    const summary=e.target.closest("summary"),branch=summary?.parentElement;
+    if(!managed(branch))return;
+    const link=e.target.closest("a");
+    if(!link){e.preventDefault();toggleBranch(branch);return;}
     if(link.dataset.link===current&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
-      e.preventDefault();
-      const branch=link.closest("details[data-nav-key]");
-      if(branch){if(branch.open)branch.open=false;else openBranch(branch);}
+      e.preventDefault();toggleBranch(branch);
     }else if(link.dataset.sectionPage===current){reveal(link);saveState();}
   });
   const mobileNav = document.getElementById("mobileNav");

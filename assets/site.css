@@ -336,3 +336,24 @@ details:not(.chapter)[open]>summary::before{transform:rotate(45deg)}
 #side .nav-section-retry{white-space:normal;text-align:left}
 .nav-auto-anchor,main section[id]{scroll-margin-top:calc(var(--header-height,82px) + 18px)}
 @media(max-width:810px){#side details[data-nav-key]>summary::after{flex-basis:36px;font-size:14px}#side .nav-section-list{margin-left:5px;padding-left:5px}.nav-auto-anchor,main section[id]{scroll-margin-top:12px}}
+
+/* Onyx disclosure motion — all recursively generated levels use the same
+   height-independent transition. Grid tracks follow real wrapped content,
+   including nested branches and asynchronously loaded page outlines. */
+:root{--onyx-disclosure-duration:340ms;--onyx-disclosure-ease:cubic-bezier(.22,.72,.20,1);--onyx-disclosure-fade:210ms}
+#side{scrollbar-gutter:stable;overflow-anchor:none}
+#side .nav-disclosure,#side .nav-outline-reveal{display:grid;grid-template-rows:0fr;min-width:0;min-height:0;opacity:0}
+#side details[data-nav-expanded="true"]>.nav-disclosure,#side .nav-outline-reveal[data-revealed="true"]{grid-template-rows:1fr;opacity:1}
+#side .nav-disclosure-clip{min-height:0;min-width:0;overflow:hidden}
+#side.nav-motion-ready .nav-disclosure,#side.nav-motion-ready .nav-outline-reveal{
+  transition:grid-template-rows var(--onyx-disclosure-duration) var(--onyx-disclosure-ease),opacity var(--onyx-disclosure-fade) var(--onyx-disclosure-ease);
+}
+#side details[data-nav-key]>summary::after,#side details[data-nav-key][open]>summary::after{content:"▸";transform:rotate(0deg);color:var(--steel)}
+#side details[data-nav-key][data-nav-expanded="true"]>summary::after{transform:rotate(90deg);color:var(--green)}
+#side.nav-motion-ready details[data-nav-key]>summary::after{transition:transform var(--onyx-disclosure-duration) var(--onyx-disclosure-ease),color var(--onyx-disclosure-fade) var(--onyx-disclosure-ease),opacity var(--onyx-disclosure-fade) var(--onyx-disclosure-ease)}
+#side details[data-nav-loading="true"]>summary::after{opacity:.48}
+#side .nav-section-branch.contains-active[data-nav-expanded="false"]>summary>a:not(.active){background:#163249;box-shadow:inset 2px 0 var(--green),inset 0 0 0 1px #42688c}
+/* Keep touch targets and focus rings within their clipped track. */
+#side .nav-disclosure-clip a:focus-visible,#side .nav-disclosure-clip summary:focus-visible{outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){#side .nav-disclosure,#side .nav-outline-reveal,#side details[data-nav-key]>summary::after{transition:none!important}}
+:root[data-onyx-motion=reduce] #side .nav-disclosure,:root[data-onyx-motion=reduce] #side .nav-outline-reveal,:root[data-onyx-motion=reduce] #side details[data-nav-key]>summary::after{transition:none!important}
