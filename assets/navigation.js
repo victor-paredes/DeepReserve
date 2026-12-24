@@ -7,7 +7,10 @@
   sidebar.innerHTML = `
 <div class="navlabel">Deep Reserve</div>
 <a class="navbtn" data-link="index.html" href="index.html">Game overview</a>
-<a class="navbtn" data-link="pages/onyx.html" href="pages/onyx.html">Onyx geography &amp; science</a>
+<details class="chapter" data-chapter="onyx" id="onyx-toc">
+  <summary><span class="actbtn"><span>Onyx geography &amp; science<br><small id="onyx-section-count"></small></span></span></summary>
+  <nav class="missionlist" id="onyx-section-links" aria-label="Onyx page sections"></nav>
+</details>
 <section class="role-key" aria-labelledby="role-key-title">
   <h2 id="role-key-title">Role key</h2>
   <ul>
@@ -131,6 +134,79 @@
       const chapter = link.closest("details");
       if (chapter) chapter.open = true;
     }
+  }
+  // Onyx table of contents: use the actual page headings whenever available.
+  // The fallback makes the same expandable navigation available on other pages.
+  const onyxPage = "pages/onyx.html";
+  const onyxContents = sidebar.querySelector("#onyx-toc");
+  const onyxLinks = sidebar.querySelector("#onyx-section-links");
+  const onyxLabels = {
+    "executive": "Onyx at a glance",
+    "origin": "Planetary origin",
+    "layers": "Vertical geography",
+    "aeroliths": "Aerolith anatomy and buoyancy",
+    "chemistry": "Atmospheric chemistry and visual identity",
+    "luminescence": "The luminous biosphere",
+    "resources": "Two modes of mineralization",
+    "mechanics": "Operational systems and terraforming",
+    "equipment": "Personnel and equipment",
+    "sources": "Scientific basis and references"
+  };
+  const isOnyx = current === onyxPage;
+  const onyxSections = isOnyx
+    ? [...document.querySelectorAll("main > section[id]")].map(section => ({
+        id: section.id,
+        title: onyxLabels[section.id] || section.querySelector("h2")?.textContent.trim() || section.id,
+        element: section
+      }))
+    : Object.entries(onyxLabels).map(([id,title]) => ({id,title}));
+  sidebar.querySelector("#onyx-section-count").textContent = onyxSections.length + " sections";
+  if (isOnyx) {
+    onyxContents.open = true;
+    onyxContents.querySelector("summary .actbtn").classList.add("active");
+    const executive = document.getElementById("executive");
+    if (executive) executive.style.scrollMarginTop = "96px";
+  }
+  for (const {id,title} of onyxSections) {
+    const a = document.createElement("a");
+    a.className = "navbtn";
+    const url = new URL(onyxPage,siteRoot);
+    url.hash = id;
+    a.href = url.href;
+    a.dataset.section = id;
+    a.textContent = title;
+    onyxLinks.appendChild(a);
+  }
+  if (isOnyx) {
+    // Highlight the section currently in view, including after an anchor jump.
+    let queued = false;
+    function updateOnyxSection() {
+      queued = false;
+      let active = onyxSections[0]?.id;
+      const threshold = 110;
+      for (const {id,element} of onyxSections) {
+        if (element.getBoundingClientRect().top <= threshold) active = id;
+        else break;
+      }
+      // At the end of a page, select the final section if it has come into view.
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        active = onyxSections.at(-1)?.id;
+      }
+      for (const a of onyxLinks.querySelectorAll("a")) {
+        const selected = a.dataset.section === active;
+        a.classList.toggle("active",selected);
+        if (selected) a.setAttribute("aria-current","location");
+        else a.removeAttribute("aria-current");
+      }
+    }
+    function refreshOnyxSection() {
+      if (!queued) { queued = true; requestAnimationFrame(updateOnyxSection); }
+    }
+    window.addEventListener("scroll",refreshOnyxSection,{passive:true});
+    window.addEventListener("hashchange",refreshOnyxSection);
+    window.addEventListener("resize",refreshOnyxSection);
+    window.addEventListener("load",refreshOnyxSection,{once:true});
+    refreshOnyxSection();
   }
   const navKey = "deep-reserve-nav:" + siteRoot.href;
   let expanded = "";
