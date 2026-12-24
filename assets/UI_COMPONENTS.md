@@ -38,3 +38,7 @@ panel.append(
 The canvas uses frame-synchronized input, an element/style sprite cache, viewport-aware rendering, capped device pixel ratio and stable model fitting. Animation runs only while enabled and visible; inactive previews perform no continuous rendering. Foreground atom silhouettes mask rear atoms and labels. This is a stylized depth-sorted projection, not a physically calculated transparency model.
 
 The Godot renderer is separate and has not been changed by this website UI iteration.
+
+## Interactive technical diagrams
+
+Use the [Onyx diagram framework](diagrams/README.md) for 3D-projected technical scenes. New visual colors, materials, and model meshes belong in its [canonical registry](diagrams/registry.json); chemistry colors continue to come from the linked chemistry catalog. Never recreate the UI controls or assets inside a new scene.
