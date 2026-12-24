@@ -19,13 +19,36 @@
 .chem-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
 .chem-large{width:100%;height:clamp(240px,44vh,425px);box-sizing:border-box}
 .chem-tip{padding:9px 0}
-.chem-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chem-controls select,.chem-controls button{padding:7px 8px;background:#102b41;color:#d3edff;border:1px solid #467a9e;font:inherit;font-size:11px}
-.chem-controls label{display:flex;align-items:center;gap:4px;font-size:11px;color:#b7d9ec}
-.chem-controls input{accent-color:#74c6ff}
 .chem-info{display:flex;flex-direction:column;gap:5px}
 .chem-stat{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #31516c;padding:8px 0;font-size:12px}
 .chem-stat span{color:#9cb7cc}.chem-stat strong{text-align:right;font-weight:500;color:#eaf6ff}
 .chem-note{font-size:12px;line-height:1.55;color:#9cb7cc}.chem-info a{font-size:12px}
 @media(max-width:650px){.chem-body{grid-template-columns:1fr}.chem-dialog{padding:12px}.chem-large{height:270px}}
 @media print{.chem-inspect,.chemistry-exports,.chem-dialog{display:none!important}}
+
+/* Inspector composition — shared Onyx inputs, fixed preview and grouped controls. */
+.chem-dialog{width:min(1020px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:clamp(14px,2vw,24px);overflow:auto;overscroll-behavior:contain}
+.chem-dialog::backdrop{background:#030712c9;backdrop-filter:none}
+.chem-head{align-items:center;gap:16px}
+.chem-head h2{line-height:1.25;margin:5px 0}
+.chem-close{flex:none;align-self:flex-start;min-width:34px;min-height:34px;line-height:1!important}
+.chem-body{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px;align-items:start}
+.chem-view{min-width:0;display:grid;gap:0}
+.chem-large{height:auto;aspect-ratio:4/3;max-height:420px;width:100%;box-sizing:border-box;min-width:0}
+.chem-viewbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0 14px}
+.chem-tip{padding:0;line-height:1.5;letter-spacing:0;font-size:11px;min-width:0}
+.chem-reset{flex:none;white-space:nowrap;min-height:32px;padding:6px 10px!important;font-size:10px!important}
+.chem-controls{display:grid;gap:14px;padding:13px;border:1px solid #3a617f;background:linear-gradient(155deg,#142b40,#0a1928)}
+.chem-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.chem-overlays{border:0;padding:0;margin:0;min-width:0}
+.chem-overlays legend{font:400 11px/1.4 var(--body-font);color:#9cb7cc;margin:0 0 6px;padding:0}
+.chem-toggle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:6px;align-items:stretch}
+.chem-toggle-grid .onyx-check{min-height:42px}
+.chem-info{position:static;max-height:none;align-self:start;overflow:visible;gap:5px;padding:14px;border:1px solid #3a617f;background:linear-gradient(145deg,#162a40,#0a1928);box-shadow:none;min-width:0}
+.chem-info h3{font-size:11px;color:#b9d9f6;margin:0 0 3px;letter-spacing:.025em}
+.chem-stat{align-items:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.23fr);gap:8px}
+.chem-stat strong{overflow-wrap:anywhere}
+.chem-note{margin:8px 0;overflow-wrap:break-word}
+.chem-info a{display:block;padding:5px 0;overflow-wrap:anywhere}
+@media(max-width:740px){.chem-body{grid-template-columns:1fr}.chem-large{height:auto;max-height:340px}.chem-info{padding:12px}.chem-dialog{padding:12px}}
+@media(max-width:400px){.chem-viewbar{align-items:start;flex-direction:column}.chem-reset{align-self:end}}
