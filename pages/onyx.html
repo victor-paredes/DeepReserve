@@ -5,6 +5,30 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Onyx geography &amp; science — Deep Reserve</title>
   <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    /* Onyx planetary science: interactive molecules and clickable swatches. */
+    .chemistry-table{min-width:860px;table-layout:fixed}
+    .chemistry-table th:nth-child(1){width:19%}
+    .chemistry-table th:nth-child(2){width:20%}
+    .chemistry-table th:nth-child(3){width:25%}
+    .chemistry-table td{vertical-align:middle}
+    .chemical-name a{display:inline-block;line-height:1.4}
+    .chemical-formula{display:block;margin-top:5px;color:var(--muted);font-size:1.02rem}
+    .molecule-cell{min-width:140px;text-align:center!important;padding:8px!important}
+    .molecule{margin:0;max-width:210px}
+    .molecule canvas{width:100%;height:auto;display:block;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 50%,#20375366,#0a1625);border:1px solid #365579}
+    .molecule canvas:active{cursor:grabbing}
+    .molecule canvas:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+    .molecule figcaption{font-size:11px;color:var(--muted);line-height:1.3;padding:5px 0 2px}
+    .molecule-instructions{margin-bottom:8px}
+    .molecule-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px;color:var(--muted);font-size:12px}
+    .molecule-legend span{display:inline-flex;align-items:center;gap:7px}
+    .molecule-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #8ca3ba}
+    .geo-swatch .swatch-copy{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;font-family:var(--body-font);font-weight:400;font-size:12px;padding:6px 9px;margin-top:7px;white-space:nowrap}
+    .geo-swatch .swatch-copy.is-copied{color:var(--green);background:var(--selected)}
+    .swatch-copy em{font-style:normal;color:var(--muted);font-size:10px}
+    @media print{.molecule canvas{print-color-adjust:exact}.chemistry-table{min-width:0}.geo-swatch .swatch-copy{background:none;color:#222;box-shadow:none}.swatch-copy em{display:none}}
+  </style>
 </head>
 <body data-page="pages/onyx.html" data-chapter="">
   <header>
@@ -253,53 +277,68 @@
       </section>
       <section class="section geo-section" id="chemistry">
         <h2>Atmospheric chemistry and visual identity</h2>
+        <p class="geo-mini molecule-instructions">Drag the molecular models to rotate them in 3D, or focus a model and use the arrow keys. Double-click to reset. Models are schematic: atom sizes and bond lengths are not to scale; sulfur dioxide’s equivalent bonds are shown using an expanded-octet convention.</p>
+        <div class="molecule-legend" aria-label="Atom colors"><span><i style="background:#657180"></i>Carbon</span><span><i style="background:#e9f0fa"></i>Hydrogen</span><span><i style="background:#4c83ff"></i>Nitrogen</span><span><i style="background:#e45454"></i>Oxygen</span><span><i style="background:#e6c449"></i>Sulfur</span></div>
         <div class="geo-table-wrap">
-          <table class="geo-table">
+          <table class="geo-table chemistry-table">
             <thead>
               <tr>
                 <th scope="col">Constituent</th>
+                <th scope="col">3D structure</th>
                 <th scope="col">Role</th>
                 <th scope="col">Implication</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>CO₂</td>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Carbon_dioxide" target="_blank" rel="noopener noreferrer">Carbon dioxide</a><span class="chemical-formula">CO₂</span></td>
+                <td class="molecule-cell"><figure class="molecule"><canvas width="336" height="200" data-molecule="co2" tabindex="0" role="img" aria-label="Carbon dioxide, Linear · 180°. Drag or use arrow keys to rotate.">Linear · 180°</canvas><figcaption>Linear · 180°</figcaption></figure></td>
                 <td>Dense background gas / greenhouse effect</td>
                 <td>Non-breathable; raises density; excessive partial pressure is hazardous.</td>
               </tr>
               <tr>
-                <td>N₂</td>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Nitrogen" target="_blank" rel="noopener noreferrer">Nitrogen</a><span class="chemical-formula">N₂</span></td>
+                <td class="molecule-cell"><figure class="molecule"><canvas width="336" height="200" data-molecule="n2" tabindex="0" role="img" aria-label="Nitrogen, Diatomic · triple bond. Drag or use arrow keys to rotate.">Diatomic · triple bond</canvas><figcaption>Diatomic · triple bond</figcaption></figure></td>
                 <td>Background gas / haze precursor</td>
                 <td>Chemically relatively inert; no oxygen supplied.</td>
               </tr>
               <tr>
-                <td>CH₄</td>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Methane" target="_blank" rel="noopener noreferrer">Methane</a><span class="chemical-formula">CH₄</span></td>
+                <td class="molecule-cell"><figure class="molecule"><canvas width="336" height="200" data-molecule="ch4" tabindex="0" role="img" aria-label="Methane, Tetrahedral · 109.5°. Drag or use arrow keys to rotate.">Tetrahedral · 109.5°</canvas><figcaption>Tetrahedral · 109.5°</figcaption></figure></td>
                 <td>Greenhouse gas / organic haze precursor</td>
                 <td>Photochemistry can build aerosols; oxygenation may create combustible mixtures.</td>
               </tr>
               <tr>
-                <td>SO₂, H₂S</td>
-                <td>Volcanic trace gases</td>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Sulfur_dioxide" target="_blank" rel="noopener noreferrer">Sulfur dioxide</a><span class="chemical-formula">SO₂</span></td>
+                <td class="molecule-cell"><figure class="molecule"><canvas width="336" height="200" data-molecule="so2" tabindex="0" role="img" aria-label="Sulfur dioxide, Bent · ~119°. Drag or use arrow keys to rotate.">Bent · ~119°</canvas><figcaption>Bent · ~119°</figcaption></figure></td>
+                <td>Volcanic trace gas</td>
                 <td>Toxic; sulfur gases can create acidic aerosols and condensates when conditions permit.</td>
               </tr>
               <tr>
-                <td>H₂</td>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Hydrogen_sulfide" target="_blank" rel="noopener noreferrer">Hydrogen sulfide</a><span class="chemical-formula">H₂S</span></td>
+                <td class="molecule-cell"><figure class="molecule"><canvas width="336" height="200" data-molecule="h2s" tabindex="0" role="img" aria-label="Hydrogen sulfide, Bent · ~92°. Drag or use arrow keys to rotate.">Bent · ~92°</canvas><figcaption>Bent · ~92°</figcaption></figure></td>
+                <td>Volcanic trace gas</td>
+                <td>Toxic; sulfur gases can create acidic aerosols and condensates when conditions permit.</td>
+              </tr>
+              <tr>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Hydrogen" target="_blank" rel="noopener noreferrer">Hydrogen</a><span class="chemical-formula">H₂</span></td>
+                <td class="molecule-cell"><figure class="molecule"><canvas width="336" height="200" data-molecule="h2" tabindex="0" role="img" aria-label="Hydrogen, Diatomic · single bond. Drag or use arrow keys to rotate.">Diatomic · single bond</canvas><figcaption>Diatomic · single bond</figcaption></figure></td>
                 <td>Sealed buoyancy chambers</td>
                 <td>Low molar mass provides lift; permeation and loss reduce buoyancy; combustion risk if mixed with oxidizer.</td>
               </tr>
               <tr>
-                <td>Organic &amp; mineral aerosols</td>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Aerosol" target="_blank" rel="noopener noreferrer">Organic &amp; mineral aerosols</a></td><td class="molecule-cell"><span class="geo-mini">Particle mixture — no single molecular structure.</span></td>
                 <td>Haze, light scattering, atmospheric deposits</td>
                 <td>Optical depth, particle size and chemistry set color; airborne contaminants affect visibility and exposure.</td>
               </tr>
               <tr>
-                <td>Metal-rich brines</td>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Brine" target="_blank" rel="noopener noreferrer">Metal-rich brines</a></td><td class="molecule-cell"><span class="geo-mini">Solution mixture — no single molecular structure.</span></td>
                 <td>Local pools and subsurface reservoirs</td>
                 <td>Corrosive; redox-sensitive metals can change solution color, precipitation and resource value.</td>
               </tr>
               <tr>
-                <td>O₂</td>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Oxygen" target="_blank" rel="noopener noreferrer">Oxygen</a><span class="chemical-formula">O₂</span></td>
+                <td class="molecule-cell"><figure class="molecule"><canvas width="336" height="200" data-molecule="o2" tabindex="0" role="img" aria-label="Oxygen, Diatomic · double bond. Drag or use arrow keys to rotate.">Diatomic · double bond</canvas><figcaption>Diatomic · double bond</figcaption></figure></td>
                 <td>Trace initially; introduced locally later</td>
                 <td>Needed for breathing; changes oxidation state, ecological conditions and gas/fire hazards.</td>
               </tr>
@@ -452,5 +491,136 @@
   </div>
   <script src="../assets/navigation.js"></script>
   <script src="../assets/scroll.js"></script>
+  <script>
+  (() => {
+    "use strict";
+    // True molecular coordinates are projected into a rotatable shaded ball-and-stick view.
+    const rad = degrees => degrees*Math.PI/180;
+    const bent = (middle,outer,length,angle) => {
+      const x=length*Math.sin(rad(angle/2)), y=-length*Math.cos(rad(angle/2));
+      const c=2*y/3;
+      return [[middle,0,-c,0],[outer,-x,y-c,0],[outer,x,y-c,0]];
+    };
+    const t=1.09/Math.sqrt(3);
+    const models={
+      co2:{atoms:[["C",0,0,0],["O",-1.16,0,0],["O",1.16,0,0]],bonds:[[0,1,2],[0,2,2]],scale:92},
+      n2:{atoms:[["N",-.55,0,0],["N",.55,0,0]],bonds:[[0,1,3]],scale:125},
+      ch4:{atoms:[["C",0,0,0],["H",t,t,t],["H",t,-t,-t],["H",-t,t,-t],["H",-t,-t,t]],bonds:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],scale:77},
+      so2:{atoms:bent("S","O",1.43,119.3),bonds:[[0,1,2],[0,2,2]],scale:81},
+      h2s:{atoms:bent("S","H",1.34,92.1),bonds:[[0,1,1],[0,2,1]],scale:86},
+      h2:{atoms:[["H",-.37,0,0],["H",.37,0,0]],bonds:[[0,1,1]],scale:150},
+      o2:{atoms:[["O",-.60,0,0],["O",.60,0,0]],bonds:[[0,1,2]],scale:118}
+    };
+    const atoms={
+      C:{light:"#c0cbd5",base:"#657180",dark:"#222c3a",r:27},
+      H:{light:"#ffffff",base:"#e9f0fa",dark:"#8998ad",r:19},
+      N:{light:"#a4c6ff",base:"#4c83ff",dark:"#17387e",r:27},
+      O:{light:"#ffb8a8",base:"#e45454",dark:"#792027",r:27},
+      S:{light:"#fff2a1",base:"#e6c449",dark:"#816522",r:30}
+    };
+    for(const canvas of document.querySelectorAll("canvas[data-molecule]")){
+      const model=models[canvas.dataset.molecule], ctx=canvas.getContext("2d");
+      if(!ctx||!model)continue;
+      let yaw=-.38,pitch=.26, pointer=null,lastX=0,lastY=0;
+      function project(a){
+        const [element,x,y,z]=a;
+        const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+        const rx=x*cy+z*sy, rz=-x*sy+z*cy;
+        const ry=y*cp-rz*sp, depth=y*sp+rz*cp;
+        const perspective=5/(5-depth);
+        return {element,x:canvas.width/2+rx*model.scale*perspective,
+          y:canvas.height/2-ry*model.scale*perspective,z:depth,r:atoms[element].r*perspective};
+      }
+      function drawBond(a,b,order){
+        const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+        if(d<.5)return;
+        const perpX=-dy/d,perpY=dx/d,space=9,w=order===1?13:7;
+        let g=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+        g.addColorStop(0,atoms[a.element].base);g.addColorStop(.46,"#9eacc0");
+        g.addColorStop(.54,"#9eacc0");g.addColorStop(1,atoms[b.element].base);
+        ctx.lineCap="round";
+        for(let i=0;i<order;i++){
+          const o=(i-(order-1)/2)*space, ox=perpX*o,oy=perpY*o;
+          ctx.beginPath();ctx.moveTo(a.x+ox,a.y+oy);ctx.lineTo(b.x+ox,b.y+oy);
+          ctx.lineWidth=w+2;ctx.strokeStyle="#16263b";ctx.stroke();
+          ctx.lineWidth=w;ctx.strokeStyle=g;ctx.stroke();
+          ctx.beginPath();ctx.moveTo(a.x+ox-1.2,a.y+oy-1.2);ctx.lineTo(b.x+ox-1.2,b.y+oy-1.2);
+          ctx.lineWidth=Math.max(1,w*.18);ctx.strokeStyle="#e9f4ff66";ctx.stroke();
+        }
+      }
+      function drawAtom(a){
+        const c=atoms[a.element], r=a.r;
+        const g=ctx.createRadialGradient(a.x-r*.34,a.y-r*.39,r*.03,a.x,a.y,r);
+        g.addColorStop(0,c.light);g.addColorStop(.37,c.base);g.addColorStop(1,c.dark);
+        ctx.beginPath();ctx.arc(a.x,a.y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+        ctx.strokeStyle="#b6d2ef66";ctx.lineWidth=1.1;ctx.stroke();
+      }
+      function draw(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        const p=model.atoms.map(project);
+        // Sort bond segments and spheres on depth; spheres obscure their endpoints.
+        const primitives=model.bonds.map(([a,b,o])=>({z:(p[a].z+p[b].z)/2,draw:()=>drawBond(p[a],p[b],o)}));
+        // Draw sticks first, then rear-to-front spheres, for clear intersections.
+        primitives.sort((a,b)=>a.z-b.z).forEach(v=>v.draw());
+        p.slice().sort((a,b)=>a.z-b.z).forEach(drawAtom);
+      }
+      function reset(){yaw=-.38;pitch=.26;draw();}
+      canvas.addEventListener("pointerdown",e=>{
+        if(e.button!==0)return;
+        pointer=e.pointerId;lastX=e.clientX;lastY=e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove",e=>{
+        if(pointer!==e.pointerId)return;
+        yaw+=(e.clientX-lastX)*.018;pitch+=(e.clientY-lastY)*.018;
+        lastX=e.clientX;lastY=e.clientY;draw();
+      });
+      function end(e){if(pointer===e.pointerId)pointer=null;}
+      canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);
+      canvas.addEventListener("lostpointercapture",end);canvas.addEventListener("dblclick",reset);
+      canvas.addEventListener("keydown",e=>{
+        if(e.key==="ArrowLeft")yaw-=.13;else if(e.key==="ArrowRight")yaw+=.13;
+        else if(e.key==="ArrowUp")pitch-=.13;else if(e.key==="ArrowDown")pitch+=.13;
+        else if(e.key==="Home"){e.preventDefault();reset();return;}else return;
+        e.preventDefault();draw();
+      });
+      draw();
+    }
+    // All swatches on this page get a real copy button, including the luminous palette.
+    for(const swatch of document.querySelectorAll(".geo-swatch")){
+      const chip=swatch.querySelector("b[style]");
+      const match=chip?.getAttribute("style")?.match(/#([0-9a-f]{6})\b/i);
+      if(!match)continue;
+      const hex=match[0].toUpperCase();
+      const info=swatch.querySelector(".geo-mini");
+      if(info && /^#[0-9a-f]{6}$/i.test(info.textContent.trim()))info.remove();
+      const button=document.createElement("button");
+      button.type="button";button.className="swatch-copy";
+      button.setAttribute("aria-label","Copy "+hex+" to clipboard");
+      const value=document.createElement("span");value.textContent=hex;
+      const status=document.createElement("em");status.textContent="Copy";
+      status.setAttribute("aria-live","polite");
+      button.append(value,status);swatch.appendChild(button);
+      let timer;
+      button.addEventListener("click",async()=>{
+        clearTimeout(timer);
+        try {
+          if(!navigator.clipboard?.writeText)throw new Error("Clipboard API unavailable");
+          await navigator.clipboard.writeText(hex);
+          status.textContent="Copied";button.classList.add("is-copied");
+        } catch {
+          const field=document.createElement("textarea");field.value=hex;
+          field.style.cssText="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0";
+          document.body.appendChild(field);field.select();
+          let copied=false;try{copied=document.execCommand("copy");}catch{}
+          field.remove();button.focus();
+          status.textContent=copied?"Copied":"Failed";
+          button.classList.toggle("is-copied",copied);
+        }
+        timer=setTimeout(()=>{status.textContent="Copy";button.classList.remove("is-copied");},1700);
+      });
+    }
+  })();
+  </script>
 </body>
 </html>
