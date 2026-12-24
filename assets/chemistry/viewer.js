@@ -1,6 +1,8 @@
 (() => {
 "use strict";
 const base = new URL(".", document.currentScript.src);
+let ThreeMolecule=null;const gpuViews=new Set();
+Promise.all([import(new URL("../diagrams/three-runtime.js",base)),import(new URL("../diagrams/three-models.js",base))]).then(([runtime,models])=>{if(runtime.available()){ThreeMolecule=models.MoleculeScene;gpuViews.forEach(f=>f());}}).catch(err=>console.warn("Three.js unavailable; molecular preview fallback active",err));
 const canvases = [...document.querySelectorAll("canvas[data-molecule]")];
 const rgb = (hex, a) => {const n=parseInt(hex.slice(1),16);return "rgba("+(n>>16)+","+((n>>8)&255)+","+(n&255)+","+a+")";};
 const pref=(k,fallback)=>window.OnyxSettings?.get(k)??fallback;
@@ -26,7 +28,7 @@ function mount(canvas,model,data,large=false){
  const ctx=canvas.getContext("2d"), E=data.elements,S=data.style;
  let yaw=model.kind==="illustration"?.38:model.geometry==="Bent"||model.geometry==="Linear"?0.08:.20,pitch=model.geometry==="Bent"?.06:.48,zoom=1,mode="hologram",labels=large,measure=false,common=false,vibration="off",frame=0,drag=null;
  const initial=[yaw,pitch];let reduced=window.OnyxSettings?.reduced()??matchMedia("(prefers-reduced-motion: reduce)").matches;
- let w=0,h=0,dpr=1,visible=large||!("IntersectionObserver" in window),disposed=false;
+ let gpuScene=null;let w=0,h=0,dpr=1,visible=large||!("IntersectionObserver" in window),disposed=false;
  const center=[0,0,0];for(const a of model.atoms)for(let k=0;k<3;k++)center[k]+=a[k+1]/model.atoms.length;
  function radius(a){let [element,x,y,z,size]=a;let r=size??(mode==="space"?E[element].vdw:E[element].covalent*S.ball_radius_factor);if(model.kind==="illustration"&&!size)r=element==="Fe"?.24:element==="O"?.13:.085;return r;}
  function updateSize(){w=canvas.clientWidth;h=canvas.clientHeight;dpr=Math.min(devicePixelRatio||1,pref("quality","standard")==="economy"?1:large?1.5:1.25);const pw=Math.round(w*dpr),ph=Math.round(h*dpr);if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;}redraw();}
@@ -74,6 +76,12 @@ function mount(canvas,model,data,large=false){
       line(u.x+ox,u.y+oy,v.x+ox,v.y+oy,rgb(S.bond_color,.97),Math.max(.8,stroke*.48));}
     ctx.restore();
   }
+  if(ThreeMolecule){
+   try{gpuScene ||= new ThreeMolecule(model,data);gpuScene.draw(canvas,ctx,w,h,p,scale,mode,yaw,pitch);
+    if(labels){const sorted=[...p].sort((a,b)=>a.z-b.z);for(const v of sorted){if(v.element==="A"||v.element==="P")continue;if(sorted.some(q=>q!==v&&q.z>v.z&&Math.hypot(q.x-v.x,q.y-v.y)<q.r))continue;ctx.font="600 "+Math.max(9,Math.min(16,v.r*.85))+"px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineWidth=2;ctx.strokeStyle="#071221";ctx.strokeText(v.element,v.x,v.y);ctx.fillStyle="#f2faff";ctx.fillText(v.element,v.x,v.y);}}
+   }catch(err){console.warn("Molecular GPU fallback",err);gpuScene?.destroy();gpuScene=null;ThreeMolecule=null;}
+  }
+  if(!ThreeMolecule){
   if(mode!=="space") for(const [i,j,o] of [...model.bonds].sort((a,b)=>(p[a[0]].z+p[a[1]].z)-(p[b[0]].z+p[b[1]].z)))bond(i,j,o);
   // Layer rear-to-front, excluding each nearer sphere's silhouette. This masks
   // the rear atom's shell, its wire lines and its label, but not the background grid.
@@ -94,6 +102,8 @@ function mount(canvas,model,data,large=false){
    }
    ctx.restore();
   }
+
+  }
   if(measure&&model.kind==="molecule"){
    ctx.font="11px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
    for(const [i,j] of model.bonds){const u=p[i],v=p[j],dx=v.x-u.x,dy=v.y-u.y,L=Math.hypot(dx,dy)||1,x=(u.x+v.x)/2-dy/L*14,y=(u.y+v.y)/2+dx/L*14;const text=window.OnyxSettings?.format("molecularLength",len(model.atoms[i],model.atoms[j]),3,false)??(len(model.atoms[i],model.atoms[j]).toFixed(3)+" Å");const tw=ctx.measureText(text).width+10;ctx.fillStyle="#071726dd";ctx.fillRect(x-tw/2,y-8,tw,16);ctx.fillStyle="#b6ecff";ctx.fillText(text,x,y);}
@@ -109,12 +119,12 @@ function mount(canvas,model,data,large=false){
  canvas.addEventListener("dblclick",reset);
  canvas.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")yaw-=.14;else if(e.key==="ArrowRight")yaw+=.14;else if(e.key==="ArrowUp")pitch-=.14;else if(e.key==="ArrowDown")pitch+=.14;else if(e.key==="Home")reset();else if(large&&(e.key==="+"||e.key==="="))zoom=Math.min(2,zoom*1.1);else if(large&&e.key==="-")zoom=Math.max(.5,zoom/1.1);else return;e.preventDefault();redraw();});
  if(large)canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.5,Math.min(2,zoom*Math.exp(-e.deltaY*.001)));redraw();},{passive:false});
- const ro=new ResizeObserver(updateSize);ro.observe(canvas);
+ gpuViews.add(redraw);const ro=new ResizeObserver(updateSize);ro.observe(canvas);
  const io=typeof IntersectionObserver!=="undefined"?new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)redraw();else if(frame){cancelAnimationFrame(frame);frame=0;}}):null;
  io?.observe(canvas);updateSize();
  const visibility=()=>{if(document.hidden&&frame){cancelAnimationFrame(frame);frame=0;}else redraw();};
  document.addEventListener("visibilitychange",visibility);const preferenceChange=()=>{reduced=window.OnyxSettings?.reduced()??matchMedia("(prefers-reduced-motion: reduce)").matches;updateSize();};window.addEventListener("onyx:settings",preferenceChange);
- return {set(key,value){if(key==="mode")mode=value;if(key==="labels")labels=value;if(key==="measure")measure=value;if(key==="common")common=value;if(key==="zoom")zoom=value;if(key==="vibration")vibration=value;redraw();},reset,destroy(){disposed=true;ro.disconnect();io?.disconnect();document.removeEventListener("visibilitychange",visibility);window.removeEventListener("onyx:settings",preferenceChange);if(frame)cancelAnimationFrame(frame);}};
+ return {set(key,value){if(key==="mode")mode=value;if(key==="labels")labels=value;if(key==="measure")measure=value;if(key==="common")common=value;if(key==="zoom")zoom=value;if(key==="vibration")vibration=value;redraw();},reset,destroy(){disposed=true;gpuViews.delete(redraw);gpuScene?.destroy();ro.disconnect();io?.disconnect();document.removeEventListener("visibilitychange",visibility);window.removeEventListener("onyx:settings",preferenceChange);if(frame)cancelAnimationFrame(frame);}};
 }
 function inspect(model,data){
  const dialog=document.createElement("dialog");dialog.className="chem-dialog";dialog.setAttribute("aria-label",model.name+" molecular analysis");

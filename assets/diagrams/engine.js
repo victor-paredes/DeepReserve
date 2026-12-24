@@ -2,6 +2,8 @@
    scene lifecycle, hit testing and bounded rendering. No rendering dependencies. */
 (() => {
 "use strict";
+let ThreeAtlas=null;const gpuDiagrams=new Set();const base=new URL(".",document.currentScript.src);
+Promise.all([import(new URL("three-runtime.js",base)),import(new URL("three-models.js",base))]).then(([runtime,models])=>{if(runtime.available()){ThreeAtlas=models.AtlasScene;gpuDiagrams.forEach(d=>d.request());}}).catch(err=>console.warn("Three.js unavailable; atlas fallback active",err));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rgba=(color,alpha)=>{if(!color||!color.startsWith("#"))return color||"#fff";let n=parseInt(color.slice(1),16);return "rgba("+(n>>16)+","+((n>>8)&255)+","+(n&255)+","+clamp(alpha,0,1)+")";};
 const ease=t=>t*t*(3-2*t);
@@ -24,7 +26,7 @@ class Diagram{
   for(const ev of ["pointercancel","lostpointercapture"])canvas.addEventListener(ev,()=>{if(this.drag){this.drag=null;this.clearHover();this.request();}});
   canvas.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")this.clearHover();});
   canvas.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();this.yaw=clamp(this.yaw+(e.key==="ArrowLeft"?-.12:.12),-Math.PI,Math.PI);this.request();}else if(e.key==="Home"){e.preventDefault();this.resetCamera();}});
-  this.resize();
+  gpuDiagrams.add(this);this.resize();
  }
  color(key){return this.palette[key]||this.palette.accent;}
  setLayer(id,on){const layer=this.layers.get(id);if(!layer)return;const target=+!!on;if(layer.target===target)return;layer.from=layer.value;layer.target=target;layer.start=performance.now();if(this.reduced||!this.visible)layer.value=target;this.request();}
@@ -65,9 +67,16 @@ class Diagram{
  // The vertical coordinate is normalized by the scene. Horizontal X/Z are projected
  // orthographically with a shallow elevation angle to preserve readable altitude bands.
  project(x,y,z,box){const c=Math.cos(this.yaw),s=Math.sin(this.yaw),rx=x*c+z*s,rz=-x*s+z*c;return{x:box.cx+rx*box.scale,y:box.top+y*box.height+rz*box.scale*.18,z:rz};}
+ beginMeshes(){if(ThreeAtlas){this.gpu ||= new ThreeAtlas(this.registry,this.palette);this.gpu.begin();}}
+ flushMeshes(){if(this.gpu&&ThreeAtlas)try{this.gpu.draw(this.canvas,this.ctx,this.w,this.h);}catch(err){console.warn("Atlas GPU fallback",err);this.gpu.destroy();this.gpu=null;ThreeAtlas=null;this.request();}}
  mesh(modelId,object,box,alpha=1,opts={}){
   const model=this.registry.models[modelId];if(!model||alpha<=.003)return;
   const ctx=this.ctx,scale=object.size*(.82+.18*alpha),base=this.project(object.x,object.y,object.z,box);
+  if(this.gpu&&ThreeAtlas){this.gpu.add(modelId,base.x,this.h-base.y,base.z*box.scale,scale*box.scale,this.yaw,alpha);
+   if(opts.pick&&alpha>.5)this.hitPoint(opts.pick,base.x,base.y,Math.max(13,scale*box.scale*.9),30);
+   if(opts.selected){ctx.strokeStyle=rgba(this.color("accent"),alpha*.92);ctx.lineWidth=1;ctx.beginPath();ctx.arc(base.x,base.y,Math.max(8,scale*box.scale*.90),0,Math.PI*2);ctx.stroke();}
+   return base;
+  }
   const pts=model.vertices.map(([x,y,z])=>this.project(object.x+x*scale,object.y+y*scale*box.scale/box.height,object.z+z*scale,box));
   const faces=model.faces.map(f=>({f,depth:f.v.reduce((r,i)=>r+pts[i].z,0)/f.v.length})).sort((a,b)=>a.depth-b.depth);
   for(const {f} of faces){const material=this.registry.materials[f.material]||{color:"lattice"},col=this.color(material.color);ctx.beginPath();f.v.forEach((id,i)=>i?ctx.lineTo(pts[id].x,pts[id].y):ctx.moveTo(pts[id].x,pts[id].y));ctx.closePath();ctx.fillStyle=rgba(col,alpha*this.registry.theme.material_style.face_opacity);ctx.fill();ctx.strokeStyle=rgba(this.color("lattice"),alpha*.70);ctx.lineWidth=.8;ctx.stroke();}
@@ -78,7 +87,7 @@ class Diagram{
   return base;
  }
  sprite(key,create){if(!this.cache.has(key)){const c=document.createElement("canvas");create(c,c.getContext("2d"));this.cache.set(key,c);}return this.cache.get(key);}
- destroy(){this.destroyed=true;this.stop();this.resizeObserver.disconnect();this.intersectionObserver.disconnect();document.removeEventListener("visibilitychange",this.onVisibility);this.cache.clear();}
+ destroy(){this.destroyed=true;gpuDiagrams.delete(this);this.gpu?.destroy();this.stop();this.resizeObserver.disconnect();this.intersectionObserver.disconnect();document.removeEventListener("visibilitychange",this.onVisibility);this.cache.clear();}
 }
 window.OnyxDiagram=Object.freeze({Diagram,loadScene,rgba,clamp,mix});
 })();
