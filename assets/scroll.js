@@ -9,6 +9,7 @@
   const scrollKey = () => "deep-reserve-scroll-v5:" + pathname + location.hash;
   let pending = false;
   let restoring = false;
+  let sectionFrame = null;
   function rememberScroll() {
     if (restoring) return;
     const record = {path:pathname, hash:location.hash, y:window.scrollY, x:window.scrollX, sidebar:sidebar.scrollTop};
@@ -16,7 +17,7 @@
     try { sessionStorage.setItem(scrollKey(),[record.x,record.y,record.sidebar].join(",")); } catch {}
   }
   function requestRemember() {
-    if (restoring || pending) return;
+    if (restoring || pending || sectionFrame !== null) return;
     pending = true;
     requestAnimationFrame(() => {pending=false; rememberScroll();});
   }
@@ -65,6 +66,46 @@
       }
     }));
   }
+  // Smoothstep of order five: zero velocity and acceleration at both ends,
+  // giving a gentle departure and a gradual, non-jerky settling at the target.
+  function easeProgress(t) {
+    return t * t * t * (t * (t * 6 - 15) + 10);
+  }
+  function cancelSectionScroll() {
+    if (sectionFrame === null) return;
+    cancelAnimationFrame(sectionFrame);
+    sectionFrame = null;
+    rememberScroll();
+  }
+  function animateSectionScroll(targetY) {
+    cancelSectionScroll();
+    const startY = window.scrollY;
+    const startX = window.scrollX;
+    const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const endY = Math.min(maxY, Math.max(0,targetY));
+    const distance = Math.abs(endY - startY);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || distance < 2) {
+      window.scrollTo({left:startX, top:endY, behavior:"instant"});
+      rememberScroll();
+      return;
+    }
+    // More distant sections take longer, with a ceiling so long pages stay usable.
+    const duration = Math.min(1700, Math.max(650, 480 + Math.sqrt(distance) * 15));
+    const started = performance.now();
+    function frame(now) {
+      const progress = Math.min(1, Math.max(0, (now - started) / duration));
+      const y = startY + (endY - startY) * easeProgress(progress);
+      window.scrollTo({left:startX, top:progress === 1 ? endY : y, behavior:"instant"});
+      if (progress < 1) {
+        sectionFrame = requestAnimationFrame(frame);
+      } else {
+        sectionFrame = null;
+        rememberScroll();
+      }
+    }
+    sectionFrame = requestAnimationFrame(frame);
+  }
+
   // Animate only deliberate navigation to a section on the current page.
   // Saved positions, reloads, cross-page links and browser history stay native.
   document.addEventListener("click", event => {
@@ -86,6 +127,7 @@
 
     event.preventDefault();
     cancelRestore();
+    cancelSectionScroll();
     rememberScroll();
     if (location.hash !== url.hash) {
       // Retain the current pathname so the root and index.html are interchangeable.
@@ -101,15 +143,16 @@
     const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
     const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top -
       Math.max(headerOffset, margin));
-    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({top, behavior: reduceMotion ? "instant" : "smooth"});
+    animateSectionScroll(top);
   });
 
   // If user starts interacting before a delayed image load, never yank the view back.
   function cancelRestore() { if (restoring) {restoring=false;} }
   for (const name of ["wheel","touchstart","pointerdown","keydown"]) {
-    window.addEventListener(name,cancelRestore,{passive:true});
+    window.addEventListener(name, () => { cancelRestore(); cancelSectionScroll(); }, {passive:true});
   }
+  window.addEventListener("popstate",cancelSectionScroll);
+  window.addEventListener("pagehide",cancelSectionScroll);
   window.addEventListener("scroll",requestRemember,{passive:true});
   sidebar.addEventListener("scroll",requestRemember,{passive:true});
   window.addEventListener("pagehide",()=>{
