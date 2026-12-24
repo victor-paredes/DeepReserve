@@ -372,16 +372,78 @@
   window.addEventListener("resize",refreshSection);
   window.addEventListener("load",()=>{refreshSection();const hash=decodedHash(),target=hash&&document.getElementById(hash);if(hash.startsWith("nav-")&&target&&performance.getEntriesByType("navigation")[0]?.type==="navigate"&&Math.abs(target.getBoundingClientRect().top)>window.innerHeight)target.scrollIntoView({block:"start"});},{once:true});
   refreshSection();
-  // Native summary activation (pointer or keyboard) is intercepted centrally.
-  // Labels retain their existing navigation behavior and modified-click links.
+  // Native documents still own their URLs and history. For a cross-page
+  // TOC selection, prepare the destination outline in the *current* sidebar,
+  // finish its accordion transition, then navigate; the destination page
+  // already has the matching outline on first paint.
+  let navigationIntent=0;
+  const transferKey="deep-reserve-nav-transfer:"+siteRoot.href;
+  const plainActivation=e=>e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey;
+  function cancelPageTransition(){navigationIntent++;document.body.classList.remove("nav-page-leaving");}
+  function restoreTransferredSidebar(){
+    try{
+      const raw=sessionStorage.getItem(transferKey);if(!raw)return;
+      const record=JSON.parse(raw);
+      if(record.href===location.href&&Date.now()-record.time<15000){
+        sessionStorage.removeItem(transferKey);
+        sidebar.scrollTop=record.top;
+      }
+    }catch{}
+  }
+  restoreTransferredSidebar();
+  function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+  function disclosureTime(){
+    const text=getComputedStyle(document.documentElement).getPropertyValue("--onyx-disclosure-duration").trim();
+    const value=parseFloat(text);return Number.isFinite(value)?(text.endsWith("ms")?value:value*1000):340;
+  }
+  async function navigateFromSidebar(link,path){
+    cancelPageTransition();const intent=navigationIntent,url=new URL(link.href,location.href);
+    if(!animateNow()){location.assign(url.href);return;}
+    const record=pageBranches.get(path);
+    // Prepare offscreen. A closed destination grows from zero with all its
+    // real headings, not an expanding placeholder followed by a sudden swap.
+    if(record&&!record.loaded){
+      try{
+        const items=await Promise.race([getOutline(path),delay(850).then(()=>null)]);
+        if(intent!==navigationIntent)return;
+        if(items)installOutline(record,items);
+      }catch{}
+    }
+    if(intent!==navigationIntent)return;
+    reveal(link);
+    // Apply the destination's selection styling before leaving this document.
+    for(const a of sidebar.querySelectorAll("a[data-link].active,a[data-section].active"))a.classList.remove("active");
+    const pageLink=pageBranches.get(path)?.link||link;
+    pageLink.classList.add("active");if(link!==pageLink)link.classList.add("active");
+    document.body.classList.add("nav-page-leaving");
+    // Wait for both sibling collapse and destination expansion. CSS owns the
+    // easing; this is only a bounded navigation gate.
+    await delay(Math.max(200,disclosureTime()+48));
+    if(intent!==navigationIntent)return;
+    saveState();
+    try{sessionStorage.setItem(transferKey,JSON.stringify({href:url.href,top:sidebar.scrollTop,time:Date.now()}));}catch{}
+    location.assign(url.href);
+  }
+  // Prewarm outlines only when the pointer actually rests on a destination.
+  let warmTimer=0;
+  sidebar.addEventListener("pointerover",e=>{
+    const link=e.target.closest("a[data-link]");if(!link||link.contains(e.relatedTarget))return;
+    clearTimeout(warmTimer);const path=link.dataset.link;
+    if(path&&path!==current)warmTimer=setTimeout(()=>getOutline(path).catch(()=>{}),120);
+  });
+  sidebar.addEventListener("pointerout",e=>{const link=e.target.closest("a[data-link]");if(link&&!link.contains(e.relatedTarget))clearTimeout(warmTimer);});
+  window.addEventListener("pageshow",e=>{if(e.persisted){cancelPageTransition();restoreTransferredSidebar();refreshSection();}});
   sidebar.addEventListener("click",e=>{
-    const summary=e.target.closest("summary"),branch=summary?.parentElement;
-    if(!managed(branch))return;
-    const link=e.target.closest("a");
-    if(!link){e.preventDefault();toggleBranch(branch);return;}
-    if(link.dataset.link===current&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
-      e.preventDefault();toggleBranch(branch);
-    }else if(link.dataset.sectionPage===current){reveal(link);saveState();}
+    const summary=e.target.closest("summary"),branch=summary?.parentElement,link=e.target.closest("a[href]");
+    if(!link){if(managed(branch)){e.preventDefault();cancelPageTransition();toggleBranch(branch);}return;}
+    if(!plainActivation(e)||link.hasAttribute("download")||(link.target&&link.target!=="_self"))return;
+    const path=link.dataset.link||link.dataset.sectionPage;
+    if(path&&path!==current){
+      e.preventDefault();navigateFromSidebar(link,path);return;
+    }
+    cancelPageTransition();
+    if(link.dataset.link===current&&managed(branch)){e.preventDefault();toggleBranch(branch);}
+    else if(link.dataset.sectionPage===current){reveal(link);saveState();}
   });
   const mobileNav = document.getElementById("mobileNav");
   const narrow = matchMedia("(max-width:810px)");

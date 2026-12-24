@@ -357,3 +357,14 @@ details:not(.chapter)[open]>summary::before{transform:rotate(45deg)}
 #side .nav-disclosure-clip a:focus-visible,#side .nav-disclosure-clip summary:focus-visible{outline-offset:-2px}
 @media(prefers-reduced-motion:reduce){#side .nav-disclosure,#side .nav-outline-reveal,#side details[data-nav-key]>summary::after{transition:none!important}}
 :root[data-onyx-motion=reduce] #side .nav-disclosure,:root[data-onyx-motion=reduce] #side .nav-outline-reveal,:root[data-onyx-motion=reduce] #side details[data-nav-key]>summary::after{transition:none!important}
+
+/* Cross-document navigation keeps the TOC visible while only the content pane
+   fades. Applies to all native pages, with an exit coordinated by navigation.js. */
+:root{--onyx-content-enter:340ms;--onyx-content-exit:260ms}
+@keyframes onyx-main-enter{from{opacity:0}to{opacity:1}}
+main.content{animation:onyx-main-enter var(--onyx-content-enter) var(--onyx-disclosure-ease,ease-out) both;transition:opacity var(--onyx-content-exit) ease-in-out}
+body.nav-page-leaving main.content{animation:none;opacity:0}
+@media(prefers-reduced-motion:reduce){main.content{animation:none!important;transition:none!important}body.nav-page-leaving main.content{opacity:1}}
+:root[data-onyx-motion=reduce] main.content{animation:none!important;transition:none!important}
+:root[data-onyx-motion=reduce] body.nav-page-leaving main.content{opacity:1}
+@media print{main.content{animation:none!important;opacity:1!important}}
