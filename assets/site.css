@@ -319,3 +319,20 @@ details:not(.chapter)[open]>summary::before{transform:rotate(45deg)}
 :root[data-onyx-contrast=high] .onyx-check,:root[data-onyx-contrast=high] .onyx-select-trigger{border-color:#91bee2}
 @media(max-width:600px){.onyx-settings-grid{grid-template-columns:minmax(0,1fr)}.onyx-settings-body{padding:9px;gap:10px}.onyx-settings-section{padding:10px}.onyx-settings-head,.onyx-settings-footer{padding:9px 11px}.onyx-settings-footer .onyx-settings-status{flex:1 1 100%}.onyx-settings-footer button{flex:1}.onyx-settings-button{width:44px;height:44px;min-width:44px}}
 @media print{.onyx-settings-button,.onyx-settings-dialog,.onyx-tooltip{display:none!important}}
+
+/* Shared recursively generated sidebar branches. A page title is a real
+   link; the trailing disclosure toggles only that sibling group. */
+#side .nav-page-branch,#side .nav-section-branch{min-width:0}
+#side details[data-nav-key]>summary{display:flex;align-items:stretch;gap:4px;min-width:0}
+#side details[data-nav-key]>summary>a{flex:1 1 auto;min-width:0;margin:0;overflow-wrap:anywhere}
+#side details[data-nav-key]>summary::after{display:flex;align-items:center;justify-content:center;flex:0 0 19px;padding:0;color:var(--steel);font-size:12px}
+#side details[data-nav-key][open]>summary::after{color:var(--green)}
+#side .nav-page-outline{display:grid;gap:3px;min-width:0;margin:0 0 5px}
+#side .nav-page-outline[hidden]{display:none}
+#side .nav-section-list{margin:5px 0 5px 8px;padding-left:6px;min-width:0}
+#side .nav-section-branch{margin:2px 0}
+#side .nav-section-branch.contains-active:not([open])>summary>a:not(.active){background:#163249;box-shadow:inset 2px 0 var(--green),inset 0 0 0 1px #42688c}
+#side .nav-section-status{font:400 11px/1.4 var(--body-font);color:var(--ui-muted);padding:7px;overflow-wrap:anywhere}
+#side .nav-section-retry{white-space:normal;text-align:left}
+.nav-auto-anchor,main section[id]{scroll-margin-top:calc(var(--header-height,82px) + 18px)}
+@media(max-width:810px){#side details[data-nav-key]>summary::after{flex-basis:36px;font-size:14px}#side .nav-section-list{margin-left:5px;padding-left:5px}.nav-auto-anchor,main section[id]{scroll-margin-top:12px}}

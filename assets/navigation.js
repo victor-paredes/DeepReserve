@@ -8,8 +8,8 @@
  if(document.querySelector("script[data-onyx-settings]")||window.OnyxSettings)return;
  const s=document.createElement("script");s.src=new URL("settings.js?v=1",document.currentScript.src).href;s.dataset.onyxSettings="";s.async=false;document.head.append(s);
 })();
-/* Edit the navigation labels and links here, in ordinary HTML markup.
-   All content pages are real HTML files, so links also work on file://. */
+/* Register top-level pages and authored campaign relationships here. The
+   shared navigation engine discovers each page’s nested headings automatically. */
 (() => {
   const scriptURL = document.currentScript.src;
   const siteRoot = new URL("../", scriptURL);
@@ -34,10 +34,7 @@
   sidebar.innerHTML = `
 <div class="navlabel">Deep Reserve</div>
 <a class="navbtn" data-link="index.html" href="index.html">Game overview</a>
-<details class="chapter" data-chapter="onyx" id="onyx-toc">
-  <summary><span class="actbtn"><span>Onyx geography &amp; science<br><small id="onyx-section-count"></small></span></span></summary>
-  <nav class="missionlist" id="onyx-section-links" aria-label="Onyx page sections"></nav>
-</details>
+<a class="navbtn" data-link="pages/onyx.html" href="pages/onyx.html">Onyx geography &amp; science</a>
 <a class="navbtn" data-link="pages/technology.html" href="pages/technology.html">Technology</a>
 <section class="role-key" aria-labelledby="role-key-title">
   <h2 id="role-key-title">Role key</h2>
@@ -154,103 +151,191 @@
 <a class="navbtn" data-link="pages/branches.html" href="pages/branches.html">Branching paths</a>
   `;
   const current = document.body.dataset.page;
-  for (const link of sidebar.querySelectorAll("a[data-link]")) {
-    link.href = new URL(link.dataset.link, siteRoot).href;
-    if (link.dataset.link === current) {
-      link.classList.add("active");
-      link.setAttribute("aria-current", "page");
-      const chapter = link.closest("details");
-      if (chapter) chapter.open = true;
+  const navKey = "deep-reserve-nav-v2:" + siteRoot.href;
+  const pageBranches = new Map();
+  const headingLinks = new Map();
+  const navState = new Set();
+  try { for (const key of JSON.parse(sessionStorage.getItem(navKey)||"[]")) navState.add(key); } catch {}
+  const node = (tag,cls,content) => {const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el;};
+  const directBranches = parent => [...parent.children].filter(el=>el.matches("details[data-nav-key]"));
+  const managed = el => el?.matches?.("details[data-nav-key]");
+  const slug = title => title.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"section";
+
+  /* The HTML heading outline is the source of truth. Existing section IDs
+     take precedence; headings without IDs receive deterministic anchors.
+     Exclude UI-component/internal headings and hero subtitles, not content. */
+  function discoverSections(doc){
+    const main=doc.querySelector("main");if(!main)return [];
+    const used=new Set([...doc.querySelectorAll("[id]")].map(el=>el.id)),root=[],stack=[];
+    for(const heading of main.querySelectorAll("h2,h3,h4,h5,h6")){
+      if(heading.closest("nav,aside,dialog,header,footer,[data-nav-ignore],[data-onyx-atlas],.hero,.game-hero,.tech-hero"))continue;
+      const section=heading.closest("section"),first=section?.querySelector("h2,h3,h4,h5,h6");
+      const sectionTarget=section&&first===heading&&section.id?section:null;
+      const target=sectionTarget||heading;
+      const title=(heading.dataset.navTitle||(sectionTarget?.dataset.navTitle)||heading.textContent).trim().replace(/\s+/g," ");
+      if(!title)continue;
+      if(!target.id){let id="nav-"+slug(title),n=2;while(used.has(id))id="nav-"+slug(title)+"-"+n++;target.id=id;used.add(id);target.classList.add("nav-auto-anchor");}
+      const level=Number(heading.tagName.slice(1)),item={id:target.id,title,level,children:[],element:target};
+      while(stack.length&&stack.at(-1).level>=level)stack.pop();
+      (stack.length?stack.at(-1).children:root).push(item);stack.push(item);
+    }
+    return root;
+  }
+  const flatten = items => items.flatMap(item=>[item,...flatten(item.children)]);
+  const localOutline=discoverSections(document);
+  const localItems=flatten(localOutline);
+  const outlineCache=new Map([[current,Promise.resolve(localOutline)]]);
+  /* Remote pages are read only when their disclosure is opened. Template
+     parsing keeps scripts and images inert; links resolve to real HTML pages. */
+  function getOutline(path){
+    if(!outlineCache.has(path)){
+      const task=fetch(new URL(path,siteRoot),{credentials:"same-origin"}).then(response=>{
+        if(!response.ok)throw new Error("Page unavailable");
+        return response.text();
+      }).then(html=>{
+        const template=document.createElement("template");template.innerHTML=html;
+        return discoverSections(template.content);
+      }).catch(err=>{outlineCache.delete(path);throw err;});
+      outlineCache.set(path,task);
+    }
+    return outlineCache.get(path);
+  }
+  let groupCounter=0;
+  const groups=new WeakMap();
+  function assignBranch(details,key){
+    details.dataset.navKey=key;
+    const parent=details.parentElement;
+    if(!groups.has(parent))groups.set(parent,"onyx-side-"+(++groupCounter));
+    // Native named details enforce exclusive siblings where supported.
+    // Explicit sibling closing below also covers older browsers.
+    details.setAttribute("name",groups.get(parent));
+  }
+  function closePeers(details){
+    for(const peer of directBranches(details.parentElement))if(peer!==details&&peer.open)peer.open=false;
+  }
+  function openBranch(details){if(!managed(details))return;closePeers(details);details.open=true;}
+  function reveal(el){
+    const parents=[];for(let d=el.closest("details[data-nav-key]");d;d=d.parentElement.closest("details[data-nav-key]"))parents.unshift(d);
+    for(const d of parents)openBranch(d);
+  }
+  function saveState(){
+    try{sessionStorage.setItem(navKey,JSON.stringify([...sidebar.querySelectorAll("details[data-nav-key][open]")].map(d=>d.dataset.navKey)));}catch{}
+  }
+
+  function renderOutline(items,parent,path){
+    for(const item of items){
+      const link=node("a","navbtn nav-section-link",item.title);
+      const url=new URL(path,siteRoot);url.hash=item.id;link.href=url.href;
+      link.dataset.section=item.id;link.dataset.sectionPage=path;
+      if(path===current)headingLinks.set(item.id,link);
+      if(!item.children.length){parent.append(link);continue;}
+      const details=node("details","chapter nav-section-branch"),summary=node("summary"),children=node("div","missionlist nav-section-list");
+      summary.append(link);details.append(summary,children);parent.append(details);
+      assignBranch(details,path+"#"+item.id);
+      renderOutline(item.children,children,path);
     }
   }
-  // Onyx table of contents: use the actual page headings whenever available.
-  // The fallback makes the same expandable navigation available on other pages.
-  const onyxPage = "pages/onyx.html";
-  const onyxContents = sidebar.querySelector("#onyx-toc");
-  const onyxLinks = sidebar.querySelector("#onyx-section-links");
-  const onyxLabels = {
-    "executive": "Onyx at a glance",
-    "origin": "Planetary origin",
-    "layers": "Vertical geography",
-    "aeroliths": "Aerolith anatomy and buoyancy",
-    "chemistry": "Atmospheric chemistry and visual identity",
-    "luminescence": "The luminous biosphere",
-    "resources": "Two modes of mineralization",
-    "mechanics": "Operational systems and terraforming",
-    "equipment": "Personnel and equipment",
-    "sources": "Scientific basis and references"
-  };
-  const isOnyx = current === onyxPage;
-  const onyxSections = isOnyx
-    ? [...document.querySelectorAll("main > section[id]")].map(section => ({
-        id: section.id,
-        title: onyxLabels[section.id] || section.querySelector("h2")?.textContent.trim() || section.id,
-        element: section
-      }))
-    : Object.entries(onyxLabels).map(([id,title]) => ({id,title}));
-  sidebar.querySelector("#onyx-section-count").textContent = onyxSections.length + " sections";
-  if (isOnyx) {
-    onyxContents.open = true;
-    onyxContents.querySelector("summary .actbtn").classList.add("active");
-    const executive = document.getElementById("executive");
-    if (executive) executive.style.scrollMarginTop = "96px";
-  }
-  for (const {id,title} of onyxSections) {
-    const a = document.createElement("a");
-    a.className = "navbtn";
-    const url = new URL(onyxPage,siteRoot);
-    url.hash = id;
-    a.href = url.href;
-    a.dataset.section = id;
-    a.textContent = title;
-    onyxLinks.appendChild(a);
-  }
-  if (isOnyx) {
-    // Highlight the section currently in view, including after an anchor jump.
-    let queued = false;
-    function updateOnyxSection() {
-      queued = false;
-      let active = onyxSections[0]?.id;
-      const threshold = document.querySelector("header").getBoundingClientRect().height + 28;
-      for (const {id,element} of onyxSections) {
-        if (element.getBoundingClientRect().top <= threshold) active = id;
-        else break;
-      }
-      // At the end of a page, select the final section if it has come into view.
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
-        active = onyxSections.at(-1)?.id;
-      }
-      for (const a of onyxLinks.querySelectorAll("a")) {
-        const selected = a.dataset.section === active;
-        a.classList.toggle("active",selected);
-        if (selected) a.setAttribute("aria-current","location");
-        else a.removeAttribute("aria-current");
-      }
+  function installOutline(record,items){
+    if(record.loaded)return;
+    record.loaded=true;record.loading=false;
+    record.outline.replaceChildren();
+    renderOutline(items,record.outline,record.path);
+    record.outline.hidden=!items.length;
+    if(!items.length&&!record.hasChildren){
+      // An empty page remains a normal navigation destination, with no
+      // misleading disclosure or placeholder.
+      const {branch,link}=record;branch.replaceWith(link);pageBranches.delete(record.path);
+      return;
     }
-    function refreshOnyxSection() {
-      if (!queued) { queued = true; requestAnimationFrame(updateOnyxSection); }
+    if(record.path===current){
+      for(const d of record.outline.querySelectorAll("details[data-nav-key]"))if(navState.has(d.dataset.navKey))openBranch(d);
+      const hash=decodedHash();
+      if(hash&&headingLinks.has(hash))reveal(headingLinks.get(hash));
+      refreshSection();
     }
-    window.addEventListener("scroll",refreshOnyxSection,{passive:true});
-    window.addEventListener("hashchange",refreshOnyxSection);
-    window.addEventListener("resize",refreshOnyxSection);
-    window.addEventListener("load",refreshOnyxSection,{once:true});
-    refreshOnyxSection();
   }
-  const navKey = "deep-reserve-nav:" + siteRoot.href;
-  let expanded = "";
-  try { expanded = sessionStorage.getItem(navKey) || ""; } catch {}
-  const chapters = sidebar.querySelectorAll("details");
-  for (const chapter of chapters) {
-    if (expanded.split(",").includes(chapter.dataset.chapter)) chapter.open = true;
-    chapter.addEventListener("toggle", () => {
-      try {
-        sessionStorage.setItem(navKey, [...chapters].filter(x => x.open).map(x => x.dataset.chapter).join(","));
-      } catch {}
+  function loadBranch(record){
+    if(record.loaded||record.loading)return;
+    record.loading=true;record.outline.hidden=false;
+    record.outline.replaceChildren(node("span","nav-section-status","Loading sections…"));
+    getOutline(record.path).then(items=>installOutline(record,items)).catch(()=>{
+      record.loading=false;record.outline.replaceChildren();
+      const retry=node("button","navbtn nav-section-retry","Retry loading sections");retry.type="button";
+      retry.addEventListener("click",()=>loadBranch(record));
+      record.outline.append(node("span","nav-section-status","Sections unavailable here. Open the page to see its headings."),retry);
     });
   }
-  // Anchor in the summary navigates; the rest of the summary expands/collapses.
-  sidebar.addEventListener("click", e => {
-    if (e.target.closest("summary a")) e.stopPropagation();
+
+  // Upgrade every registered page link, including mission and narrative
+  // pages. Existing campaign chapter branches keep their authored missions.
+  const links=[...sidebar.querySelectorAll("a[data-link]")];
+  for(const link of links){
+    const path=link.dataset.link;link.href=new URL(path,siteRoot).href;
+    let branch=link.closest("summary")?.parentElement;
+    const hasChildren=branch?.matches("details.chapter")||false;
+    if(!hasChildren){
+      branch=node("details","chapter nav-page-branch");
+      const summary=node("summary"),children=node("div","missionlist nav-page-children");
+      link.before(branch);summary.append(link);branch.append(summary,children);
+    }else branch.classList.add("nav-page-branch");
+    const children=branch.querySelector(":scope > .missionlist");
+    const outline=node("nav","nav-page-outline");outline.setAttribute("aria-label","Page sections");
+    outline.hidden=true;children.prepend(outline);
+    assignBranch(branch,path);
+    const record={path,branch,link,outline,hasChildren,loaded:false,loading:false};
+    pageBranches.set(path,record);
+    if(path===current){link.classList.add("active");link.setAttribute("aria-current","page");}
+  }
+
+  let queued=false;
+  function decodedHash(){try{return decodeURIComponent(location.hash.slice(1));}catch{return "";}}
+  function updateSection(){
+    queued=false;if(!localItems.length)return;
+    const header=document.querySelector("header");
+    const threshold=(header?.getBoundingClientRect().height||0)+28;
+    let active=localItems[0]?.id;
+    for(const item of localItems){if(item.element.getBoundingClientRect().top<=threshold)active=item.id;}
+    if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2)active=localItems.at(-1)?.id;
+    for(const [id,link] of headingLinks){
+      const selected=id===active;link.classList.toggle("active",selected);
+      if(selected)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");
+    }
+    // Highlight ancestor branches without reopening a branch deliberately
+    // closed by the user while scrolling or inspecting another page.
+    for(const d of sidebar.querySelectorAll(".nav-section-branch"))d.classList.toggle("contains-active",!!d.querySelector(".nav-section-link.active"));
+  }
+  function refreshSection(){if(!queued){queued=true;requestAnimationFrame(updateSection);}}
+  function revealHash(){const link=headingLinks.get(decodedHash());if(link){reveal(link);saveState();}refreshSection();}
+  sidebar.addEventListener("toggle",event=>{
+    const d=event.target;if(!managed(d))return;
+    if(d.open){
+      closePeers(d);
+      const record=pageBranches.get(d.dataset.navKey);if(record)loadBranch(record);
+    }
+    saveState();
+  },true);
+
+  const currentRecord=pageBranches.get(current);
+  if(currentRecord){
+    // The current page wins over any previously expanded sibling.
+    reveal(currentRecord.link);
+    installOutline(currentRecord,localOutline);
+    revealHash();
+  }
+  window.addEventListener("scroll",refreshSection,{passive:true});
+  window.addEventListener("hashchange",revealHash);
+  window.addEventListener("resize",refreshSection);
+  window.addEventListener("load",()=>{refreshSection();const hash=decodedHash(),target=hash&&document.getElementById(hash);if(hash.startsWith("nav-")&&target&&performance.getEntriesByType("navigation")[0]?.type==="navigate"&&Math.abs(target.getBoundingClientRect().top)>window.innerHeight)target.scrollIntoView({block:"start"});},{once:true});
+  refreshSection();
+  // A label navigates; the remaining summary area is its disclosure control.
+  sidebar.addEventListener("click",e=>{
+    const link=e.target.closest("summary a");
+    if(!link)return;
+    if(link.dataset.link===current&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
+      e.preventDefault();
+      const branch=link.closest("details[data-nav-key]");
+      if(branch){if(branch.open)branch.open=false;else openBranch(branch);}
+    }else if(link.dataset.sectionPage===current){reveal(link);saveState();}
   });
   const mobileNav = document.getElementById("mobileNav");
   const narrow = matchMedia("(max-width:810px)");
@@ -262,7 +347,7 @@
   narrow.addEventListener("change", () => setMobileNav(false));
   mobileNav.addEventListener("click", () => setMobileNav(sidebar.classList.contains("hide-mobile")));
   sidebar.addEventListener("click", e => {
-    if (narrow.matches && e.target.closest("a[href]")) setMobileNav(false);
+    if (narrow.matches && !e.defaultPrevented && e.target.closest("a[href]")) setMobileNav(false);
   });
   // Wide tables remain locally scrollable, never force page-level scrolling.
   for (const wrap of document.querySelectorAll(".geo-table-wrap")) {
