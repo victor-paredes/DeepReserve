@@ -1,0 +1,26 @@
+/* Deep Reserve shared chemistry interface */
+.chemistry-exports{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 17px}
+.chemistry-exports .action-link{font-size:11px;padding:7px 10px}
+.molecule{margin:auto;max-width:220px}
+.molecule canvas,.chem-large{background:radial-gradient(ellipse at center,#1c426735,#071321dd 75%);border:1px solid #3d6b8d;box-shadow:inset 0 0 18px #6bbdff0e;touch-action:none;cursor:grab;display:block}
+.molecule canvas:active,.chem-large:active{cursor:grabbing}
+.chem-inspect{margin-top:3px!important;padding:4px 12px!important;font-size:10px!important;color:#b8e8ff!important;border-color:#467a9e!important;background:#17426145!important;letter-spacing:.05em}
+.chem-dialog{width:min(920px,94vw);max-height:90vh;overflow:auto;border:1px solid #5795c6;background:linear-gradient(155deg,#11263af7,#071321fc);color:#dcecff;padding:20px;box-shadow:0 0 44px #4ba7f12b;box-sizing:border-box}
+.chem-dialog::backdrop{background:#030712bd;backdrop-filter:blur(5px)}
+.chem-head{display:flex;align-items:start;justify-content:space-between;gap:12px;border-bottom:1px solid #3c6c92;padding-bottom:12px;margin-bottom:16px}
+.chem-head h2{margin:3px 0;font-size:clamp(1.1rem,3vw,1.65rem);color:#e5f2ff}
+.chem-overline,.chem-tip{color:#91bddb;font-size:11px;letter-spacing:.07em}
+.chem-close{padding:5px 11px!important}
+.chem-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+.chem-large{width:100%;height:clamp(240px,44vh,425px);box-sizing:border-box}
+.chem-tip{padding:9px 0}
+.chem-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chem-controls select,.chem-controls button{padding:7px 8px;background:#102b41;color:#d3edff;border:1px solid #467a9e;font:inherit;font-size:11px}
+.chem-controls label{display:flex;align-items:center;gap:4px;font-size:11px;color:#b7d9ec}
+.chem-controls input{accent-color:#74c6ff}
+.chem-info{display:flex;flex-direction:column;gap:5px}
+.chem-stat{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #31516c;padding:8px 0;font-size:12px}
+.chem-stat span{color:#9cb7cc}.chem-stat strong{text-align:right;font-weight:500;color:#eaf6ff}
+.chem-note{font-size:12px;line-height:1.55;color:#9cb7cc}.chem-info a{font-size:12px}
+@media(max-width:650px){.chem-body{grid-template-columns:1fr}.chem-dialog{padding:12px}.chem-large{height:270px}}
+@media print{.chem-inspect,.chemistry-exports,.chem-dialog{display:none!important}}

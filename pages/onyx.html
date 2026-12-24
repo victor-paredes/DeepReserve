@@ -29,6 +29,7 @@
     .swatch-copy em{font-style:normal;color:var(--muted);font-size:10px}
     @media print{.molecule canvas{print-color-adjust:exact}.chemistry-table{min-width:0}.geo-swatch .swatch-copy{background:none;color:#222;box-shadow:none}.swatch-copy em{display:none}}
   </style>
+  <link rel="stylesheet" href="../assets/chemistry/viewer.css">
 </head>
 <body data-page="pages/onyx.html" data-chapter="">
   <header>
@@ -277,8 +278,8 @@
       </section>
       <section class="section geo-section" id="chemistry">
         <h2>Atmospheric chemistry and visual identity</h2>
-        <p class="geo-mini molecule-instructions">Drag the molecular models to rotate them in 3D, or focus a model and use the arrow keys. Double-click to reset. Models are schematic: atom sizes and bond lengths are not to scale; sulfur dioxide’s equivalent bonds are shown using an expanded-octet convention.</p>
-        <div class="molecule-legend" aria-label="Atom colors"><span><i style="background:#657180"></i>Carbon</span><span><i style="background:#e9f0fa"></i>Hydrogen</span><span><i style="background:#4c83ff"></i>Nitrogen</span><span><i style="background:#e45454"></i>Oxygen</span><span><i style="background:#e6c449"></i>Sulfur</span></div>
+        <p class="geo-mini molecule-instructions">Rotate the holographic models by dragging or using the arrow keys. Select Inspect to open molecular analysis, compare display modes, measure bonds and export the shared game catalog. Geometry uses reference bond lengths in Å; atom display radii are adjustable. Mixture views are illustrative.</p><div class="chemistry-exports"><a class="action-link" href="../assets/chemistry/catalog.json" download>Export shared chemistry catalog</a> <a class="action-link" href="../assets/chemistry/onyx_molecule.gd" download>Godot 4 renderer</a> <a class="action-link" href="../assets/chemistry/README.md">Integration guide</a></div>
+        <div class="molecule-legend" aria-label="Atom colors"><span><i style="background:#9AAFC5"></i>Carbon</span><span><i style="background:#E1F5FF"></i>Hydrogen</span><span><i style="background:#678DFF"></i>Nitrogen</span><span><i style="background:#FF667E"></i>Oxygen</span><span><i style="background:#FFD75C"></i>Sulfur</span></div>
         <div class="geo-table-wrap">
           <table class="geo-table chemistry-table">
             <thead>
@@ -327,12 +328,12 @@
                 <td>Low molar mass provides lift; permeation and loss reduce buoyancy; combustion risk if mixed with oxidizer.</td>
               </tr>
               <tr>
-                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Aerosol" target="_blank" rel="noopener noreferrer">Organic &amp; mineral aerosols</a></td><td class="molecule-cell"><span class="geo-mini">Particle mixture — no single molecular structure.</span></td>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Aerosol" target="_blank" rel="noopener noreferrer">Organic &amp; mineral aerosols</a></td><td class="molecule-cell"><figure class="molecule"><canvas width="336" height="200" data-molecule="aerosols" tabindex="0" role="img" aria-label="Illustrative suspended particles"></canvas><figcaption>Illustrative particle mixture</figcaption></figure></td>
                 <td>Haze, light scattering, atmospheric deposits</td>
                 <td>Optical depth, particle size and chemistry set color; airborne contaminants affect visibility and exposure.</td>
               </tr>
               <tr>
-                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Brine" target="_blank" rel="noopener noreferrer">Metal-rich brines</a></td><td class="molecule-cell"><span class="geo-mini">Solution mixture — no single molecular structure.</span></td>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Brine" target="_blank" rel="noopener noreferrer">Metal-rich brines</a></td><td class="molecule-cell"><figure class="molecule"><canvas width="336" height="200" data-molecule="brines" tabindex="0" role="img" aria-label="Illustrative hydrated metal ion"></canvas><figcaption>Illustrative hydration</figcaption></figure></td>
                 <td>Local pools and subsurface reservoirs</td>
                 <td>Corrosive; redox-sensitive metals can change solution color, precipitation and resource value.</td>
               </tr>
@@ -491,112 +492,10 @@
   </div>
   <script src="../assets/navigation.js"></script>
   <script src="../assets/scroll.js"></script>
+  <script src="../assets/chemistry/viewer.js" defer></script>
   <script>
   (() => {
     "use strict";
-    // True molecular coordinates are projected into a rotatable shaded ball-and-stick view.
-    const rad = degrees => degrees*Math.PI/180;
-    const bent = (middle,outer,length,angle) => {
-      const x=length*Math.sin(rad(angle/2)), y=-length*Math.cos(rad(angle/2));
-      const c=2*y/3;
-      return [[middle,0,-c,0],[outer,-x,y-c,0],[outer,x,y-c,0]];
-    };
-    const t=1.09/Math.sqrt(3);
-    const models={
-      co2:{atoms:[["C",0,0,0],["O",-1.16,0,0],["O",1.16,0,0]],bonds:[[0,1,2],[0,2,2]],scale:92},
-      n2:{atoms:[["N",-.55,0,0],["N",.55,0,0]],bonds:[[0,1,3]],scale:125},
-      ch4:{atoms:[["C",0,0,0],["H",t,t,t],["H",t,-t,-t],["H",-t,t,-t],["H",-t,-t,t]],bonds:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],scale:77},
-      so2:{atoms:bent("S","O",1.43,119.3),bonds:[[0,1,2],[0,2,2]],scale:81},
-      h2s:{atoms:bent("S","H",1.34,92.1),bonds:[[0,1,1],[0,2,1]],scale:86},
-      h2:{atoms:[["H",-.37,0,0],["H",.37,0,0]],bonds:[[0,1,1]],scale:150},
-      o2:{atoms:[["O",-.60,0,0],["O",.60,0,0]],bonds:[[0,1,2]],scale:118}
-    };
-    const atoms={
-      C:{light:"#c0cbd5",base:"#657180",dark:"#222c3a",r:27},
-      H:{light:"#ffffff",base:"#e9f0fa",dark:"#8998ad",r:19},
-      N:{light:"#a4c6ff",base:"#4c83ff",dark:"#17387e",r:27},
-      O:{light:"#ffb8a8",base:"#e45454",dark:"#792027",r:27},
-      S:{light:"#fff2a1",base:"#e6c449",dark:"#816522",r:30}
-    };
-    for(const canvas of document.querySelectorAll("canvas[data-molecule]")){
-      const model=models[canvas.dataset.molecule], ctx=canvas.getContext("2d");
-      if(!ctx||!model)continue;
-      let yaw=-.38,pitch=.26, pointer=null,lastX=0,lastY=0;
-      function project(a){
-        const [element,x,y,z]=a;
-        const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
-        const rx=x*cy+z*sy, rz=-x*sy+z*cy;
-        const ry=y*cp-rz*sp, depth=y*sp+rz*cp;
-        const perspective=5/(5-depth);
-        return {element,x:canvas.width/2+rx*model.scale*perspective,
-          y:canvas.height/2-ry*model.scale*perspective,z:depth,r:atoms[element].r*perspective};
-      }
-      function drawBond(a,b,order){
-        const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
-        if(d<.5)return;
-        const perpX=-dy/d,perpY=dx/d,space=9,w=order===1?13:7;
-        let g=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
-        g.addColorStop(0,atoms[a.element].base);g.addColorStop(.46,"#9eacc0");
-        g.addColorStop(.54,"#9eacc0");g.addColorStop(1,atoms[b.element].base);
-        ctx.lineCap="round";
-        for(let i=0;i<order;i++){
-          const o=(i-(order-1)/2)*space, ox=perpX*o,oy=perpY*o;
-          ctx.beginPath();ctx.moveTo(a.x+ox,a.y+oy);ctx.lineTo(b.x+ox,b.y+oy);
-          ctx.lineWidth=w+2;ctx.strokeStyle="#16263b";ctx.stroke();
-          ctx.lineWidth=w;ctx.strokeStyle=g;ctx.stroke();
-          ctx.beginPath();ctx.moveTo(a.x+ox-1.2,a.y+oy-1.2);ctx.lineTo(b.x+ox-1.2,b.y+oy-1.2);
-          ctx.lineWidth=Math.max(1,w*.18);ctx.strokeStyle="#e9f4ff66";ctx.stroke();
-        }
-      }
-      function drawAtom(a){
-        const c=atoms[a.element], r=a.r;
-        const g=ctx.createRadialGradient(a.x-r*.34,a.y-r*.39,r*.03,a.x,a.y,r);
-        g.addColorStop(0,c.light);g.addColorStop(.37,c.base);g.addColorStop(1,c.dark);
-        ctx.beginPath();ctx.arc(a.x,a.y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
-        ctx.strokeStyle="#b6d2ef66";ctx.lineWidth=1.1;ctx.stroke();
-      }
-      function draw(){
-        ctx.clearRect(0,0,canvas.width,canvas.height);
-        const p=model.atoms.map(project);
-        // Recenter the projected bounds and fit them with a small safety margin,
-        // so a molecule remains fully visible from every viewing angle.
-        const minX=Math.min(...p.map(a=>a.x-a.r)), maxX=Math.max(...p.map(a=>a.x+a.r));
-        const minY=Math.min(...p.map(a=>a.y-a.r)), maxY=Math.max(...p.map(a=>a.y+a.r));
-        const fit=Math.min(1,(canvas.width-20)/(maxX-minX),(canvas.height-20)/(maxY-minY));
-        const midX=(minX+maxX)/2, midY=(minY+maxY)/2;
-        for(const a of p){
-          a.x=canvas.width/2+(a.x-midX)*fit;
-          a.y=canvas.height/2+(a.y-midY)*fit;
-          a.r*=fit;
-        }
-        // Sort bond segments and spheres on depth; spheres obscure their endpoints.
-        const primitives=model.bonds.map(([a,b,o])=>({z:(p[a].z+p[b].z)/2,draw:()=>drawBond(p[a],p[b],o)}));
-        // Draw sticks first, then rear-to-front spheres, for clear intersections.
-        primitives.sort((a,b)=>a.z-b.z).forEach(v=>v.draw());
-        p.slice().sort((a,b)=>a.z-b.z).forEach(drawAtom);
-      }
-      function reset(){yaw=-.38;pitch=.26;draw();}
-      canvas.addEventListener("pointerdown",e=>{
-        if(e.button!==0)return;
-        pointer=e.pointerId;lastX=e.clientX;lastY=e.clientY;
-        canvas.setPointerCapture(e.pointerId);
-      });
-      canvas.addEventListener("pointermove",e=>{
-        if(pointer!==e.pointerId)return;
-        yaw+=(e.clientX-lastX)*.018;pitch+=(e.clientY-lastY)*.018;
-        lastX=e.clientX;lastY=e.clientY;draw();
-      });
-      function end(e){if(pointer===e.pointerId)pointer=null;}
-      canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);
-      canvas.addEventListener("lostpointercapture",end);canvas.addEventListener("dblclick",reset);
-      canvas.addEventListener("keydown",e=>{
-        if(e.key==="ArrowLeft")yaw-=.13;else if(e.key==="ArrowRight")yaw+=.13;
-        else if(e.key==="ArrowUp")pitch-=.13;else if(e.key==="ArrowDown")pitch+=.13;
-        else if(e.key==="Home"){e.preventDefault();reset();return;}else return;
-        e.preventDefault();draw();
-      });
-      draw();
-    }
     // All swatches on this page get a real copy button, including the luminous palette.
     for(const swatch of document.querySelectorAll(".geo-swatch")){
       const chip=swatch.querySelector("b[style]");
