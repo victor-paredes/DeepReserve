@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Deep Reserve's aerospace polymer composites, robotic construction, wired power, expeditionary vehicles, maintenance and technology development on Onyx.">
+  <title>Technology — Deep Reserve</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .technology-page .tech-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:center;margin-bottom:22px}
+    .technology-page .tech-hero h1{font-size:clamp(34px,4.6vw,61px)}
+    .technology-page .tech-hero figure,.technology-page .tech-feature figure,.technology-page .tech-pair figure{margin:0;min-width:0}
+    .technology-page .tech-image{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:7px;background:#303741}
+    .technology-page .tech-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:24px}
+    .technology-page .tech-feature.reverse figure{order:2}
+    .technology-page .tech-pair,.technology-page .tech-grid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .technology-page .tech-grid article{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+    .technology-page .tech-grid article p:last-child{margin:0}
+    .technology-page .tech-note{border-left:3px solid var(--green);padding:13px 16px;margin:18px 0 0;background:#84947715}
+    .technology-page .tech-note p{margin:0}
+    .technology-page .tech-table{border-collapse:collapse;width:100%;min-width:620px;text-align:left}
+    .technology-page .tech-table th,.technology-page .tech-table td{border-bottom:1px solid var(--line);padding:11px 12px;vertical-align:top}
+    .technology-page .tech-table th{font-weight:650;color:var(--green)}
+    .technology-page .tech-table td:first-child{font-weight:600}
+    .technology-page .tech-table tr:last-child td{border-bottom:0}
+    .technology-page .tech-process{list-style:none!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0!important;margin:17px 0!important}
+    .technology-page .tech-process li{padding:13px!important;border-top:2px solid var(--green);background:#8494770e;border-radius:0 0 5px 5px}
+    .technology-page .tech-process strong{display:block;color:var(--green);margin-bottom:6px}
+    .technology-page .tech-material-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+    .technology-page .tech-layers{list-style:none!important;padding:0!important;margin:0!important;border:1px solid var(--line);overflow:hidden;border-radius:6px}
+    .technology-page .tech-layers li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px!important;background:#8494770d;border-bottom:1px solid var(--line)}
+    .technology-page .tech-layers li:last-child{border:0}
+    .technology-page .tech-layers i{display:block;height:42px;width:54px;border-radius:5px;border:1px solid #778088}
+    .technology-page .tech-layers strong{display:block;color:var(--green)}
+    .technology-page .tech-layers span{color:var(--muted);font-size:13px}
+    .technology-page .tech-sub{margin-top:23px}
+    .technology-page .tech-references p{font-size:13px}
+    .technology-page .tech-references a{overflow-wrap:anywhere}
+    @media(max-width:1000px){.technology-page .tech-process{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){.technology-page .tech-hero,.technology-page .tech-feature,.technology-page .tech-material-layout{grid-template-columns:minmax(0,1fr)}.technology-page .tech-feature.reverse figure{order:0}}
+    @media(max-width:530px){.technology-page .tech-pair,.technology-page .tech-grid,.technology-page .tech-process{grid-template-columns:minmax(0,1fr)}.technology-page .tech-layers li{grid-template-columns:42px minmax(0,1fr)}.technology-page .tech-layers i{width:42px}}
+    @media print{.technology-page .tech-image,.technology-page .tech-layers i{print-color-adjust:exact}.technology-page .tech-table{min-width:0}.technology-page .tech-hero,.technology-page .tech-feature,.technology-page .tech-material-layout{display:block}.technology-page .tech-image{max-width:60%;margin:auto}.technology-page .tech-note{background:none}.technology-page figure{break-inside:avoid}}
+  </style>
+</head>
+<body data-page="pages/technology.html" data-chapter="">
+  <header>
+    <div class="brand">DEEP RESERVE<small>GAME OVERVIEW · ONYX CAMPAIGN</small></div>
+    <button type="button" id="mobileNav" aria-controls="side" aria-expanded="true">Navigation</button>
+    <div class="toolbar"><button type="button" id="print">Print</button></div>
+  </header>
+  <div id="layout">
+    <aside id="side" aria-label="Site navigation"></aside>
+    <main class="content technology-page" id="main" tabindex="-1">
+      <div class="crumb">Deep Reserve / Technology</div>
+      <div class="tech-hero">
+        <div>
+          <h1>Technology</h1>
+          <h2>Engineering for a floating frontier</h2>
+          <p class="lead">Deep Reserve Inc. builds settlements on Onyx where every kilogram, every seal and every physical connection matters. Its equipment uses lightweight molded polymer composites, compact mechanisms and modular infrastructure designed to be deployed, inspected, maintained and repaired far from Earth.</p>
+          <p>White radiused housings, dark seals, visible bearing surfaces and restrained identification colors form a consistent industrial design language. The shapes have a purpose: protect delicate systems, simplify fabrication and make field maintenance practical.</p>
+        </div>
+        <figure>
+          <img class="tech-image" src="../media/technology/complex.webp" alt="The spherical Mobile HQ inside the white octagonal Citadel ring, with separate docking infrastructure." width="1100" height="846" fetchpriority="high">
+          <figcaption class="game-caption">Mobile HQ and Citadel · actual development model, not an in-game screenshot.</figcaption>
+        </figure>
+      </div>
+      <nav class="game-jump" aria-label="Technology sections">
+        <a href="#materials">Structural polymers</a><a href="#performance">Strength and service life</a><a href="#construction">Robotic construction</a><a href="#power">Wired power</a><a href="#mobility">Mobility and docking</a><a href="#maintenance">Damage and maintenance</a><a href="#development">Technology development</a><a href="#research">Scientific basis</a>
+      </nav>
+
+      <section class="section game-block" id="materials">
+        <h2>Structural thermoplastic composites</h2>
+        <p>The characteristic white material is not commodity plastic. Deep Reserve's proposed structural material is a <strong>family of aerospace-grade fiber-reinforced thermoplastic composites</strong> (STC). The polymer binds together reinforcing fibers, protects them, and allows parts to be molded and joined by controlled heating. The exact resin formulation, additives and qualification limits are fictional technology to be finalized through R&amp;D worldbuilding.</p>
+        <div class="tech-material-layout">
+          <div>
+            <h3>What gives it strength?</h3>
+            <p>Continuous carbon or glass fibers carry the major tensile loads along designed directions. Local molded ribs, curved sections and lightweight cellular cores improve bending stiffness without filling a component with solid material. Where a pressure barrier is needed, a dedicated gas-tight liner and verified seals provide containment.</p>
+            <p>White pigment and a weather-resistant outer skin conceal the reinforcement, reduce solar absorption when suitably formulated, protect the structural layers from exposure and make cracking, dirt and chemical staining easier to inspect. Rounded corners lower stress concentrations at vulnerable edges and allow replaceable parts to be handled safely.</p>
+          </div>
+          <div>
+            <h3>Typical structural panel</h3>
+            <ol class="tech-layers" aria-label="Illustrative panel layers from outside to inside">
+              <li><i aria-hidden="true" style="background:#e1e6e5"></i><div><strong>Weather-resistant white surface</strong><span>UV, chemical and abrasion protection; replaceable or recoatable where practical.</span></div></li>
+              <li><i aria-hidden="true" style="background:repeating-linear-gradient(45deg,#636b70 0 4px,#a6adb0 4px 6px)"></i><div><strong>Fiber-reinforced structural skin</strong><span>Oriented reinforcing fibers distribute designed structural loads.</span></div></li>
+              <li><i aria-hidden="true" style="background:repeating-linear-gradient(90deg,#aab2a8 0 7px,#56615b 7px 9px)"></i><div><strong>Lightweight core or molded ribs</strong><span>Separates structural skins to improve stiffness; may also reduce heat transfer.</span></div></li>
+              <li><i aria-hidden="true" style="background:#353f47"></i><div><strong>Inner skin and optional barrier</strong><span>Inner load path, dedicated pressure liner and sealed interfaces where required.</span></div></li>
+            </ol>
+            <p class="game-caption">Conceptual cross-section. Layers vary by component; dimensions and specifications are not yet fixed.</p>
+          </div>
+        </div>
+        <h3 class="tech-sub">Material grades and applications</h3>
+        <div class="geo-table-wrap">
+          <table class="tech-table">
+            <thead><tr><th scope="col">Material family</th><th scope="col">Typical applications</th><th scope="col">Design principle</th></tr></thead>
+            <tbody>
+              <tr><td>Structural STC</td><td>Hull panels, Citadel shells, scaffold rails, supports</td><td>Oriented continuous fibers and ribs carry engineered loads.</td></tr>
+              <tr><td>Molded protective STC</td><td>Robot pods, machinery covers, vehicle housings</td><td>Tough, radiused shells protect replaceable internals.</td></tr>
+              <tr><td>Flexible polymer insulation and sheath</td><td>Power cables, seals, environmental suit layers</td><td>Selected for flexibility, electrical insulation and chemical compatibility; not a rigid structural grade.</td></tr>
+              <tr><td>Conductive metal and bearing inserts</td><td>Pivot pins, pistons, cable conductors, bolts and electrical contacts</td><td>Retain metals where conductivity, wear resistance, temperature or concentrated loads require them.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tech-note"><p><strong>Why not simply use steel?</strong> On aeroliths, higher payload reduces buoyancy reserves. A composite can deliver useful stiffness and strength per unit mass, but is not universally stronger than steel. Load direction, joints, temperature, impact and lifetime all determine suitability. Steel and other metals remain essential for specific functions.</p></div>
+      </section>
+
+      <section class="section game-block" id="performance">
+        <h2>Strength, durability and service life</h2>
+        <p>Materials are selected for the operating environment rather than treated as indestructible armor. Onyx's carbon dioxide-rich atmosphere, sulfur-bearing gases, aerosols, brines, storm loading, high-pressure depths and changing oxygen content create distinct risks. Composite skins can avoid the ordinary rust mechanism of iron-based parts, but polymers, fibers, seals and metal inserts each have their own degradation modes.</p>
+        <div class="tech-grid">
+          <article><h3>Load and payload</h3><p>Fiber direction, local ribs, reinforced mounting points and curved geometry distribute the design loads. Inspect overloaded rail mounts, gear pivots and pressure hulls. Heavy structures must respect an aerolith's buoyancy and structural reserve.</p></article>
+          <article><h3>Chemical weathering</h3><p>Resins, protective films and sealed interfaces are selected for expected gas, aerosol and liquid exposure. Abrasion, corrosion at metal inserts, permeation and chemical attack still require inspections and replacement.</p></article>
+          <article><h3>Heat, cold and pressure</h3><p>Repeated thermal changes can cause microcracks and stresses at material interfaces; polymers may creep under sustained load or soften at high temperature. Seals, pressure barriers and joints have their own temperature and pressure ratings.</p></article>
+          <article><h3>Impact and fatigue</h3><p>Impact can fracture fibers or separate layers, including damage that is not obvious from outside. Stiffness, strength, pressure integrity and electrical isolation are verified independently. Local reinforcement is preferable to making every component heavier.</p></article>
+          <article><h3>Radiation, light and static charge</h3><p>UV-resistant coatings and validated electrical bonding control exposure and charge buildup. Carbon fibers can conduct electricity, so insulation and bonding are deliberate, separate design features.</p></article>
+          <article><h3>Fire and atmospheric change</h3><p>As terraforming increases oxygen, material flammability, ignition limits and hot-work restrictions must be reevaluated. Flame-resistant grades and enclosure systems reduce hazards but do not eliminate them.</p></article>
+        </div>
+        <p class="tech-note">Gameplay: each component can have condition, mass, environmental resistance, pressure rating and repair requirements. Damage and exposure affect maintenance and service availability. Numerical strength, expected service life and thresholds remain to be balanced rather than represented as measured material data.</p>
+      </section>
+
+      <section class="section game-block" id="construction">
+        <h2>Rail-based robotic construction</h2>
+        <div class="tech-feature">
+          <figure>
+            <img class="tech-image" src="../media/technology/rail-welder.webp" alt="A compact ovoid white welding robot attached to a curved continuous guide rail supported by rounded white scaffold pods." width="1100" height="825" loading="lazy">
+            <figcaption class="game-caption">Modular guide-rail portal and rail-captive assembler · development model.</figcaption>
+          </figure>
+          <div>
+            <p>Temporary scaffolding is designed primarily for machines, not human workers. Grounded support pods hold continuous rounded rails, with vertical extensions, curved turns and horizontal transfer sections. Small ovoid assemblers grip the guide rails with captive rollers, travel to a reachable joint and use a compact articulated tool rather than a large crane boom.</p>
+            <p>Each bot carries a small work light, separate from its tool illumination. Multiple robots can work intermittently at different stages, with site-specific jobs and safe travel reservations. The common kit fits different buildings through authored placement anchors and welding targets.</p>
+          </div>
+        </div>
+        <h3 class="tech-sub">How the pieces are joined</h3>
+        <ol class="tech-process">
+          <li><strong>Prepare</strong>Place and secure foundation pods, verify load paths and reserve work access.</li>
+          <li><strong>Position</strong>Supported assemblies arrive from component pallets; robots align panels, fasteners and seals.</li>
+          <li><strong>Join</strong>Clamp and fuse compatible thermoplastic interfaces by localized heating; use mechanical locks and metal fittings where required.</li>
+          <li><strong>Inspect</strong>Cool the joint, test seals and connections, then remove or reposition temporary rails.</li>
+        </ol>
+        <p>Real thermoplastic fusion welding is a controlled heat-and-pressure process, not conventional metal arc welding. The visible intermittent sparks in Deep Reserve represent metal fastening or insert work at a shielded tool head, not plastic burning. The robotic illumination participates in the game's shared lighting system; hazardous atmospheres require appropriate hot-work restrictions.</p>
+        <p class="tech-note">Each building has its own RTS-style construction duration. The building is assembled from persistent pieces; damage during construction interrupts affected work instead of silently restoring missing parts. Rail placement, robot activity, sparks and light budgets are intended to be configurable in global preferences.</p>
+      </section>
+
+      <section class="section game-block" id="power">
+        <h2>Cable-based power distribution</h2>
+        <div class="tech-feature reverse">
+          <figure>
+            <img class="tech-image" src="../media/technology/anchored-cable.webp" alt="Flexible white surface power cable follows a smooth curved path, secured at intervals by rounded ground saddles with bolts." width="1100" height="668" loading="lazy">
+            <figcaption class="game-caption">Flexible polymer-sheathed cable and reusable bolt-down saddles · development model.</figcaption>
+          </figure>
+          <div>
+            <p>Electricity travels through physical conductors, not a wireless coverage radius. Buildings use sealed, compatible connector housings and individually registered power ports. Flexible abrasion-resistant cable follows legal terrain routes around buildings and across contours, secured by white composite saddles and embedded ground anchors.</p>
+            <p>The anchors prevent exposed runs from shifting freely under weather or traffic loads. Irregular terrain requires adjustable fittings or supported crossings. An optional upgrade places the protected route underground or within an appropriate aerolith trench, retaining visible endpoints and service access. The subsurface lattice and gas cells must not be damaged when routing.</p>
+            <p>Both manual and automatic connection are valid mission-level policies. Automatic connection still installs a real cable; it does not grant free power. Capacity, resource cost, interruption, repair and protected routing remain part of the physical network.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section game-block" id="mobility">
+        <h2>Mobile settlements and expedition mechanics</h2>
+        <div class="tech-feature">
+          <figure>
+            <img class="tech-image" src="../media/technology/dock.webp" alt="Close-up of the Mobile HQ's telescopic legs and staircase with a white retractable service dock attached to its separate utility socket." width="1100" height="800" loading="lazy">
+            <figcaption class="game-caption">Mobile HQ utility coupler, access stairs and articulated landing gear · development model.</figcaption>
+          </figure>
+          <div>
+            <p>The Mobile HQ is a self-contained expedition structure with segmented gas chambers, internal facilities and powered propulsion. Buoyancy assistance reduces the required lift force; pressure, atmospheric density, payload, damage and reserve energy determine whether relocation is safe. Full flight feasibility in Onyx's fictional atmosphere is a design target, not a validated aerospace calculation.</p>
+            <p>Fixed hinges, telescoping pistons, pivoting footpads and a folding staircase allow the HQ to settle onto prepared ground, retract its external access equipment and leave. A separate Citadel ring provides stationary protection and services. The dock extends a physical coupler only after landing and alignment, and retracts before liftoff; the two structures remain independent.</p>
+          </div>
+        </div>
+        <div class="tech-pair tech-sub">
+          <figure><img class="tech-image" src="../media/technology/landing-gear.webp" alt="Deployed Mobile HQ landing gear with white cylindrical sleeve, metal sliding piston and articulated footpad." width="1100" height="800" loading="lazy"><figcaption class="game-caption">Telescopic landing gear in the deployed configuration.</figcaption></figure>
+          <figure><img class="tech-image" src="../media/technology/folded-stairs.webp" alt="Two hinged stairs folded against the closed Mobile HQ airlock." width="1100" height="800" loading="lazy"><figcaption class="game-caption">Stowed articulated staircase; no shrinking or hiding of the mesh.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="section game-block" id="maintenance">
+        <h2>Modular damage, repair and reuse</h2>
+        <p>Deep Reserve equipment is modular because spare parts and transport capacity are limited. Shell panels, gear, utility connectors, machinery, windows, robots and other assemblies are individually inspectable and replaceable. A collision, impact or explosion may detach actual parts, rather than simply tinting an intact building a different color.</p>
+        <p>Repair is a physical construction operation: isolate the affected system, assess supports, order a replacement component, deploy the common rail kit where needed, install the part and test the restored service. The same physical registry governs construction, damage and repair. Broken parts do not automatically reappear when construction progress changes.</p>
+        <div class="tech-grid">
+          <article><h3>Material recovery</h3><p>Sort clean thermoplastic scrap, damaged composite, metals and hazardous contamination. Recover compatible resin or feedstock where the process allows; remelting alone does not restore continuous fiber orientation or original strength.</p></article>
+          <article><h3>Preventive maintenance</h3><p>Monitor stress, joint condition, pressure integrity, cable anchors, internal power distribution and seals. Inspection consumes time and resources but may prevent a failure from interrupting a settlement's operation.</p></article>
+        </div>
+      </section>
+
+      <section class="section game-block" id="development">
+        <h2>Technology development</h2>
+        <p>Other technology families can be developed as the expedition expands. These are proposed areas of the technology reference, not a promise that every system has already been implemented.</p>
+        <div class="geo-table-wrap"><table class="tech-table">
+          <thead><tr><th scope="col">Technology family</th><th scope="col">What it enables on Onyx</th></tr></thead>
+          <tbody>
+            <tr><td>Environmental protection and life support</td><td>Field and industrial EPS suits, gas scrubbing, independent breathing supplies, pressure-rated vehicles, sealed habitats and rescue equipment.</td></tr>
+            <tr><td>Atmospheric and buoyancy engineering</td><td>Gas-cell monitoring and repair, payload budgeting, ballast, aerolith stability, controlled ascent/descent and storm preparedness.</td></tr>
+            <tr><td>Energy generation and storage</td><td>Generators, batteries, distributed substations, load priorities, reserve power and fault isolation on the physical cable network.</td></tr>
+            <tr><td>Materials and local manufacturing</td><td>Refining suitable chemical feedstock, fiber production, composite fabrication, mold tooling, spare parts and practical recycling. Imported critical materials remain necessary until local capability is proven.</td></tr>
+            <tr><td>Extraction, logistics and sensing</td><td>Interchangeable harvester tools, sealed transport, mineral surveys, weather instruments, contamination sensors and monitored freight corridors.</td></tr>
+            <tr><td>Vantage Infosystem</td><td>Role-aware research records, equipment condition telemetry, local communications, shared data and resilient operation when a connection is interrupted.</td></tr>
+            <tr><td>Terraforming and remediation</td><td>Monitoring and controlled atmospheric change, filtration, contamination treatment and habitability engineering with environmental side effects.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="tech-note">Each technology should have observable consequences for Administration, Research &amp; Development, Security and Civilian Affairs: cost, labor, safety, reliability, communication or scientific knowledge. Research changes what can reasonably be undertaken; it is not simply a multiplier to combat power.</p>
+        <p class="tech-sub"><a class="action-link primary" href="onyx.html">Explore Onyx geography &amp; science →</a> <a class="action-link" href="../index.html#game-science">Research and the operating cycle →</a></p>
+      </section>
+
+      <section class="section game-block tech-references" id="research">
+        <h2>Scientific basis and design status</h2>
+        <p>Deep Reserve and Onyx are fictional. The model renders show the present development assets. The material grades, manufacturing recipes, environmental qualification limits and gameplay statistics are not certified real-world specifications.</p>
+        <div class="geo-sources">
+          <article class="geo-source"><a href="https://ntrs.nasa.gov/citations/20250006527" target="_blank" rel="noopener noreferrer">NASA — Assessment of thermoplastic composite joining by resistance, induction and ultrasonic welding ↗</a><p>Research comparing fusion-bonding methods for lightweight aerospace composite structures. The appropriate process depends on the material, joint geometry and manufacturing constraints.</p></article>
+          <article class="geo-source"><a href="https://techport.nasa.gov/projects/154349" target="_blank" rel="noopener noreferrer">NASA TechPort — Resistance welding of carbon fiber reinforced thermoplastic composites ↗</a><p>Research into reheatable composites, joining and the possibility of repurposing structural materials. Not proof that all damaged fiber-reinforced parts can be restored by reheating.</p></article>
+          <article class="geo-source"><a href="https://ntrs.nasa.gov/citations/19920073119" target="_blank" rel="noopener noreferrer">NASA — High-performance polymers and polymer matrix composites for spacecraft structural applications ↗</a><p>Material durability research including radiation, UV exposure and thermal cycling, relevant as a scientific analogy rather than Onyx-specific experimental evidence.</p></article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/navigation.js"></script>
+  <script src="../assets/scroll.js"></script>
+</body>
+</html>

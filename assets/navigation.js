@@ -38,6 +38,7 @@
   <summary><span class="actbtn"><span>Onyx geography &amp; science<br><small id="onyx-section-count"></small></span></span></summary>
   <nav class="missionlist" id="onyx-section-links" aria-label="Onyx page sections"></nav>
 </details>
+<a class="navbtn" data-link="pages/technology.html" href="pages/technology.html">Technology</a>
 <section class="role-key" aria-labelledby="role-key-title">
   <h2 id="role-key-title">Role key</h2>
   <ul>
