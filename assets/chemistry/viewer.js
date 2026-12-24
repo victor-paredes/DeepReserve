@@ -11,8 +11,9 @@ function mount(canvas,model,data,large=false){
  let yaw=model.kind==="illustration"?.38:model.geometry==="Bent"||model.geometry==="Linear"?0.08:.20,pitch=model.geometry==="Bent"?.06:.48,zoom=1,mode="hologram",labels=large,measure=false,common=false,vibration="off",frame=0,drag=null;
  const initial=[yaw,pitch];const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
  function render(time=0){
-  const rect=canvas.getBoundingClientRect(); if(!rect.width||!rect.height)return;
-  const w=rect.width,h=rect.height,dpr=Math.min(devicePixelRatio||1,2);
+  // Read only the CSS content box (no borders or intrinsic bitmap dimensions).
+  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+  const dpr=Math.min(devicePixelRatio||1,2);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
   const a=model.atoms.map(x=>x.slice()), phase=vibration==="off"?0:Math.sin(time*.004)*.12;
@@ -32,9 +33,23 @@ function mount(canvas,model,data,large=false){
   function bond(i,j,order){
     const u=p[i],v=p[j],dx=v.x-u.x,dy=v.y-u.y,L=Math.hypot(dx,dy);if(L<.1)return;
     const spacing=Math.max(2,scale*.105),stroke=Math.max(1.25,scale*S.stick_radius_angstrom*1.5);
+    // Clip each bond to the space outside its two atoms and any nearer shell.
+    // Successive inverse clips also handle overlapping silhouettes correctly.
+    ctx.save();
+    for(let k=0;k<p.length;k++){
+      const shell=p[k];
+      const t=Math.max(0,Math.min(1,((shell.x-u.x)*dx+(shell.y-u.y)*dy)/(L*L)));
+      const bondDepth=u.z+(v.z-u.z)*t;
+      const nearDepth=shell.z+Math.max(0,shell.r/scale);
+      if(k!==i&&k!==j&&nearDepth<=bondDepth)continue;
+      const radius=Math.max(2,shell.r);
+      ctx.beginPath();ctx.rect(0,0,w,h);ctx.moveTo(shell.x+radius,shell.y);ctx.arc(shell.x,shell.y,radius,0,Math.PI*2);
+      ctx.clip("evenodd");
+    }
     for(let n=0;n<order;n++){const off=(n-(order-1)/2)*spacing,ox=-dy/L*off,oy=dx/L*off;
       ctx.shadowColor=S.accent;ctx.shadowBlur=large?9:5;line(u.x+ox,u.y+oy,v.x+ox,v.y+oy,rgb(S.bond_color,.65),stroke+1.2);ctx.shadowBlur=0;
       line(u.x+ox,u.y+oy,v.x+ox,v.y+oy,rgb(S.bond_color,.97),Math.max(.8,stroke*.48));}
+    ctx.restore();
   }
   if(mode!=="space") for(const [i,j,o] of [...model.bonds].sort((a,b)=>(p[a[0]].z+p[a[1]].z)-(p[b[0]].z+p[b[1]].z)))bond(i,j,o);
   function sphere(v){
@@ -42,7 +57,11 @@ function mount(canvas,model,data,large=false){
    const g=ctx.createRadialGradient(v.x,v.y,0,v.x,v.y,r*1.04);
    g.addColorStop(0,rgb(col,mode==="wire"?.015:alpha*.13));g.addColorStop(.70,rgb(col,mode==="wire"?.05:alpha*.45));g.addColorStop(.94,rgb(col,mode==="wire"?.18:alpha*.90));g.addColorStop(1,rgb(col,.12));
    ctx.beginPath();ctx.arc(v.x,v.y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
-   ctx.shadowColor=col;ctx.shadowBlur=large?12:6;ctx.strokeStyle=rgb(col,.9);ctx.lineWidth=large?1.5:1;ctx.stroke();ctx.shadowBlur=0;
+   // Bright element-colored rim with a pale luminous core, preserving transparency.
+   ctx.shadowColor=col;ctx.shadowBlur=large?16:9;ctx.strokeStyle=rgb(col,1);ctx.lineWidth=large?2.8:1.9;ctx.stroke();ctx.shadowBlur=0;
+   const tint=parseInt(col.slice(1),16),light=v=>Math.round(v+(255-v)*.45);
+   ctx.strokeStyle="rgb("+light(tint>>16)+","+light((tint>>8)&255)+","+light(tint&255)+")";
+   ctx.lineWidth=large?1.35:.9;ctx.stroke();
    if(mode!=="space"&&r>5){ctx.save();ctx.translate(v.x,v.y);ctx.rotate(-.28+yaw*.3);ctx.strokeStyle=rgb(col,.38);ctx.lineWidth=.65;
      for(const ratio of [.35,.72]){ctx.beginPath();ctx.ellipse(0,0,r*ratio,r*.98,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(0,0,r*.98,r*ratio,0,0,Math.PI*2);ctx.stroke();}ctx.restore();}
    if(labels&&v.element!=="A"&&v.element!=="P"){ctx.font="600 "+Math.max(9,Math.min(16,r*.85))+"px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.shadowColor="#071221";ctx.shadowBlur=4;ctx.fillStyle="#F2FAFF";ctx.fillText(v.element,v.x,v.y);ctx.shadowBlur=0;}
@@ -86,6 +105,16 @@ function inspect(model,data){
  $("button.chem-close",dialog).addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});dialog.addEventListener("close",()=>{view.destroy();dialog.remove();});canvas.focus();
 }
 fetch(new URL("catalog.json",base)).then(r=>{if(!r.ok)throw Error("Catalog unavailable");return r.json();}).then(data=>{
- for(const c of canvases){const model=data.species[c.dataset.molecule];if(!model)continue;mount(c,model,data);const b=button("Inspect",()=>inspect(model,data));b.className="chem-inspect";b.setAttribute("aria-label","Inspect "+model.name);c.closest("figure").append(b);}
-}).catch(err=>{console.error(err);for(const c of canvases){const p=document.createElement("span");p.textContent="Model catalog unavailable";c.replaceWith(p);}});
+ for(const c of canvases){
+  const figure=c.closest("figure"),status=$(".chem-preview-status",figure),b=$(".chem-inspect",figure),model=data.species[c.dataset.molecule];
+  if(!model){status.textContent="Model unavailable";continue;}
+  try{
+   mount(c,model,data);
+   status.hidden=true;
+   b.setAttribute("aria-label","Inspect "+model.name);
+   b.addEventListener("click",()=>inspect(model,data));
+   b.disabled=false;
+  }catch(err){console.error(err);status.textContent="Model unavailable";}
+ }
+}).catch(err=>{console.error(err);for(const c of canvases){const status=$(".chem-preview-status",c.closest("figure"));status.hidden=false;status.textContent="Model catalog unavailable";}});
 })();
