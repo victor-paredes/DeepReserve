@@ -65,6 +65,46 @@
       }
     }));
   }
+  // Animate only deliberate navigation to a section on the current page.
+  // Saved positions, reloads, cross-page links and browser history stay native.
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+    if (!link || link.hasAttribute("download") ||
+        (link.target && link.target !== "_self")) return;
+    const url = new URL(link.href, location.href);
+    const canonicalPath = value => value.replace(/\/index\.html$/, "/");
+    if (!url.hash || url.origin !== location.origin ||
+        canonicalPath(url.pathname) !== canonicalPath(location.pathname) ||
+        url.search !== location.search) return;
+
+    let id;
+    try { id = decodeURIComponent(url.hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    event.preventDefault();
+    cancelRestore();
+    rememberScroll();
+    if (location.hash !== url.hash) {
+      // Retain the current pathname so the root and index.html are interchangeable.
+      try { history.pushState(null, "", location.pathname + location.search + url.hash); }
+      catch { location.hash = url.hash; return; }
+    }
+
+    // Match the current header height instead of hiding a heading beneath it.
+    const header = document.querySelector("header");
+    const headerPosition = header ? getComputedStyle(header).position : "";
+    const headerOffset = header && (headerPosition === "sticky" || headerPosition === "fixed")
+      ? header.getBoundingClientRect().height + 16 : 12;
+    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top -
+      Math.max(headerOffset, margin));
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({top, behavior: reduceMotion ? "instant" : "smooth"});
+  });
+
   // If user starts interacting before a delayed image load, never yank the view back.
   function cancelRestore() { if (restoring) {restoring=false;} }
   for (const name of ["wheel","touchstart","pointerdown","keydown"]) {
