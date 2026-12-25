@@ -7,6 +7,7 @@
   <title>Technology — Deep Reserve</title>
   <link rel="stylesheet" href="../assets/site.css?v=nav-motion-4">
   <link rel="stylesheet" href="../assets/diagrams/cutaway.css?v=1">
+  <link rel="stylesheet" href="../assets/diagrams/suits.css?v=1">
   <script src="../assets/ui.js?v=2" data-onyx-ui defer></script>
   <script src="../assets/settings.js?v=1" data-onyx-settings defer></script>
   <style>
@@ -68,7 +69,7 @@
         </figure>
       </div>
       <nav class="game-jump" aria-label="Technology sections">
-        <a href="#materials">Structural polymers</a><a href="#performance">Strength and service life</a><a href="#construction">Robotic construction</a><a href="#power">Wired power</a><a href="#mobility">Mobility and docking</a><a href="#maintenance">Damage and maintenance</a><a href="#development">Technology development</a><a href="#research">Scientific basis</a>
+        <a href="#materials">Structural polymers</a><a href="#performance">Strength and service life</a><a href="#construction">Robotic construction</a><a href="#power">Wired power</a><a href="#mobility">Mobility and docking</a><a href="#suits">Environmental protection suits</a><a href="#maintenance">Damage and maintenance</a><a href="#development">Technology development</a><a href="#research">Scientific basis</a>
       </nav>
 
       <section class="section game-block" id="materials">
@@ -199,6 +200,101 @@
         </div>
       </section>
 
+      <section class="section game-block" id="suits">
+        <h2>Environmental protection suits (EPS)</h2>
+        <p>Onyx's accessible aeroliths may have atmospheric pressures near familiar terrestrial values, but the oxygen-poor CO₂–N₂ atmosphere, reactive trace gases, suspended aerosols and contaminated brines make unprotected work unsafe in the game world. Deep Reserve uses a family of sealed environmental garments with independent life support. Both the science field suit and Vanguard are designed for extended surface operations, not routine exposure to vacuum or the high-pressure depths. A completely different pressure-rated vehicle or suit would be needed for those environments.</p>
+        <div class="tech-note"><p><strong>Is the suit layered Teflon?</strong> Yes, in part. Teflon is a brand name used for fluoropolymer materials, including PTFE, FEP and PFA. PTFE-faced textile is a sensible candidate for the outer weather and contamination cover; a continuous, nonporous FEP/PFA-family laminate is a candidate for a separate chemical barrier. A porous expanded PTFE fabric alone does not hold breathing gas, and ordinary PTFE is not a strong load-bearing or impact-absorbing material. Neither a coating nor a resin specification establishes whole-suit chemical protection: seams, closures, visor, seals, permeability and temperature must all be assessed. The proposed formulations are fictional design concepts.</p></div>
+        <h3 class="suit-subhead" id="science-suit">Science field suit · Research &amp; Development</h3>
+        <p>The standard research EPS emphasizes dexterity, broad visibility, comfort, low carried mass and instruments that can be cleaned or exchanged between field assignments. It retains the established Deep Reserve white molded polymer design with muted teal R&amp;D markings. A mostly flexible garment is protected by smaller rounded hard-polymer housings, reinforced boots and gloves rather than extensive armor.</p>
+        <div class="onyx-suit" data-onyx-suit="science" aria-label="Interactive science field suit">
+          <div class="suit-layout">
+            <div>
+              <div class="suit-stage" aria-busy="true"><canvas tabindex="0" aria-label="Interactive 3D science suit. Drag or use arrow keys to rotate, plus and minus to zoom, Home to reset."></canvas></div>
+              <div class="suit-toolbar" aria-label="Science suit view controls"><button type="button" data-suit-action="front">Front</button><button type="button" data-suit-action="back">Back</button><button type="button" data-suit-action="plus" aria-label="Zoom in">Zoom +</button><button type="button" data-suit-action="minus" aria-label="Zoom out">Zoom −</button><button type="button" data-suit-action="reset">Reset view</button></div>
+              <p class="suit-hint">Drag to rotate, scroll to zoom, click a component for its function. Arrow keys, +/− and Home also work.</p>
+              <p class="suit-status" role="status">Loading the 3D model…</p>
+            </div>
+            <div>
+              <h4>Inspect material layers</h4><p class="suit-hint">Choose a layer to expose its surface; the outer layers are removed for inspection. Thickness and color are illustrative, not measured specifications.</p>
+              <div class="suit-layers" aria-label="Science suit material layers"></div>
+              <div class="suit-toolbar"><button type="button" data-suit-action="restore">Restore full suit</button><button type="button" aria-pressed="true" data-suit-action="gear">External equipment</button></div>
+              <div class="suit-component-info"><strong class="suit-selected"></strong><p class="suit-description"></p></div>
+            </div>
+          </div>
+        </div>
+        <div class="geo-table-wrap suit-table-wrap"><table class="suit-table">
+          <thead><tr><th scope="col">Layer / component</th><th scope="col">Proposed materials</th><th scope="col">Function</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Comfort liner</th><td>Moisture-wicking polyester/aramid blend, elastic knit, removable washable textile</td><td>Humidity management, comfort and reduced friction against skin.</td></tr>
+            <tr><th scope="row">Thermal management</th><td>Flexible coolant tubing and ventilation textile; low-conductivity synthetic insulation where required</td><td>Active removal of metabolic heat and insulation during cold-weather operations. Unlike vacuum insulation, the atmospheric configuration must account for outside convection.</td></tr>
+            <tr><th scope="row">Inner gas barrier</th><td>Gas-retaining multilayer film on coated nylon or reinforced fabric; flexible elastomer at interfaces</td><td>Separation of breathable internal gas from the toxic atmosphere. Pressure-rated variant requires dedicated bladder, seams and testing.</td></tr>
+            <tr><th scope="row">Restraint and reinforcement</th><td>High-tenacity polyester or aramid fabric, ripstop reinforcement at frequent flex points</td><td>Preserves shape, carries fabric loads and protects the gas barrier against stretching and tears.</td></tr>
+            <tr><th scope="row">Chemical laminate</th><td>Nonporous FEP/PFA-family fluoropolymer film on a flexible supporting fabric; compatible gasket system</td><td>Separate protection against selected gases, aerosols and corrosive contamination; resistance must be qualified for each chemical mixture and exposure condition.</td></tr>
+            <tr><th scope="row">Outer wear cover</th><td>PTFE-faced or fluoropolymer-coated reinforced textile, aramid/ripstop where suitable</td><td>Replaceable white surface for abrasion, splash and UV protection, reducing direct wear on the chemical membrane.</td></tr>
+            <tr><th scope="row">Helmet and visor</th><td>Rounded STC helmet housing; tough optical polymer such as coated polycarbonate; replaceable outer shield and seals</td><td>Wide field of view, anti-fog airflow, adjustable glare protection, integrated communications and work lights. Visor chemistry must be separately qualified.</td></tr>
+            <tr><th scope="row">Gloves and boots</th><td>Flexible laminated barrier glove, reinforced grip and sealed wrist ring; polymer/composite boot shell, chemical-resistant sole and gaskets</td><td>Fine manipulation of specimens, traction and protected interfaces. External covers are serviceable without redesigning the whole suit.</td></tr>
+            <tr><th scope="row">Scientific instruments</th><td>Rounded white STC housings, optical windows, protected sensors and sealed connectors</td><td>Wrist display, contamination/environment sensors, specimen tubes, light, communications and sample identification. Field samples are isolated from the breathing loop and wearer.</td></tr>
+          </tbody>
+        </table></div>
+        <h3 class="suit-subhead" id="vanguard-suit">Vanguard suit · Security and rescue</h3>
+        <p>Vanguard uses the same fundamental breathing, chemical and thermal protection, but prioritizes reliability during dangerous industrial emergencies, hostile wildlife encounters and security assignments. It carries larger rounded external STC protective modules, extra cushioning and protected connections. Muted copper/red identification accents distinguish the role without changing the material family.</p>
+        <div class="onyx-suit" data-onyx-suit="vanguard" aria-label="Interactive Vanguard suit">
+          <div class="suit-layout">
+            <div>
+              <div class="suit-stage" aria-busy="true"><canvas tabindex="0" aria-label="Interactive 3D Vanguard suit. Drag or use arrow keys to rotate, plus and minus to zoom, Home to reset."></canvas></div>
+              <div class="suit-toolbar" aria-label="Vanguard suit view controls"><button type="button" data-suit-action="front">Front</button><button type="button" data-suit-action="back">Back</button><button type="button" data-suit-action="plus" aria-label="Zoom in">Zoom +</button><button type="button" data-suit-action="minus" aria-label="Zoom out">Zoom −</button><button type="button" data-suit-action="reset">Reset view</button></div>
+              <p class="suit-hint">Drag to rotate, scroll to zoom, click a component for its function. Arrow keys, +/− and Home also work.</p>
+              <p class="suit-status" role="status">Loading the 3D model…</p>
+            </div>
+            <div>
+              <h4>Inspect material layers</h4><p class="suit-hint">Remove Vanguard's protective modules before examining the shared environmental layers. Exterior equipment can be toggled independently.</p>
+              <div class="suit-layers" aria-label="Vanguard suit material layers"></div>
+              <div class="suit-toolbar"><button type="button" data-suit-action="restore">Restore full suit</button><button type="button" aria-pressed="true" data-suit-action="gear">External equipment</button></div>
+              <div class="suit-component-info"><strong class="suit-selected"></strong><p class="suit-description"></p></div>
+            </div>
+          </div>
+        </div>
+        <div class="geo-table-wrap suit-table-wrap"><table class="suit-table">
+          <thead><tr><th scope="col">Layer / component</th><th scope="col">Proposed materials</th><th scope="col">Vanguard-specific purpose</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Comfort and cooling</th><td>Flame-resistant wicking textile, liquid cooling and ventilation channels</td><td>Manages elevated exertion and heat trapped under protective modules.</td></tr>
+            <tr><th scope="row">Thermal and impact cushioning</th><td>Flexible insulation plus replaceable energy-absorbing padding</td><td>Reduces local impact loads and improves comfort under heavier equipment; does not make the wearer impact-proof.</td></tr>
+            <tr><th scope="row">Gas-retaining garment</th><td>Separate flexible gas barrier and compatible sealed interfaces</td><td>Continued breathing protection under approved damage and pressure conditions; reserve limited by actual life-support state.</td></tr>
+            <tr><th scope="row">Restraint fabric</th><td>High-tenacity reinforced aramid/polyester textiles</td><td>Mechanical support and tear resistance across joints, behind detachable protective modules.</td></tr>
+            <tr><th scope="row">Chemical barrier</th><td>Supported nonporous FEP/PFA-family laminate; validated seals</td><td>Same underlying chemical isolation as the science suit. External plates do not replace the continuous barrier.</td></tr>
+            <tr><th scope="row">Outer abrasion cover</th><td>Fluoropolymer-faced reinforced textile with replaceable wear zones</td><td>Protects exposed joints and areas between the detachable modules.</td></tr>
+            <tr><th scope="row">External protective modules</th><td>Deep Reserve rounded STC composite shells, high-tenacity textile reinforcement and resilient backing; local metal hardware where required</td><td>Removable chest, shoulders, hips, forearms, knees and shin covers. Fictional targets are protection from falls, debris, industrial impacts and hostile conditions; no ballistic protection rating is established.</td></tr>
+            <tr><th scope="row">Helmet and visor</th><td>Reinforced rounded protective housing, impact-resistant optical polymer, replaceable sacrificial cover</td><td>Protected work lights, communications and a protected visor; undamaged sealed helmet remains a separate subsystem.</td></tr>
+            <tr><th scope="row">Hands, feet and harness</th><td>Sealed reinforced gloves/boots with replaceable grip and protective shells; load-bearing external textile harness and metal attachments</td><td>Traction, protected extremities and rescue attachment points. Limits dexterity and mobility compared with the science suit.</td></tr>
+            <tr><th scope="row">Emergency systems</th><td>Protected gas and battery housings, guarded connectors, backup alerting and modular rescue gear</td><td>Independent emergency reserve, distress beacon, equipment status telemetry and serviceability. Higher mass and consumption than the science suit.</td></tr>
+          </tbody>
+        </table></div>
+        <h3 class="suit-subhead" id="suit-life-support">Shared life support and environmental limits</h3>
+        <div class="tech-grid">
+          <article><h4>Breathing and emergency reserve</h4><p>Supplied breathable gas rather than a filter-only respirator: the atmosphere contains insufficient oxygen. A recirculating configuration requires gas regulation, CO₂ removal, moisture and temperature management, and a separately reserved emergency supply.</p></article>
+          <article><h4>Thermal control</h4><p>Liquid cooling and ventilation distribute heat and moisture; external heat rejection and insulation are designed for Onyx's atmosphere, activity level and weather. Battery and coolant capacity limit field endurance.</p></article>
+          <article><h4>Sensing and control</h4><p>Internal pressure, gas reserve, CO₂, oxygen, temperature and seal status; external contamination/weather sensors, battery telemetry, work lights, communications and Vantage-linked mission reporting.</p></article>
+          <article><h4>Ingress, cleaning and maintenance</h4><p>Sealed entry and exit interfaces, inspection and leak verification, contaminated equipment isolation, replaceable outer covers and joint seals; a wash station separates dirty and clean areas. A damaged barrier triggers an evacuation or repair state rather than an ordinary health penalty alone.</p></article>
+        </div>
+        <h3 class="suit-subhead">Operational trade-offs</h3>
+        <div class="geo-table-wrap suit-table-wrap"><table class="suit-table"><thead><tr><th scope="col">Attribute</th><th scope="col">Science field suit</th><th scope="col">Vanguard</th></tr></thead><tbody>
+          <tr><th scope="row">Primary role</th><td>Survey, sampling, research, inspection</td><td>Rescue, security, hazardous intervention</td></tr>
+          <tr><th scope="row">Mass and mobility</th><td>Lower carried mass, more dexterous</td><td>Higher carried mass, stronger protective coverage, more limited agility</td></tr>
+          <tr><th scope="row">Exterior equipment</th><td>Sample holders, sensors, wrist computer</td><td>Protected communications, rescue modules, additional emergency provision</td></tr>
+          <tr><th scope="row">Maintenance</th><td>Replace barrier cover, seals, filters and tools as required</td><td>Same maintenance plus protective modules, mounts, padding and reserve systems</td></tr>
+          <tr><th scope="row">Depth rating</th><td colspan="2">Surface operating band only until qualified. Deep high-pressure exploration requires specialized pressure-rated equipment; neither model is qualified for actual human use.</td></tr>
+        </tbody></table></div>
+        <p class="tech-note">Game design: use role-specific mobility, mass, fatigue, durability, contamination, power and breathing reserve; separate visor, pack, gloves, seals and protective modules as repairable components. Actual performance numbers, wear rates and endurance remain research/balance variables, not certified specifications.</p>
+        <h3 class="suit-subhead">Real-world scientific references</h3>
+        <p>These sources establish engineering analogies rather than validate Onyx's fictional garments.</p>
+        <div class="geo-sources suit-reference-list">
+          <article class="geo-source"><a href="https://www.nasa.gov/centers-and-facilities/johnson/spacewalk-spacesuit-basics/" target="_blank" rel="noopener noreferrer">NASA — Spacewalk spacesuit basics ↗</a><p>Pressure garment, cooling, restraint, insulation, helmet and portable life support.</p></article>
+          <article class="geo-source"><a href="https://ntrs.nasa.gov/api/citations/20170008880/downloads/20170008880.pdf" target="_blank" rel="noopener noreferrer">NASA — Spacesuit material case study ↗</a><p>Actual layered suit examples including coated nylon bladder, polyester restraint and fluoropolymer/aramid outer fabric.</p></article>
+          <article class="geo-source"><a href="https://www.chemours.com/en/-/media/files/teflon/teflon-pfa-properties-bulletin.pdf" target="_blank" rel="noopener noreferrer">Chemours — Teflon PFA fluoropolymer film ↗</a><p>Material chemical compatibility and film fabrication properties. Raw material data does not establish complete garment protection.</p></article>
+          <article class="geo-source"><a href="https://archive.cdc.gov/www_cdc_gov/niosh/ncpc/default.html" target="_blank" rel="noopener noreferrer">NIOSH — Chemical protective clothing reference ↗</a><p>Explains the difference between permeation, penetration and degradation, and the dependence of material performance on the chemical and actual conditions.</p></article>
+        </div>
+      </section>
+
       <section class="section game-block" id="maintenance">
         <h2>Modular damage, repair and reuse</h2>
         <p>Deep Reserve equipment is modular because spare parts and transport capacity are limited. Shell panels, gear, utility connectors, machinery, windows, robots and other assemblies are individually inspectable and replaceable. A collision, impact or explosion may detach actual parts, rather than simply tinting an intact building a different color.</p>
@@ -243,5 +339,6 @@
   <script src="../assets/scroll.js"></script>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
   <script type="module" src="../assets/diagrams/cutaway.js?v=1" onerror="document.querySelectorAll('.cutaway-status').forEach(el=>el.textContent='The 3D renderer could not load. Check your connection and reload.')"></script>
+  <script type="module" src="../assets/diagrams/suits.js?v=1" onerror="document.querySelectorAll('.onyx-suit').forEach(el=>{el.querySelector('.suit-status').textContent='The interactive suit renderer could not load. Review the full material and equipment specifications below.';el.querySelector('.suit-stage').setAttribute('aria-busy','false');})"></script>
 </body>
 </html>
