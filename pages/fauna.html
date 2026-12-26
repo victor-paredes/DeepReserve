@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Onyx field fauna reference: Veil Drifter anatomy, atmospheric adaptations and ecology.">
+  <title>Fauna — Deep Reserve</title>
+  <link rel="stylesheet" href="../assets/site.css?v=nav-motion-4">
+  <link rel="stylesheet" href="../assets/diagrams/fauna.css?v=1">
+  <script src="../assets/ui.js?v=2" data-onyx-ui defer></script>
+  <script src="../assets/settings.js?v=1" data-onyx-settings defer></script>
+</head>
+<body data-page="pages/fauna.html" data-chapter="">
+  <header>
+    <div class="brand">DEEP RESERVE<small>GAME OVERVIEW · ONYX CAMPAIGN</small></div>
+    <button type="button" id="mobileNav" aria-controls="side" aria-expanded="true">Navigation</button>
+    <div class="toolbar"><button type="button" id="print">Print</button></div>
+  </header>
+  <div id="layout">
+    <aside id="side" aria-label="Site navigation"></aside>
+    <main class="content fauna-page" id="main" tabindex="-1">
+      <div class="crumb">Deep Reserve / Onyx / Fauna</div>
+      <div class="eyebrow">Vantage Infosystem · Xenobiology</div>
+      <h1 class="geo-title">Fauna of Onyx</h1>
+      <p class="lead">The atmospheric frontier supports organisms adapted to an environment of drifting mineral formations, aerosols, chemical gradients and vertical currents. This reference separates initial field observations from material intended for later-campaign development.</p>
+      <div class="game-jump"><a href="#veil-drifters">Veil Drifters</a><a href="#anatomy">Anatomy</a><a href="#physiology">Physiology</a><a href="#ecology">Habitat &amp; behavior</a><a href="#development-notes">Development notes</a></div>
+      <section class="section geo-section" id="veil-drifters">
+        <h2>Veil Drifters</h2>
+        <p class="lead">Large, eyeless atmospheric organisms with three translucent amber gas pods, delicate feeding filaments and faint, irregular internal flashes.</p>
+        <p>At first they appear to be an ordinary part of the landscape: distant slow-moving floaters alongside weather, foliage and mineral formations. No intelligence, language, artificial construction or link between the organisms and the geology is assumed by early expedition personnel. They drift independently through the air and normally keep a little space between individuals to reduce feeding competition. Small loose groups of two to four are possible; dense swarms are not their defining behavior.</p>
+        <div class="fauna-facts"><div><span>Body plan</span><strong>Three gas pods</strong></div><div><span>Scale</span><strong>~10× harvester span</strong></div><div><span>Sensory anatomy</span><strong>No eyes</strong></div><div><span>Locomotion</span><strong>Buoyancy &amp; currents</strong></div></div>
+        <p class="fauna-muted">The scale relationship is a visual design target, not a finalized measurement. Organ labels and physiological explanations below are design hypotheses, not claims about observed extraterrestrial life.</p>
+        <section id="anatomy" class="fauna-subsection">
+          <h3>Interactive anatomy</h3>
+          <p>Rotate the model to inspect the three pods and their elongated, irregular structures. Select a component to isolate its function. Neural flashes are localized and asynchronous; the visual emissions are not a language and the species has no visual sense.</p>
+          <div class="fauna-model" data-fauna-model="anatomy" data-nav-ignore>
+            <div class="fauna-model-layout">
+              <div>
+                <div class="fauna-stage" aria-busy="true"><canvas tabindex="0" role="img" aria-label="Rotatable Veil Drifter anatomy with translucent gas pods, internal neural plexuses and feeding filaments."></canvas><p class="fauna-model-status" role="status">Loading 3D anatomy…</p></div>
+                <div class="fauna-toolbar"><button type="button" data-action="reset">Reset view</button><button type="button" data-action="zoom-in">Zoom +</button><button type="button" data-action="zoom-out">Zoom −</button><button type="button" data-action="pause" aria-pressed="false">Pause activity</button></div>
+                <div class="fauna-view-note">Drag / arrow keys to orbit · Scroll or + / − to zoom · Select an anatomical region</div>
+              </div>
+              <div role="complementary" class="fauna-inspector" aria-label="Anatomy inspector">
+                <div class="fauna-toolbar"><button type="button" data-action="shell" aria-pressed="true">Membranes</button><button type="button" data-action="neural" aria-pressed="true">Neural activity</button></div>
+                <div class="fauna-parts"></div>
+                <h4 class="fauna-selected">External anatomy</h4><p class="fauna-detail">Three gas-filled chambers and delicate connected filaments. Internal structures are a proposed biological interpretation.</p>
+              </div>
+            </div>
+          </div>
+          <div class="geo-table-wrap"><table class="geo-table"><thead><tr><th>Structure</th><th>Proposed function</th></tr></thead><tbody>
+            <tr><td>Gas-retaining pod membrane</td><td>Thin flexible translucent envelope; retains light gas, accommodates pressure variation and protects internal tissues. Each pod has a separate gas reserve.</td></tr>
+            <tr><td>Buoyancy compartments</td><td>Three low-density gas chambers and compliant internal partitions; proposed gas regulation changes displaced volume, not gravity.</td></tr>
+            <tr><td>Gas-regulation organ</td><td>Proposed tissue near each pod base absorbs, produces or recovers light gas, controls valves and senses differential pressure. Exact metabolism is unresolved.</td></tr>
+            <tr><td>Neural plexus &amp; ganglia</td><td>Distributed, rounded local clusters of excitable tissue and inter-pod nerve pathways. Individual firing events may activate nearby light-producing structures. No optical communication or human-like brain is assumed.</td></tr>
+            <tr><td>Neurons and synapses</td><td>Proposed excitable branches, axon-like fibers and local junctions that relay sensory information and motor regulation. The model visualizes occasional pale amber/white flashes, not literal glowing electricity.</td></tr>
+            <tr><td>Mechanoreceptors</td><td>Distributed receptors sense vibration, pressure waves, wind shear and membrane tension. They may help maintain altitude and avoid collisions without eyes.</td></tr>
+            <tr><td>Chemoreceptors &amp; electroreception</td><td>Sensory tissue along pod margins and fine filaments samples volatile molecules, gradients and local electrochemical fields. No visual sense.</td></tr>
+            <tr><td>Feeding filaments</td><td>Long, fine, flexible structures intercept droplets and organic/mineral aerosol particles, sample local air and transfer retained nutrients toward digestive tissue. Not solid ropes or thick appendages.</td></tr>
+            <tr><td>Inter-pod filaments</td><td>Sparse connective strands provide mechanical continuity, chemical exchange and neural integration without requiring large solid beams or a rigid central body.</td></tr>
+            <tr><td>Resonant membranes</td><td>Pressure waves may be generated by rhythmically deforming thin gas-filled membranes. The acoustic function is not understood by early field observers.</td></tr>
+          </tbody></table></div>
+        </section>
+        <section id="physiology" class="fauna-subsection">
+          <h3>Physiology &amp; atmospheric adaptation</h3>
+          <p>Onyx’s working atmosphere is modeled as a dense CO₂–N₂ mixture with methane, trace sulfur gases and organic/mineral aerosols. At the 1.5 bar, 290 K anchor, its modeled gas density is about 2.43 kg/m³, with gravity near 1.10g. A hydrogen-filled cell at the same pressure and temperature has approximately 0.125 kg/m³ density, giving about 2.31 kg gross supported mass per displaced cubic metre. Actual tissue mass, gas ratio, volume and structural limits must be established experimentally within the game’s speculative biology.</p>
+          <div class="math">Net vertical force ≈ g × [(ρambient − ρpod gas) × intact displaced volume − non-gas body mass]</div>
+          <p>Gravity increases weight and buoyant force proportionally. Denser gas can support more mass at a fixed displaced volume, but temperature, pressure, gas permeability and stress affect flexible chambers. The three pods enable compensation after partial failure; a punctured chamber deflates, compensation may fail, and the organism tilts or sinks into more hostile atmospheric layers. Ambient free oxygen is very limited; biochemical energy and light-producing chemistry require an internally supplied oxidant or another speculative pathway. Hydrogen is a candidate lifting gas, not proof that the organism obtains all metabolic energy from hydrogen.</p>
+          <p>Feeding and chemical perception rely on the atmosphere rather than any mineral formation. Veil Drifters can survive, feed, migrate, reproduce and interact without aeroliths. Their detailed reproductive cycle, energy yield and exact chemical receptors remain open design work.</p>
+          <a class="action-link" href="onyx.html#layers">Explore the atmospheric atlas and buoyancy experiment →</a>
+        </section>
+        <section id="ecology" class="fauna-subsection">
+          <h3>Habitat, movement &amp; behavior</h3>
+          <p>They occupy suitable pressure and temperature bands across the atmosphere, drifting with winds and making slow corrections through gas regulation, changes of orientation and gentle membrane motion. They can follow suspended nutrient patches or avoid turbulence; feeder competition encourages loose spatial separation. They do not require landing, anchoring, settlements, or any particular aerolith.</p>
+          <div class="geo-table-wrap"><table class="geo-table"><thead><tr><th>Environment</th><th>Expected observable response</th></tr></thead><tbody>
+            <tr><td>Upper air</td><td>Expansion and declining density challenge buoyancy regulation; stronger UV and wind may increase stress.</td></tr>
+            <tr><td>Archipelago</td><td>Relatively favorable feeding and drifting conditions; proximity to islands is optional.</td></tr>
+            <tr><td>Veil</td><td>Suspended aerosols offer potential nutrients; chemistry, pressure and turbulence can be hazardous.</td></tr>
+            <tr><td>Deep atmosphere</td><td>Greater theoretical fixed-volume lift does not imply viability; heat, compression and chemicals may exceed biological tolerance.</td></tr>
+            <tr><td>Damage or hazardous weather</td><td>Membrane rupture, reduced lift, changes in drift, internal activity and possible slow descent. No automatic hostility toward humans.</td></tr>
+          </tbody></table></div>
+          <p>Early sound design should mix low, distant resonances with wind passing through formations and machinery. Visual design uses muted amber, pale occasional internal flashes and very fine whitish feeders. No eyes, facial expressions, symbolic displays, synchronized glowing code or excessive bloom.</p>
+        </section>
+      </section>
+
+      <section class="section geo-section" id="development-notes">
+        <h2>Development notes</h2>
+        <p>Author-facing biology and campaign material. Open the following report only when reviewing the later storyline.</p>
+        <details class="fauna-spoiler" data-nav-ignore>
+          <summary>Full communication, memory &amp; campaign report <span>Story spoilers</span></summary>
+          <div class="fauna-spoiler-body">
+            <h3>1 · Intelligence without familiar civilization</h3>
+            <p>Veil Drifters are proposed to possess individual cognition, learned behavior and a culturally transmitted body of knowledge. They do not communicate visually: they have no eyes and no visual language. The observable neural flashes are byproducts of internal biological activity; neither light nor phosphorescent patterns are a code. Their sensory reality is chemical, mechanical, acoustic and local electrochemical. They have no obligation to share human motives, conversation topics, language structures or technology. The extent of abstract reasoning, social organization and self-awareness should emerge through evidence rather than an early assertion. The preferred approach is independent individuals who can exchange knowledge across generations, not an obligatory hive mind.</p>
+            <h3>2 · Communication in the open atmosphere</h3>
+            <p>Communication is possible anywhere suitable for the species, including far from an aerolith. Resonant chambers produce pitched pressure waves and pulses; mechanosensory tissues detect pitch, timing, direction, overlap and vibration. They can learn, repeat and alter songs across encounters. Chemical signals may involve controlled changes in concentrations of volatile compounds or charged aerosol constituents, sampled by chemoreceptors on feeders and membranes. Turbulent wind transports and distorts the plumes; they are not an instantaneous long-range network. Local electric fields and ion-sensitive tissues provide a complementary close-range channel, especially near conductive condensates or direct contact. The bulk gas is not a conductive ocean; avoid sustained lightning, remote electrostatic telemetry or telepathy. Electromagnetic effects are speculative and short range unless a separate physical mechanism is established.</p>
+            <div class="fauna-model" data-fauna-model="communication" data-nav-ignore>
+              <div class="fauna-model-layout"><div><div class="fauna-stage" aria-busy="true"><canvas tabindex="0" role="img" aria-label="Two separated Veil Drifters exchanging acoustic, chemical and short-range electrical signals with no nearby aerolith."></canvas><p class="fauna-model-status" role="status">Loading communication model…</p></div><div class="fauna-toolbar"><button type="button" data-action="reset">Reset view</button><button type="button" data-action="zoom-in">Zoom +</button><button type="button" data-action="zoom-out">Zoom −</button><button type="button" data-action="pause" aria-pressed="false">Pause</button></div></div><div role="complementary" class="fauna-inspector"><div class="fauna-parts"></div><h4 class="fauna-selected">Communication channels</h4><p class="fauna-detail">The overlays are analyst annotations only. No light signals are used by the organisms. No aerolith is necessary.</p></div></div>
+            </div>
+            <div class="geo-table-wrap"><table class="geo-table"><thead><tr><th>Channel</th><th>Information and limitations</th></tr></thead><tbody>
+              <tr><td>Acoustic song</td><td>Longer-range group coordination, identity or migration traditions; low and audible/infrasonic components, direction and delays depend on sound speed, density, wind, frequency and noise.</td></tr>
+              <tr><td>Chemical cues</td><td>Localized or downwind concentrations, relative ratios and reaction histories; persistence depends on flow, chemistry, humidity and adsorption.</td></tr>
+              <tr><td>Local electrical response</td><td>Short-range sensing, contact-mediated response and mineral interaction. Charged aerosols and hydrated surface films may assist localized coupling; no global broadcast.</td></tr>
+              <tr><td>Internal neural activity</td><td>Biological integration and visible incidental flashes. Never a visual language or readable transcript.</td></tr>
+            </tbody></table></div>
+            <h3>3 · The Arias lattice: a discovered, nonliving memory medium</h3>
+            <p>Aeroliths are literally geological formations, not organisms, brains, cities or engineered artifacts. The Arias lattice is their natural mineral honeycomb. The gas chambers predate any particular Veil Drifter’s interaction. Native foliage or microorganisms may independently colonize their surfaces, but do not create, animate or store the memory for the species. Veil Drifters happened to discover that some of the immutable rocks and their electrically responsive minerals could preserve useful states; they could do without them and retain acoustic and chemical culture in open air.</p>
+            <figure class="geo-figure"><img class="game-wide" src="../media/lattice.png" alt="Existing aerolith geological structure concept, with mineral crust and cellular voids." loading="lazy"><figcaption>Existing geological cutaway reference. The lattice itself is nonliving; the gas-containing honeycomb is a natural material, not a colony or script.</figcaption></figure>
+            <p>Each naturally occurring hexagonal chamber may contain gas with its own composition, partial pressures, adsorbed molecules, charge, hydration or redox state. Mineral interfaces could selectively retain or release gas when stimulated. The neighboring chambers interact through limited, selectively permeable interfaces and their surrounding atmosphere. Large-scale lift cells remain sufficiently isolated to provide structural buoyancy; local record exchange must not freely drain or equalize the entire formation. The precise mechanism is fictional, inspired by porous minerals and nonvolatile ion-migration memory materials, not an assertion that ordinary rock performs cognition.</p>
+            <p>Information is not represented by lit cells, hexagonal glyphs, color, phosphorescence or any visually readable pattern. Different chemical configurations can look identical. The placement of chambers defines chemical adjacency and reaction pathways, not a visual alphabet. Humans initially interpret the external appearance as rock, deposits or foliage and do not even suspect it is a communication medium. A picture, however detailed, cannot recover concentrations, gas interactions, latent states or temporal responses.</p>
+            <div class="fauna-model" data-fauna-model="lattice" data-nav-ignore>
+              <div class="fauna-model-layout"><div><div class="fauna-stage" aria-busy="true"><canvas tabindex="0" role="img" aria-label="Rotatable nonliving mineral honeycomb illustrating gas chambers and nonvisual electrochemical interactions."></canvas><p class="fauna-model-status" role="status">Loading geological model…</p></div><div class="fauna-toolbar"><button type="button" data-action="reset">Reset view</button><button type="button" data-action="zoom-in">Zoom +</button><button type="button" data-action="zoom-out">Zoom −</button><button type="button" data-action="pause" aria-pressed="false">Pause response</button></div></div><div role="complementary" class="fauna-inspector"><div class="fauna-toolbar"><button type="button" data-action="sample-a" aria-pressed="true">State A</button><button type="button" data-action="sample-b" aria-pressed="false">State B</button><button type="button" data-action="diagnostic" aria-pressed="false">Instrument overlay</button><button type="button" data-action="stimulate">Stimulate sample</button><button type="button" data-action="pollution" aria-pressed="false">Contamination</button></div><h4 class="fauna-selected">Geological appearance</h4><p class="fauna-detail">Both samples have exactly the same visible mineral and chamber appearance. Select an instrument overlay or trigger the response to examine the hypothetical hidden state.</p><div class="fauna-readouts" aria-live="polite"></div></div></div>
+              <p class="fauna-muted">Illustrative normalized instrument responses, not validated chemistry, actual concentrations, encoded messages or visual translation. The diagnostic colors and motion are added by the human instrument and do not exist as an optical language.</p>
+            </div>
+            <h3>4 · Reading, writing and retaining knowledge</h3>
+            <div class="game-steps fauna-process">
+              <div class="game-step"><h4>Approach</h4><p>Sample surrounding gas, humidity, pressure and local electrical fields. The organism recognizes a usable geological surface chemomechanically.</p></div>
+              <div class="game-step"><h4>Stimulate</h4><p>Release a controlled chemical cue or local electrical stimulus at a selected chamber interface, potentially using feeder contact.</p></div>
+              <div class="game-step"><h4>Interact</h4><p>Neighbors influence one another through gas exchange, adsorption and chemical reactions. The sequence depends on hidden material states.</p></div>
+              <div class="game-step"><h4>Read / modify</h4><p>Sense evolving gas ratios and fields. A read can probe the response without changing its persistent state; a write deliberately alters retained states, requiring energy and selective exchange.</p></div>
+              <div class="game-step"><h4>Retain / revisit</h4><p>Slow reactions, isolated reservoirs and mineral adsorption may preserve selected states. Refresh or copy records by revisiting or by exchanging knowledge with others.</p></div>
+            </div>
+            <p>Internal neural memory retains personal experience and immediate behavior. Learned song and chemical traditions transmit culture directly between organisms. The nonliving lattice is optional external memory: a resource for long-lived knowledge, not the location of their consciousness or a prerequisite for intelligent life. Memories may preserve safe corridors, seasonal hazards, feeding availability, recognition, past events, repairable locations, losses and possibly historical information about Onyx if transmission or retention spans sufficient time. No claim that a particular record dates back to gas-giant stripping. Neither a direct human translation nor a fixed list of conversational words is established. They might not recognize a distinction between a stored observation and a historical narrative in the human sense.</p>
+            <h3>5 · Chemical and physical framework</h3>
+            <div class="geo-table-wrap"><table class="geo-table"><thead><tr><th>Onyx substance or property</th><th>Possible role (hypothesis)</th></tr></thead><tbody>
+              <tr><td>CO₂ and N₂</td><td>Dense bulk medium, acoustic propagation, adsorption or gas ratio context. CO₂ changes pH when dissolved in available liquid. Neither is inherently a message.</td></tr>
+              <tr><td>H₂</td><td>Low-density lift gas and possible redox fuel where an electron acceptor is available. Chamber composition changes may affect lift; bulk gas storage should remain isolated.</td></tr>
+              <tr><td>CH₄</td><td>Trace gas and candidate metabolic substrate in suitable redox pathways; distinguish it from combustible industrial mixtures.</td></tr>
+              <tr><td>SO₂ / H₂S</td><td>Potential chemosensory cues or redox substrates; toxic and reactive to humans. Sulfur chemistry and acidic aerosols may alter mineral interfaces or degrade stored states.</td></tr>
+              <tr><td>Water / hydrated brines</td><td>Conductive liquid films permit ion movement and electrochemical exchange; availability depends on local condensation, not an assumed globally wet lattice.</td></tr>
+              <tr><td>K⁺, Na⁺, Ca²⁺ and mineral ions</td><td>Possible internal neuronal ion channels, and externally, local ion exchange in wet mineral interfaces. Not freely mobile in ordinary neutral dry gas.</td></tr>
+              <tr><td>Metal oxides and porous minerals</td><td>Adsorption, selective pore permeability, reversible redox/ion states and persistent response. Candidate analogues rather than proven material composition.</td></tr>
+              <tr><td>Organic aerosols, humidity and wind</td><td>Feedstock, chemical transport, plume dilution and interference. Local convection and turbulence can erase a transient cue without erasing a preserved state.</td></tr>
+            </tbody></table></div>
+            <p>Reference atmosphere: 70% CO₂, 29% N₂, 0.98% CH₄ and 0.02% traces at the working level. These are provisional simulation inputs. At 290 K, a CO₂-rich mixture has a rough low-frequency ideal-gas sound speed on the order of 280–300 m/s; actual Onyx propagation and attenuation require a frequency-dependent model. Pressure, temperature, ion transport, acoustic intensity, gas release, response duration and retention times are not finalized. Real studies support individual physical analogues, not a demonstrated alien communication or memory system.</p>
+            <h3>6 · Environmental vulnerability</h3>
+            <p>Distinguish temporary obstruction of communication, displacement of fauna, physical lattice damage and lasting corruption of retained information. These are not interchangeable. A pollution plume may obscure a chemical signal without changing the record, while persistent reactive contaminants could alter adsorption, redox state or mineral permeability and genuinely damage memory. Machinery may mask songs without directly destroying lattice states. Terraforming may unintentionally change both buoyancy and the chemical medium, even when its goals are beneficial to humans.</p>
+            <div class="geo-table-wrap"><table class="geo-table"><thead><tr><th>Change</th><th>Mechanism</th><th>Potential consequence</th></tr></thead><tbody>
+              <tr><td>Industrial sulfur gases, particles, brine discharge</td><td>Reactive contamination, absorption and masking of chemical cues</td><td>Lost communication fidelity; possible persistent record alteration if reactive material reaches storage interfaces.</td></tr>
+              <tr><td>Ventilation, engines, refineries</td><td>Acoustic masking, airflow redirection, mixing</td><td>Recognition or group coordination becomes harder; changed soundscape and migration patterns.</td></tr>
+              <tr><td>Terraforming / local oxygenation</td><td>Changed gas density, redox conditions, partial pressures and metabolic environment</td><td>New habitat boundaries, changed buoyancy, changed reaction kinetics; not inherently beneficial or harmful in every circumstance.</td></tr>
+              <tr><td>Heat and pressure changes</td><td>Gas expansion, altered rates, diffusion and adsorption</td><td>Stress on pods, altered readout and possible long-term loss of retained chemical states.</td></tr>
+              <tr><td>Electrical interference</td><td>Local field masking or unintended mineral stimulation</td><td>Disturbed sensing; possible write disturbance near vulnerable interfaces, not automatic long-range erasure.</td></tr>
+              <tr><td>Extraction or structural damage</td><td>Removal, fragmentation or draining of connected mineral chambers</td><td>Physical loss of geological substrate, buoyancy hazards and potentially irreplaceable records.</td></tr>
+              <tr><td>Wind shifts and storms</td><td>Plume dispersion, acoustic noise, pod damage</td><td>Temporary loss of contact, migration or delayed access to external records.</td></tr>
+              <tr><td>Preservation and remediation</td><td>Protected routes, emissions limits, quieter equipment, monitoring and intact geology</td><td>Potential recovery of communication; already destroyed states are not guaranteed recoverable.</td></tr>
+            </tbody></table></div>
+            <h3>7 · Scientific analogues &amp; unresolved design questions</h3>
+            <div class="geo-sources">
+              <article class="geo-source"><a href="https://ntrs.nasa.gov/citations/19770038871" target="_blank" rel="noopener noreferrer">Sagan &amp; Salpeter — Possible Jovian atmospheric ecologies</a><p>Hypothetical atmospheric floaters and active depth maintenance; not observed extraterrestrial life.</p></article>
+              <article class="geo-source"><a href="https://pubmed.ncbi.nlm.nih.gov/10786941/" target="_blank" rel="noopener noreferrer">Vickers — Animal navigation in odor plumes</a><p>Terrestrial chemical sensing and turbulent plume orientation.</p></article>
+              <article class="geo-source"><a href="https://www.sciencedirect.com/science/article/pii/S0960982211002910" target="_blank" rel="noopener noreferrer">Garland et al. — Cultural transmission of humpback whale song</a><p>Learned acoustic traditions spread among populations; not evidence of alien language.</p></article>
+              <article class="geo-source"><a href="https://www.nature.com/articles/nmat2023" target="_blank" rel="noopener noreferrer">Waser &amp; Aono — Nanoionics-based resistive switching memories</a><p>Nonliving material memory through electrically induced state changes; an analogy for retained mineral states.</p></article>
+              <article class="geo-source"><a href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/aenm.201301873" target="_blank" rel="noopener noreferrer">Nanoporous materials for CO₂ adsorption and separation</a><p>Mineral pore chemistry and selective gas adsorption; an analogy for the natural Arias lattice.</p></article>
+              <article class="geo-source"><a href="https://www.nature.com/articles/s41586-022-04679-0" target="_blank" rel="noopener noreferrer">In situ recording of the Mars soundscape</a><p>CO₂ atmospheric acoustics; Mars’s pressure and temperature differ substantially from Onyx.</p></article>
+            </div>
+            <p>Open decisions: reproductive development, metabolic pathways and oxidants, exact dimensions and masses, permissible habitat pressure/temperature, neural signal physiology, acoustic range, memory retention duration and capacity, chamber interface chemistry, gas composition by cell, social organization, cultural time depth and whether active first contact is eventually successful. Keep these unknown rather than inventing definitive numerical thresholds.</p>
+            <h3>8 · Campaign implications &amp; gameplay notes</h3>
+            <p><strong>Do not telegraph the reveal.</strong> For the first missions, use normal environmental placement, passive drifting, occasional internal flashes and subtle low-frequency ambient tones. Humans see fauna, foliage and geology; no one initially calls it a communication network, writing system, signal pattern or even an anomalous message. Do not add special quest markers or a decipherable visual code. The game’s public-facing introduction can remain at the early field-observation level.</p>
+            <div class="geo-table-wrap"><table class="geo-table"><thead><tr><th>Campaign stage</th><th>Development and player experience</th></tr></thead><tbody>
+              <tr><td>Early expedition</td><td>Ordinary background wildlife, mineral surveys, weather and industrial survival. The atmospheric songs are integrated into diegetic sound and mistaken for wind or animal sounds.</td></tr>
+              <tr><td>Industrial growth</td><td>Record plume changes, changed acoustics, migrations, quiet regions and visits to damaged formations without revealing their cultural meaning. Different choices produce different historical conditions.</td></tr>
+              <tr><td>R&amp;D investigation</td><td>Detect repeatable sound structures and chemically distinct responses from visually identical chambers; use controlled stimuli, blanks, replication and exclusion of passive geological effects. Photographs cannot decipher the system. Show evidence in Vantage Infosystem, not a sudden omniscient briefing.</td></tr>
+              <tr><td>Late revelation</td><td>Establish intentional storage, retrieval, learned exchanges and responses to novel conditions through converging evidence. Discover loss or preservation of possible records. Extent and content remain open to study.</td></tr>
+              <tr><td>Long-term outcomes</td><td>Choices about development rights, ecological corridors, protected formations, industrial innovation, research and possible first contact emerge naturally from the accumulated evidence. The player is not required to accept a simplistic moral verdict.</td></tr>
+            </tbody></table></div>
+            <p>Use sound as retrospective storytelling: earlier ambient recordings may suddenly become meaningful, not because the soundtrack changes into dialogue but because the player understands what was present all along. Distinguish environmental sound from musical score; creature songs are diegetic and locatable, sometimes audible only through suit instruments. A vanished duet or changed atmosphere can signify loss without cinematic exposition. Neural activity remains visibly incidental, never colored subtitles or flashing instructions.</p>
+            <h4>Decisions by operational role</h4>
+            <div class="geo-grid"><article class="geo-card"><h4>Administrator</h4><p>Evaluate land and development rights, costs of relocation, protected formations, route restrictions, regulation and stakeholder contracts. Protecting one site may trade off against employment, resources or infrastructure.</p></article><article class="geo-card"><h4>Research &amp; Development</h4><p>Measure atmospheric communication quality, model chemical changes, characterize lattice states, develop low-impact extraction and assess evidence for culture. Unlock capabilities in stages; incomplete evidence is allowed.</p></article><article class="geo-card"><h4>Security Advisor</h4><p>Monitor routes and rescue personnel, prevent avoidable disturbance, respond to emergencies or disputes. Veil Drifters are not automatically enemies and do not need to acquire weapons or supernatural powers.</p></article><article class="geo-card"><h4>Civilian Affairs</h4><p>Balance livelihoods, air safety, scientific interest, displacement and social attitudes. Existing residents and workers have legitimate interests even when new evidence changes operational policy.</p></article></div>
+            <h4>Proposed simulation integration</h4>
+            <ul><li><strong>Atmospheric signals:</strong> use existing wind, pollution, temperature, pressure, chemistry and noise fields to derive local acoustic masking, chemical plume fidelity and habitat suitability. Keep true signal state distinct from human sensor confidence.</li><li><strong>Fauna:</strong> independent drift, sparse group spacing, nutrient patches, health, membrane integrity, gas production, local lift, feeding competition and learned route preferences. Use slow environmental cycles and avoid constant micromanagement.</li><li><strong>Geological records:</strong> optional data associated with selected Arias formations, with latent chemical state, connectivity, write/read disturbance, contamination, decay and survivability. Never mark all aeroliths as memory sites or treat an aerolith as an organism.</li><li><strong>Knowledge progression:</strong> ensure scientific evidence and discoveries are contingent on research, observations and environmental conditions. Avoid early UI spoilers, binary morality scores and mandatory combat. Consider restoration, preservation or alternative methods without guaranteeing recovery of lost memories.</li><li><strong>Retrospective consequence:</strong> persistent histories could reveal the effects of earlier policies. A player who conserved a region may have preserved knowledge; another who damaged it may have lost some information despite acting reasonably on what was known at the time.</li></ul>
+            <p class="geo-call"><strong>Core storyline principle:</strong> What changes is human understanding, not a transformation of the Veil Drifters into something supernatural. The civilization-like behavior, sounds and incidental flashes were present from the start. The geological lattice remains nonliving and completely optional to their existence.</p>
+          </div>
+        </details>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/navigation.js?v=fauna-1"></script>
+  <script src="../assets/scroll.js"></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+  <script type="module" src="../assets/diagrams/fauna.js?v=1" onerror="document.querySelectorAll('.fauna-model-status').forEach(el=>{el.textContent='The 3D renderer could not load. The full report and anatomy table remain available.';el.closest('.fauna-stage').setAttribute('aria-busy','false');})"></script>
+</body>
+</html>

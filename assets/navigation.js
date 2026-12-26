@@ -35,6 +35,7 @@
 <div class="navlabel">Deep Reserve</div>
 <a class="navbtn" data-link="index.html" href="index.html">Game overview</a>
 <a class="navbtn" data-link="pages/onyx.html" href="pages/onyx.html">Onyx geography &amp; science</a>
+<a class="navbtn" data-link="pages/fauna.html" href="pages/fauna.html">Fauna</a>
 <a class="navbtn" data-link="pages/technology.html" href="pages/technology.html">Technology</a>
 <section class="role-key" aria-labelledby="role-key-title">
   <h2 id="role-key-title">Role key</h2>
@@ -152,7 +153,7 @@
   `;
   // Version the actual HTML navigation as well as its assets: cached older
   // documents can otherwise reintroduce the old sidebar on the next click.
-  const PAGE_REVISION="nav-motion-4";
+  const PAGE_REVISION="fauna-1";
   try {
     const clean=new URL(location.href);
     if(clean.searchParams.has("__onyx_nav")){
@@ -474,4 +475,5 @@
     wrap.setAttribute("aria-label", "Scrollable reference table");
   }
 })();
+
 
