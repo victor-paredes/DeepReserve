@@ -10,26 +10,29 @@ const text=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.classN
 const fract=n=>n-Math.floor(n);
 const hash=n=>fract(Math.sin(n*127.1+45.4)*43758.5453);
 const base=new URL(".",document.currentScript.src);
-core.loadScene(new URL("atmosphere.json",base)).then(init).catch(err=>{console.error(err);$(".atlas-loading").textContent="Atlas data unavailable. The reference table remains below.";});
+core.loadScene(new URL("atmosphere.json?v=gravity-1",base)).then(init).catch(err=>{console.error(err);$(".atlas-loading").textContent="Atlas data unavailable. The reference table remains below.";});
 function init(bundle){
  const {scene,palette}=bundle,items=scene.groups.flatMap(g=>g.items),byId=Object.fromEntries(items.map(i=>[i.id,i]));
  let depth=.31,selected=null,scenario=scene.scenarios[0],diagram,focusProfile="pressure",bandSamples=[],profilePoints=[],currentSample=null;
- const model=scene.science,meta=model.profiles,referenceRows=new Map();
+ const model=scene.science,meta=model.profiles,referenceRows=new Map(), earthG=9.80665,refRadius=model.reference_radius_km*1000,GM=model.gravity_m_s2*refRadius**2;
+ const drifter=model.veil_drifter;let liftGas="hydrogen",ambientMix="reference",intactPods=3,podVolume=drifter.default_volume_m3,bodyMass=drifter.default_body_mass_kg;
  const fmt=(n,d=2)=>Number.isFinite(n)?Number(n.toFixed(d)).toLocaleString("en-US",{maximumFractionDigits:d}):"—";
  const prefs=()=>window.OnyxSettings,setting=(key,fallback)=>prefs()?.get(key)??fallback;
- const F=(k,v,d=2,dual=true)=>prefs()?.format(k,v,d,dual)??(fmt(v,d)+" "+({temperature:"K",pressure:"bar",altitude:"km",distance:"km",density:"kg/m³",aerosol:"mg/m³",concentration:"ppmv",speed:"m/s",extinction:"km⁻¹",wavelength:"nm"})[k]);
- const profileKind={temperature:"temperature",pressure:"pressure",density:"density",aerosols:"aerosol",chemistry:"concentration",visibility:"distance"};
+ const F=(k,v,d=2,dual=true)=>prefs()?.format(k,v,d,dual)??(fmt(v,d)+" "+({temperature:"K",pressure:"bar",altitude:"km",distance:"km",density:"kg/m³",aerosol:"mg/m³",concentration:"ppmv",speed:"m/s",extinction:"km⁻¹",wavelength:"nm",acceleration:"m/s²",mass:"kg",volume:"m³",force:"N"})[k]);
+ const profileKind={temperature:"temperature",pressure:"pressure",density:"density",aerosols:"aerosol",chemistry:"concentration",visibility:"distance",gravity:"acceleration",lift:"density"};
  const P=(id,v,d=2)=>prefs()?.number(profileKind[id],v,d)??fmt(v,d),PU=id=>prefs()?.unit(profileKind[id])??meta[id].unit;
  const tAt=p=>model.reference_temperature_K*Math.pow(p/model.reference_pressure_bar,model.thermal_exponent);
+ const radiusAt=p=>1/(1/refRadius-model.gas_constant*(model.reference_temperature_K-tAt(p))/(model.mean_molar_mass_kg_mol*model.thermal_exponent*GM));
+ const crustRadius=radiusAt(model.surface_pressure_bar);
  const bandAt=v=>scene.layers.find(l=>v>=l.range[0]&&v<l.range[1])||scene.layers.at(-1);
  const sample=(v,band=bandAt(v))=>{
   const m=band.model,[p0,p1]=m.pressure_bar,[lo,hi]=band.range,p=p0*Math.pow(p1/p0,clamp((v-lo)/(hi-lo),0,1));
   const temperature=tAt(p),R=model.gas_constant,M=model.mean_molar_mass_kg_mol,density=p*1e5*M/(R*temperature),
-  altitude=Math.max(0,R*(tAt(model.surface_pressure_bar)-temperature)/(M*model.gravity_m_s2*model.thermal_exponent*1000));
+  radius=radiusAt(p),altitude=Math.max(0,(radius-crustRadius)/1000),relativeAltitude=(radius-refRadius)/1000,gravity=GM/radius**2;
   const aerosols=m.aerosol_mg_m3*scenario.pollution/scene.scenarios[0].pollution,
   ap=model.aerosol,ext=ap.background_extinction_km_inverse+3*ap.extinction_efficiency*(aerosols*1e-6)/(4*ap.effective_radius_um*1e-6*ap.particle_density_kg_m3)*1000,
   visibility=-Math.log(ap.contrast_threshold)/ext;
-  return {temperature,pressure:p,density,aerosols,chemistry:m.SO2_ppmv+m.H2S_ppmv,visibility,altitude,ext,lift:density-p*1e5*.002016/(R*temperature),SO2:m.SO2_ppmv,H2S:m.H2S_ppmv,wind:m.wind_m_s*scenario.wind/scene.scenarios[0].wind,gust:m.gust_increment_m_s*scenario.wind/scene.scenarios[0].wind,direction:m.wind_direction,band};
+  return {temperature,pressure:p,density,aerosols,chemistry:m.SO2_ppmv+m.H2S_ppmv,visibility,altitude,relativeAltitude,gravity,ext,lift:density-p*1e5*.002016/(R*temperature),SO2:m.SO2_ppmv,H2S:m.H2S_ppmv,wind:m.wind_m_s*scenario.wind/scene.scenarios[0].wind,gust:m.gust_increment_m_s*scenario.wind/scene.scenarios[0].wind,direction:m.wind_direction,band};
  };
  const norm=(id,v)=>{const m=meta[id];return clamp(m.scale==="log"?Math.log(Math.max(v,m.min)/m.min)/Math.log(m.max/m.min):(v-m.min)/(m.max-m.min),0,1);};
  function rebuildSamples(){
@@ -43,6 +46,9 @@ function init(bundle){
    case "temperature":return F("temperature",s.temperature,0);
    case "pressure":return F("pressure",s.pressure);
    case "density":return F("density",s.density);
+   case "gravity":return F("acceleration",s.gravity,4)+(prefs()?.unit("acceleration")==="g"?"":" · "+fmt(s.gravity/earthG,4)+" g");
+   case "lift":return F("density",s.lift,3)+" gross H₂ lift";
+   case "drifters":return drifter.ecology_by_band[s.band.id];
    case "aerosols":return F("aerosol",s.aerosols);
    case "chemistry":return F("concentration",s.chemistry,0)+" sulfur gases (SO₂ "+F("concentration",s.SO2,0)+" + H₂S "+F("concentration",s.H2S,0)+")";
    case "visibility":return F("distance",s.visibility)+" MOR · "+F("extinction",s.ext)+" extinction";
@@ -68,30 +74,40 @@ function init(bundle){
  };
  function activeFocus(){return checks.get(focusProfile)?.checked?focusProfile:scene.profiles.find(id=>checks.get(id)?.checked)||null;}
  function setMultiple(mode){for(const item of items){const on=mode==="default"?item.initial:mode==="all";checks.get(item.id).checked=on;diagram.setLayer(item.id,on);}selected=null;updateDetails();}
+ function updateDrifter(s){
+  const R=model.gas_constant,T=s.temperature,p=s.pressure*1e5;
+  const ambient=ambientMix==="reference"?s.density:p*(ambientMix==="air"?.02897:.04401)/(R*T);
+  const gas=liftGas==="heated"?ambient/2:p*drifter.gas_molar_mass_kg_mol[liftGas]/(R*T);
+  const volume=podVolume*intactPods/drifter.pod_count,capacity=(ambient-gas)*volume,margin=capacity-bodyMass,force=margin*s.gravity;
+  const set=(k,v)=>{const el=$(".atlas-drifter-"+k);if(el)el.textContent=v;};
+  set("volume-value",F("volume",podVolume,0));set("mass-value",F("mass",bodyMass,0));set("ambient",F("density",ambient,3));set("gas",F("density",gas,3));set("capacity",F("mass",capacity,0));set("margin",(margin>0?"+":"")+F("mass",margin,0));set("force",(force>0?"+":"")+F("force",force,0));set("direction",Math.abs(margin)<bodyMass*.01?"Nearly neutral":margin>0?"Positive buoyancy · tends to rise":"Negative buoyancy · tends to sink");set("ecology",drifter.ecology_by_band[s.band.id]);
+  $(".atlas-drifter-panel").dataset.pods=String(intactPods);
+ }
  const technicalFont=getComputedStyle(root).getPropertyValue("--body-font").trim()||"system-ui";
  const checks=new Map(),bands=new Map(),readings=new Map();
  const canvas=$(".atlas-canvas"),controls=$(".atlas-groups"),probe=$(".atlas-depth"),stage=$(".atlas-stage");
  function updateDetails(){
   const band=scene.layers.find(l=>depth>=l.range[0]&&depth<l.range[1])||scene.layers.at(-1);
   $(".atlas-region").textContent=band.name;$(".atlas-environment").textContent=band.id==="archipelago"?"Provisional "+(prefs()?.range("pressure",1,2)??"1–2 bar")+" working band; buoyant islands and settlements.":band.environment;$(".atlas-operations").textContent=band.operations;$(".atlas-hazard").textContent=band.hazard;
-  const s=sample(depth,band),focus=activeFocus();currentSample=s;$(".atlas-depth-value").textContent=F("altitude",s.altitude,1)+" · "+F("pressure",s.pressure,2,false);probe.value=String(Math.round(depth*100));probe.setAttribute("aria-valuetext",band.name+", "+F("altitude",s.altitude,1)+" above crust, "+F("pressure",s.pressure,2,false));
+  const s=sample(depth,band),focus=activeFocus();currentSample=s;updateDrifter(s);$(".atlas-depth-value").textContent=F("altitude",s.altitude,1)+" · "+F("pressure",s.pressure,2,false)+" · "+fmt(s.gravity/earthG,4)+" g";probe.value=String(Math.round(depth*100));probe.setAttribute("aria-valuetext",band.name+", "+F("altitude",s.altitude,1)+" above crust, "+F("pressure",s.pressure,2,false)+", "+valueFor("gravity",s));
   $(".atlas-probe-location").textContent=band.id==="crust"? "Surface air · "+F("altitude",0,0)+" above crust":F("altitude",s.altitude,1)+" above crust · "+Math.round(depth*100)+"% schematic depth";
+  $(".atlas-probe-location").textContent+=" · "+(s.relativeAltitude>=0?"+":"")+F("altitude",s.relativeAltitude,2,false)+" from settlement datum";
   $(".atlas-scenario-note").textContent=scenario.note;
   for(const [id,row] of readings){const on=checks.get(id)?.checked;row.value.textContent=valueFor(id,s);row.element.classList.toggle("is-off",!on);row.element.classList.toggle("is-focused",focus===id);row.element.setAttribute("aria-pressed",String(focus===id));row.element.dataset.onyxTip=byId[id].label;row.element.dataset.onyxTipValue=valueFor(id,s);row.element.dataset.onyxTipDetail=meta[id].legend+(on?" · Select to focus axis":" · Hidden; select to enable and focus");}
-  $(".atlas-profile-caption").textContent=focus?byId[focus].label+" · "+PU(focus)+" · "+(meta[focus].scale==="log"?"logarithmic":"linear")+" axis. Points are band midpoints or surface air; other enabled traces have independent axes. Select a reading to change scale.":"No profiles visible. Select a reading to enable its trace.";
+  $(".atlas-profile-caption").textContent=focus?byId[focus].label+" · "+PU(focus)+" · "+(meta[focus].scale==="log"?"logarithmic":"linear")+" axis"+(focus==="gravity"?" (magnified, not zero-based)":"")+". Points are band midpoints or surface air; other enabled traces have independent axes. Select a reading to change scale.":"No profiles visible. Select a reading to enable its trace.";
   for(const [id,row] of referenceRows){row.value.textContent=valueFor(id,s);row.status.textContent=checks.get(id).checked?"Visible":"Hidden";row.status.classList.toggle("is-off",!checks.get(id).checked);}
-  for(const [i,layer] of scene.layers.entries()){const note=bands.get(layer.id)?.querySelector(".atlas-band-note");if(note){const v=bandSamples[i];bands.get(layer.id).dataset.onyxTipValue=F("altitude",v.altitude,1)+" · "+F("pressure",v.pressure,2,false);note.textContent=layer.id==="crust"?"Surface "+F("pressure",v.pressure,0,false):focus?P(focus,v[focus],focus==="temperature"||focus==="chemistry"?0:2)+" "+PU(focus):(prefs()?.range("pressure",...layer.model.pressure_bar)??fmt(layer.model.pressure_bar[0])+"–"+fmt(layer.model.pressure_bar[1])+" bar");}}
+  for(const [i,layer] of scene.layers.entries()){const note=bands.get(layer.id)?.querySelector(".atlas-band-note");if(note){const v=bandSamples[i];bands.get(layer.id).dataset.onyxTipValue=F("altitude",v.altitude,1)+" · "+F("pressure",v.pressure,2,false)+" · "+valueFor("gravity",v);note.textContent=layer.id==="crust"?"Surface "+F("pressure",v.pressure,0,false):focus?P(focus,v[focus],focus==="gravity"?4:focus==="temperature"||focus==="chemistry"?0:2)+" "+PU(focus):(prefs()?.range("pressure",...layer.model.pressure_bar)??fmt(layer.model.pressure_bar[0])+"–"+fmt(layer.model.pressure_bar[1])+" bar");}}
   $(".atlas-overlay-count").textContent=items.filter(i=>checks.get(i.id).checked).length+" / "+items.length+" enabled";
   for(const [id,button] of bands){const active=id===band.id;button.classList.toggle("is-selected",active);button.setAttribute("aria-pressed",String(active));}
   const detail=$(".atlas-object");detail.hidden=!selected;
-  if(selected){$(".atlas-object-name").textContent=selected.name;$(".atlas-object-detail").textContent=" "+(selected.overlay?valueFor(selected.layer,s)+" · ":"")+selected.detail+" · Local model: "+F("pressure",s.pressure,2,false)+", "+F("temperature",s.temperature,0)+", "+F("altitude",s.altitude,1)+" above crust.";}
+  if(selected){$(".atlas-object-name").textContent=selected.name;$(".atlas-object-detail").textContent=" "+(selected.overlay?valueFor(selected.layer,s)+" · ":"")+selected.detail+" · Local model: "+F("pressure",s.pressure,2,false)+", "+F("temperature",s.temperature,0)+", "+F("altitude",s.altitude,1)+" above crust · "+valueFor("gravity",s)+".";}
  }
  function selectDepth(v){depth=clamp(v,0,.999);selected=null;updateDetails();diagram.request();}
  function selectObject(obj){selected=obj;depth=clamp(obj.y,0,.999);if(obj.overlay&&scene.profiles.includes(obj.layer))focusProfile=obj.layer;updateDetails();diagram.request();}
  function showMapTooltip(hit,x,y){
   const tip=window.OnyxTooltip;if(!tip)return;
   const box=layout(diagram),v=clamp((y-box.top)/box.height,0,.999),s=sample(v);
-  if(hit){const item=byId[hit.layer],local=sample(clamp(hit.overlay?v:(hit.y??v),0,.999));tip.show({title:hit.name||item?.label||"Map feature",value:item?valueFor(hit.layer,local):"",detail:hit.overlay?item.reference.glyph+(hit.layer==="clouds"||hit.layer==="hazards"?" · "+["temperature","aerosols","density"].filter(id=>checks.get(id).checked).map(id=>byId[id].label+": "+valueFor(id,s)).join(" · "):""):hit.detail,x:canvas.getBoundingClientRect().left+x,y:canvas.getBoundingClientRect().top+y});return;}
+  if(hit){const item=byId[hit.layer],local=sample(clamp(hit.overlay?v:(hit.y??v),0,.999));tip.show({title:hit.name||item?.label||"Map feature",value:item?valueFor(hit.layer,local):"",detail:hit.overlay?item.reference.glyph+(hit.layer==="clouds"||hit.layer==="hazards"?" · "+["temperature","aerosols","density","gravity"].filter(id=>checks.get(id).checked).map(id=>byId[id].label+": "+valueFor(id,s)).join(" · "):""):hit.detail,x:canvas.getBoundingClientRect().left+x,y:canvas.getBoundingClientRect().top+y});return;}
   if(x<box.left||x>box.right||y<box.top||y>box.top+box.height){tip.hide();return;}
   const fields=["temperature","aerosols","density"].filter(id=>checks.get(id).checked).map(id=>byId[id].label+": "+valueFor(id,s));
   if(!fields.length){tip.hide();return;}tip.show({title:s.band.name+" · ambient field",value:fields.join(" · "),detail:"Click to move the research probe; select overlay readings to isolate profile data.",x:canvas.getBoundingClientRect().left+x,y:canvas.getBoundingClientRect().top+y});
@@ -120,7 +136,13 @@ function init(bundle){
  const none=ui.button({label:"No overlays",className:"atlas-none",onClick:()=>setMultiple("none")});
  $(".atlas-actions").append(pause,reset,defaults,all,none);
  probe.addEventListener("input",()=>selectDepth(Number(probe.value)/100));
- const moving=["clouds","winds","aurora","storms","precipitation","turbulence","flora","islands","settlements","vehicles"];
+ const drifterSelect=(selector,label,options,value,onChange)=>$(selector).append(ui.selectField({label,options:options.map(([value,label])=>({value,label})),value,onChange:v=>{onChange(v);updateDrifter(currentSample);diagram.request();}}));
+ drifterSelect(".atlas-drifter-gas-select","Lifting gas",[["hydrogen","Hydrogen"],["helium","Helium"],["air","Earth-like air"],["heated","Heated ambient (half density)"]],liftGas,v=>liftGas=v);
+ drifterSelect(".atlas-drifter-mix-select","Ambient composition experiment",[["reference","Onyx reference mixture"],["air","Earth-like air"],["co2","Pure CO₂"]],ambientMix,v=>ambientMix=v);
+ drifterSelect(".atlas-drifter-pod-select","Intact pods",[["3","3 · intact"],["2","2 · one deflated"],["1","1 · two deflated"],["0","0 · all deflated"]],"3",v=>intactPods=Number(v));
+ $(".atlas-drifter-volume-input").addEventListener("input",e=>{podVolume=Number(e.target.value);updateDrifter(currentSample);diagram.request();});
+ $(".atlas-drifter-mass-input").addEventListener("input",e=>{bodyMass=Number(e.target.value);updateDrifter(currentSample);diagram.request();});
+ const moving=["drifters","clouds","winds","aurora","storms","precipitation","turbulence","flora","islands","settlements","vehicles"];
  diagram=new core.Diagram(canvas,bundle,{render,animate:d=>moving.some(id=>d.layer(id)>.003),onPick:selectObject,onHover:showMapTooltip,resolvePick:(object,x,y)=>({...object,y:clamp((y-layout(diagram).top)/layout(diagram).height,0,.999)}),onEmpty:(x,y)=>{const box=layout(diagram);selectDepth((y-box.top)/box.height);}});
  function syncPref(changed=["quality","weatherSpeed","weather","motion"]){if(changed.includes("quality"))diagram.setQuality(setting("quality","standard"));if(changed.includes("weatherSpeed"))diagram.setSpeed(setting("weatherSpeed","1"));if(changed.includes("motion"))diagram.setReduced(prefs()?.reduced()??matchMedia("(prefers-reduced-motion: reduce)").matches);if(changed.includes("weather")||changed.includes("motion"))diagram.setPaused(!setting("weather",true)||diagram.reduced);
  for(const [sel,k] of [[".atlas-quality","quality"],[".atlas-speed","weatherSpeed"]]){const input=$(sel).querySelector("select");if(input){input.value=setting(k,input.value);ui.dropdown(input)?.sync();}}
@@ -191,6 +213,13 @@ function init(bundle){
   for(const o of objList){const alpha=L(o.layer);if(alpha<.003)continue;const size=o.object.size*(o.layer==="settlements"?Math.sqrt(scenario.settlement):1);d.mesh(o.object.model,{...o.object,size},b,alpha,{pick:o.original,selected:selected?.id===o.original.id&&selected?.layer===o.layer});}
   d.flushMeshes();
   if(L("flora")>.003){const count=d.quality==="economy"?12:24;for(let i=0;i<count;i++){const p=d.project(-.83+hash(i+55)*1.66,.20+hash(i+47)*.38,Math.sin(t*.12+i)*.10,b),r=1.2+hash(i+5)*2.1;ctx.fillStyle=rgba(C("flora"),L("flora")*(.25+.32*(.5+.5*Math.sin(t*.58+i))));ctx.beginPath();ctx.arc(p.x,p.y,r*2.4,0,Math.PI*2);ctx.fill();ctx.fillStyle=rgba(C("flora"),L("flora")*.9);ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();hit("flora",p.x,p.y,r*2.4+4,23);}}
+  if(L("drifters")>.003){for(let i=0;i<3;i++){
+   const p=d.project(-.52+i*.47+Math.sin(t*.12+i)*.035,.23+i*.105+Math.sin(t*.19+i)*.007,Math.sin(i)*.15,b),alpha=L("drifters"),r=Math.max(5,b.scale*.043);
+   ctx.save();ctx.globalAlpha=alpha;for(let j=0;j<3;j++){const x=p.x+(j-1)*r*1.5,y=p.y+Math.sin(j*2)*r*.25,pr=j<intactPods?r:r*.27;
+    const grad=ctx.createRadialGradient(x-pr*.3,y-pr*.4,0,x,y,pr*1.4);grad.addColorStop(0,"rgba(255,224,165,.75)");grad.addColorStop(1,"rgba(204,144,81,.08)");ctx.fillStyle=grad;ctx.strokeStyle="rgba(243,205,147,.75)";ctx.lineWidth=.7;ctx.beginPath();ctx.ellipse(x,y,pr*.73,pr,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(x+(k-1)*pr*.3,y+pr);ctx.quadraticCurveTo(x+(k-1)*pr*.9+Math.sin(t*.5+i+j)*3,y+pr*1.7,x+(k-1)*pr*.7,y+pr*(2.3+k*.2));ctx.strokeStyle="rgba(236,223,190,.48)";ctx.stroke();}
+   }ctx.restore();hit("drifters",p.x,p.y,r*3,32);
+  }}
   clouds(true);
   if(L("precipitation")>.003){const n=d.quality==="economy"?18:34;for(let i=0;i<n;i++){const x=mix(b.left,b.right,hash(i+4)),y=Y(.46+fract(hash(i+20)+t*.095*scenario.wind)*.37);line(ctx,x,y,x-4,y+8,rgba(C("cold"),L("precipitation")*.28),.8);seg("precipitation",x,y,x-4,y+8,5,12);}}
   if(L("storms")>.003){const n=Math.floor(t/3.7),phase=fract(t/3.7),a=(phase<.08?1-phase/.08:0)*L("storms")*scenario.storm;
@@ -202,21 +231,22 @@ function init(bundle){
   const focus=activeFocus(),axis=focus?meta[focus]:null;
   for(const id of [...scene.profiles.filter(id=>id!==focus),...(focus?[focus]:[])]){
    const alpha=L(id);if(alpha<=.003)continue;
-   const col=C(byId[id].color),isFocus=id===focus,dash=({temperature:[],pressure:[6,2],density:[2,2],aerosols:[1,4],chemistry:[5,3,1,3],visibility:[9,4]})[id]||[];
+   const col=C(byId[id].color),isFocus=id===focus,dash=({temperature:[],pressure:[6,2],density:[2,2],aerosols:[1,4],chemistry:[5,3,1,3],visibility:[9,4],gravity:[],lift:[3,4]})[id]||[];
    const points=profilePoints.map(({v,s})=>[b.profileLeft+norm(id,s[id])*b.profileWidth,Y(v)]);
    ctx.setLineDash(dash);path(ctx,points,rgba(col,alpha*(isFocus?.98:.42)),isFocus?1.8:1);ctx.setLineDash([]);
    for(let i=1;i<points.length;i+=2)seg(id,...points[i-1],...points[Math.min(i+1,points.length-1)],5,isFocus?24:18);
    for(const [i,s] of bandSamples.entries()){
     const depth=s.band.id==="crust"?s.band.range[0]:(s.band.range[0]+s.band.range[1])/2,x=b.profileLeft+norm(id,s[id])*b.profileWidth,y=Y(depth);
     ctx.fillStyle=rgba(col,alpha*(isFocus?1:.53));ctx.beginPath();ctx.arc(x,y,isFocus?2.7:1.6,0,Math.PI*2);ctx.fill();hit(id,x,y,7,isFocus?29:20);
-    if(isFocus&&b.profileWidth>48){const label=P(id,s[id],id==="temperature"||id==="chemistry"?0:2);ctx.font="10px "+technicalFont;ctx.textAlign=x>b.profileLeft+b.profileWidth*.48?"right":"left";const lx=x+(ctx.textAlign==="right"?-5:5);ctx.lineWidth=3;ctx.strokeStyle=rgba(C("panel"),.94);ctx.strokeText(label,lx,y-5);ctx.fillStyle=rgba(col,alpha);ctx.fillText(label,lx,y-5);}
+    if(isFocus&&b.profileWidth>48){const label=P(id,s[id],id==="gravity"?4:id==="temperature"||id==="chemistry"?0:2);ctx.font="10px "+technicalFont;ctx.textAlign=x>b.profileLeft+b.profileWidth*.48?"right":"left";const lx=x+(ctx.textAlign==="right"?-5:5);ctx.lineWidth=3;ctx.strokeStyle=rgba(C("panel"),.94);ctx.strokeText(label,lx,y-5);ctx.fillStyle=rgba(col,alpha);ctx.fillText(label,lx,y-5);}
    }
   }
   ctx.font="10px "+technicalFont;ctx.textAlign="center";ctx.fillStyle=rgba(C("accent"),.78);
   ctx.fillText(axis?(b.profileWidth>65?axis.short+" · "+PU(focus):PU(focus)):"DATA",b.profileLeft+b.profileWidth/2,11);
   if(axis&&currentSample&&L("probe")>.003){const x=b.profileLeft+norm(focus,currentSample[focus])*b.profileWidth,y=Y(Math.min(depth,scene.layers.at(-1).range[0]));ctx.strokeStyle=rgba(C("accent"),L("probe"));ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.stroke();}
-  if(axis){ctx.font="9px "+technicalFont;ctx.textAlign="left";ctx.fillText(P(focus,axis.min),b.profileLeft,23);ctx.textAlign="right";ctx.fillText(P(focus,axis.max),b.profileLeft+b.profileWidth,23);line(ctx,b.profileLeft,b.top-2,b.profileLeft+b.profileWidth,b.top-2,rgba(C("accent"),.4),.8);}
+  if(axis){ctx.font="9px "+technicalFont;ctx.textAlign="left";ctx.fillText(P(focus,axis.min,focus==="gravity"?3:2),b.profileLeft,23);ctx.textAlign="right";ctx.fillText(P(focus,axis.max,focus==="gravity"?3:2),b.profileLeft+b.profileWidth,23);line(ctx,b.profileLeft,b.top-2,b.profileLeft+b.profileWidth,b.top-2,rgba(C("accent"),.4),.8);}
   if(L("probe")>.003){const y=Y(depth);ctx.fillStyle=rgba(C("accent"),L("probe"));ctx.beginPath();ctx.moveTo(b.right+1,y);ctx.lineTo(b.right+7,y-4);ctx.lineTo(b.right+7,y+4);ctx.closePath();ctx.fill();}
  }
 }
 })();
+

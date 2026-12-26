@@ -136,3 +136,28 @@
 @container atlas (max-width:460px){.atlas-reference-grid{grid-template-columns:1fr;padding:7px}.atlas-reading.onyx-button{min-height:58px}.atlas-reference-group>summary{font-size:10px}.atlas-ref-head h4{font-size:10px}}
 
 .atlas-canvas.is-hovering:not(:active){cursor:pointer}
+
+
+/* Probe-linked atmospheric buoyancy experiment */
+.atlas-drifter-panel{border:1px solid #3b6386;background:linear-gradient(155deg,#162b42,#0a1928);padding:14px;margin-top:14px;display:grid;gap:12px}
+.atlas-drifter-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.atlas-drifter-panel h3{margin:0 0 5px;font-size:15px;color:#dcefff}
+.atlas-drifter-panel p{margin:0;color:#b5cce0;font:400 12px/1.5 var(--body-font)}
+.atlas-drifter-panel a{color:#abd8ff}
+.atlas-drifter-symbol{display:flex;flex:none;align-items:center;gap:3px;min-height:46px}
+.atlas-drifter-symbol i{position:relative;display:block;width:19px;height:26px;border:1px solid #c7a26d;border-radius:50%;background:radial-gradient(ellipse at 36% 30%,#e7c88c90,#b1824d25 70%);transition:transform .35s ease,opacity .35s ease}
+.atlas-drifter-symbol i::after{content:"";position:absolute;top:95%;left:45%;height:11px;width:5px;border-left:1px solid #c7a26d80;border-radius:50%;transform:rotate(10deg)}
+.atlas-drifter-panel[data-pods="2"] .atlas-drifter-symbol i:nth-child(n+3),.atlas-drifter-panel[data-pods="1"] .atlas-drifter-symbol i:nth-child(n+2),.atlas-drifter-panel[data-pods="0"] .atlas-drifter-symbol i{transform:scale(.35);opacity:.4}
+.atlas-drifter-controls,.atlas-drifter-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.atlas-drifter-range{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;color:#b1cee7;font:400 11px/1.4 var(--body-font);align-items:center}
+.atlas-drifter-range output{color:#dcefff;text-align:right}
+.atlas-drifter-range input{grid-column:1/-1;width:100%;margin:3px 0;accent-color:var(--ui-focus,#91d8ff)}
+.atlas-drifter-results>div{border:1px solid #355779;padding:9px;display:grid;gap:5px;min-width:0}
+.atlas-drifter-results span{font-size:10px;color:#a2bed8}
+.atlas-drifter-results strong{font-size:13px;font-weight:400;color:#dcefff;overflow-wrap:anywhere}
+.atlas-drifter-ecology{border-left:2px solid #c7a26d;padding-left:9px}
+@container atlas (max-width:660px){.atlas-drifter-controls,.atlas-drifter-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container atlas (max-width:360px){.atlas-drifter-controls,.atlas-drifter-results{grid-template-columns:1fr}.atlas-drifter-range{grid-template-columns:1fr}.atlas-drifter-range output{text-align:left}}
+@media(prefers-reduced-motion:reduce){.atlas-drifter-symbol i{transition:none}}
+
+.atlas-gravity-note{font:400 11px/1.5 var(--body-font);color:#b5cce0;border-left:2px solid #85cebc;margin:9px 0 0;padding:3px 8px}

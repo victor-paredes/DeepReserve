@@ -47,12 +47,15 @@
         "pressure_bar": 0.44721,
         "temperature_K": 244.8,
         "density_kg_m3": 0.85909,
-        "altitude_km": 29.816,
+        "altitude_km": 27.60851,
         "aerosol_mg_m3": 0.12,
         "sulfur_ppmv": 40,
         "extinction_km_inverse": 0.15,
         "optical_range_km": 19.972,
-        "gross_hydrogen_lift_kg_m3": 0.8148
+        "gross_hydrogen_lift_kg_m3": 0.8148,
+        "settlement_relative_altitude_km": 6.367,
+        "gravity_m_s2": 10.7767562,
+        "gravity_g": 1.0989233
       }
     },
     {
@@ -97,12 +100,15 @@
         "pressure_bar": 1.4142,
         "temperature_K": 287.62,
         "density_kg_m3": 2.3123,
-        "altitude_km": 23.313,
+        "altitude_km": 21.57679,
         "aerosol_mg_m3": 0.6,
         "sulfur_ppmv": 140,
         "extinction_km_inverse": 0.63,
         "optical_range_km": 4.7551,
-        "gross_hydrogen_lift_kg_m3": 2.1931
+        "gross_hydrogen_lift_kg_m3": 2.1931,
+        "settlement_relative_altitude_km": 0.33529,
+        "gravity_m_s2": 10.7867586,
+        "gravity_g": 1.0999433
       }
     },
     {
@@ -147,12 +153,15 @@
         "pressure_bar": 4,
         "temperature_K": 332.69,
         "density_kg_m3": 5.6542,
-        "altitude_km": 16.468,
+        "altitude_km": 15.23401,
         "aerosol_mg_m3": 8,
         "sulfur_ppmv": 260,
         "extinction_km_inverse": 8.03,
         "optical_range_km": 0.37307,
-        "gross_hydrogen_lift_kg_m3": 5.3626
+        "gross_hydrogen_lift_kg_m3": 5.3626,
+        "settlement_relative_altitude_km": -6.0075,
+        "gravity_m_s2": 10.7972919,
+        "gravity_g": 1.1010174
       }
     },
     {
@@ -197,12 +206,15 @@
         "pressure_bar": 15.492,
         "temperature_K": 402.12,
         "density_kg_m3": 18.117,
-        "altitude_km": 5.9209,
+        "altitude_km": 5.47311,
         "aerosol_mg_m3": 4,
         "sulfur_ppmv": 550,
         "extinction_km_inverse": 4.03,
         "optical_range_km": 0.74336,
-        "gross_hydrogen_lift_kg_m3": 17.183
+        "gross_hydrogen_lift_kg_m3": 17.183,
+        "settlement_relative_altitude_km": -15.7684,
+        "gravity_m_s2": 10.8135317,
+        "gravity_g": 1.1026734
       }
     },
     {
@@ -247,12 +259,15 @@
         "pressure_bar": 30,
         "temperature_K": 441.11,
         "density_kg_m3": 31.983,
-        "altitude_km": 0,
+        "altitude_km": 0.0,
         "aerosol_mg_m3": 2,
         "sulfur_ppmv": 800,
         "extinction_km_inverse": 2.03,
         "optical_range_km": 1.4757,
-        "gross_hydrogen_lift_kg_m3": 30.334
+        "gross_hydrogen_lift_kg_m3": 30.334,
+        "settlement_relative_altitude_km": -21.24151,
+        "gravity_m_s2": 10.8226537,
+        "gravity_g": 1.1036035
       }
     }
   ],
@@ -348,6 +363,35 @@
             "source_ids": [
               "mor",
               "clouds"
+            ]
+          }
+        },
+        {
+          "id": "gravity",
+          "label": "Gravity",
+          "initial": true,
+          "color": "settlement",
+          "reference": {
+            "basis": "Derived / provisional radius and mass",
+            "glyph": "Green gravity trace; magnified numerical axis.",
+            "description": "1.10 g at the 1.5 bar reference level; inverse square with radius. A 1 g level lies above the modeled working atmosphere. Higher gravity increases both weight and buoyant force.",
+            "source_ids": [
+              "remnant"
+            ]
+          }
+        },
+        {
+          "id": "lift",
+          "label": "Hydrogen lift capacity",
+          "initial": true,
+          "color": "cold",
+          "reference": {
+            "basis": "Derived",
+            "glyph": "Blue dashed trace showing gross H₂ lifting mass per unit volume.",
+            "description": "Density contrast at local temperature and pressure; increasing gravity does not change the supported mass at equilibrium.",
+            "source_ids": [
+              "gas",
+              "aerostat"
             ]
           }
         }
@@ -490,6 +534,21 @@
           }
         },
         {
+          "id": "drifters",
+          "label": "Veil Drifters",
+          "initial": true,
+          "color": "mineral",
+          "reference": {
+            "basis": "Speculative biology",
+            "glyph": "Amber three-pod organisms with fine trailing feeders. Placement and counts schematic.",
+            "description": "Three gas-regulating chambers maintain buoyancy. Pressure changes affect pod volume; damage reduces intact volume. Deep pressure, heat and chemistry may exceed biological tolerance.",
+            "source_ids": [
+              "floaters",
+              "aerostat"
+            ]
+          }
+        },
+        {
           "id": "terrain",
           "label": "Crust & conduits",
           "initial": true,
@@ -605,7 +664,9 @@
     "density",
     "aerosols",
     "chemistry",
-    "visibility"
+    "visibility",
+    "gravity",
+    "lift"
   ],
   "scenarios": [
     {
@@ -820,9 +881,9 @@
     }
   ],
   "science": {
-    "version": "Onyx reference atmosphere 1.0",
+    "version": "Onyx reference atmosphere 2.0 · variable gravity",
     "status": "Proposed game reference scenario; not observed data or a complete climate simulation.",
-    "gravity_m_s2": 10,
+    "gravity_m_s2": 10.787315,
     "mean_molar_mass_kg_mol": 0.0391,
     "gas_constant": 8.314462618,
     "reference_pressure_bar": 1.5,
@@ -849,10 +910,11 @@
       "pressure": "Interpolate log(P) between the pressure boundaries at each diagram depth; clamp at the air–ground interface.",
       "temperature": "T = 290 × (P_bar / 1.5)^0.14; selected subadiabatic reference profile, not a climate prediction.",
       "density": "ρ = 100000 P_bar × M / (R T); ideal-gas approximation; uncertainty increases near crust.",
-      "altitude": "z_km = R × (T_surface − T) / (M × g × 0.14 × 1000), hydrostatic, constant g, altitude above crust.",
+      "altitude": "r(P) = 1 / [1/r_ref − R(T_ref − T(P))/(M k GM)]; z = (r(P) − r(30 bar))/1000 km. Inverse-square hydrostatic integration.",
       "aerosol": "β_aerosol = 3 Q C / (4 r ρ_particle) with SI units; scenario multiplies mass concentration relative to the frontier.",
       "visibility": "MOR_km = −ln(0.05)/(β_background + β_aerosol) with extinction in km⁻¹. Daylight optical range only; actual visibility varies with illumination and particle spectrum.",
-      "lift": "Gross lifting mass per displaced m³ = ρ_ambient − ρ_H2 at the same T and P; excludes structure and payload."
+      "lift": "Gross lifting mass per m³ = ρ_ambient − ρ_lifting gas. Net supported mass = lift × intact volume − body mass; net force = mass margin × local g.",
+      "gravity": "g(r) = GM/r²; GM = g_ref r_ref²; neglect atmospheric self-gravity and rotation for the working model."
     },
     "reference_sources": [
       {
@@ -899,14 +961,32 @@
         "id": "escape",
         "title": "NASA — atmospheric loss from mini-Neptunes",
         "url": "https://science.nasa.gov/missions/hubble/puffy-planets-lose-atmospheres-become-super-earths/"
+      },
+      {
+        "id": "floaters",
+        "title": "Sagan & Salpeter (1976) — possible Jovian atmospheric ecologies",
+        "url": "https://ntrs.nasa.gov/citations/19770038871"
+      },
+      {
+        "id": "aerostat",
+        "title": "NASA — Settling Venus: A City in the Clouds?",
+        "url": "https://ntrs.nasa.gov/citations/20205008515"
+      },
+      {
+        "id": "remnant",
+        "title": "NASA — possible exposed giant planet core TOI-849 b",
+        "url": "https://science.nasa.gov/universe/exoplanets/battered-blasted-a-giant-planet-core-laid-bare/"
       }
     ],
     "notes": [
-      "The existing 1–2 bar working band, 290 K example and 0.9–1.2 g gravity range are retained. The new 30 bar surface pressure, reference composition and thermal slope are proposed, not established canon.",
+      "Onyx was a full-fledged gas giant. Its present-day reference radius of 13,000 km (diameter 26,000 km), enclosed mass of about 4.57 Earth masses, and 1.10 g at 1.5 bar are provisional design parameters for its exposed remnant, not a validated giant-planet interior or loss history.",
       "Venus has a rocky surface, ~92 bar and ~737 K at the surface; Jupiter is primarily H₂/He and Galileo reached ~22 bar. Neither is an exact Onyx analogue.",
       "Top of drawn working atmosphere is 0.2 bar, not the top of the atmosphere. Aurora is a symbolic high-altitude projection above the true working-air scale.",
       "Band geometry is a schematic pressure-coordinate display; vertical and horizontal distances are not to scale. Crust readings refer to air immediately above ground, not rock.",
-      "Approximate visibility uses a single effective particle radius and excludes detailed multiple scattering, cloud microphysics and daylight variations. All chemistry and weather values are proposed simulation inputs."
+      "Approximate visibility uses a single effective particle radius and excludes detailed multiple scattering, cloud microphysics and daylight variations. All chemistry and weather values are proposed simulation inputs.",
+      "Gravity varies continuously with radius; the modeled 0.2–30 bar working atmosphere spans only about 31 km. Its pressure/density cannot physically be stretched over thousands of kilometres without a different thermal/composition model. Exact 1 g occurs about 635 km above the reference level, outside the modeled pressure domain.",
+      "Buoyancy depends on density contrast, not reduced gravity. For the same volume, gravity scales weight and lift together. Veil Drifter cells and their modeled volumes/masses are speculative; no validated biological pressure limits or gas production rates exist.",
+      "Scenario changes currently adjust weather and aerosol loading, not bulk gas composition. The buoyancy experiment can test alternate ambient gas mixtures at fixed local pressure/temperature without changing the baseline forecast."
     ],
     "profiles": {
       "temperature": {
@@ -962,7 +1042,46 @@
         "scale": "log",
         "basis": "Derived estimate",
         "legend": "Horizontal range bars and pale trace represent daylight optical range, not radio or radar range."
+      },
+      "gravity": {
+        "unit": "m/s²",
+        "short": "Gravity",
+        "min": 10.76,
+        "max": 10.84,
+        "scale": "linear",
+        "basis": "Derived / proposed planetary parameters",
+        "legend": "Magnified inverse-square gravity profile, not a zero-based axis. Gravity increases with depth across the working atmosphere."
+      },
+      "lift": {
+        "unit": "kg/m³",
+        "short": "H₂ lift",
+        "min": 0.25,
+        "max": 40,
+        "scale": "log",
+        "basis": "Derived ideal-gas estimate",
+        "legend": "Gross supported mass per displaced cubic metre of hydrogen at the local pressure and temperature; excludes structure."
       }
+    },
+    "reference_radius_km": 13000.0,
+    "reference_gravity_g": 1.1,
+    "reference_enclosed_earth_masses": 4.573643287416949,
+    "veil_drifter": {
+      "default_volume_m3": 3000,
+      "default_body_mass_kg": 2000,
+      "pod_count": 3,
+      "gas_molar_mass_kg_mol": {
+        "hydrogen": 0.002016,
+        "helium": 0.004003,
+        "air": 0.02897
+      },
+      "ecology_by_band": {
+        "upper": "Lower ambient density limits lift; pods may expand on ascent. Cold and low pressure can reduce metabolic performance.",
+        "archipelago": "Proposed stable feeding and drift habitat; regulate gas volume and exploit gentle vertical currents.",
+        "veil": "Dense aerosol feeding opportunities; increasing pressure compresses flexible pods, and turbulence and chemical storms may damage membranes.",
+        "deep": "High theoretical lift per fixed volume does not guarantee survival; heat, pressure, chemistry and downdrafts may overwhelm tissues.",
+        "crust": "No aerial habitat in solid rock. Surface-air values only; a deflated organism may descend into hostile near-crust conditions."
+      },
+      "hypothesis": "Three lightweight translucent pods, metabolic gas production, flexible membranes and active gas/volume regulation; speculative. Model holds intact pod volume constant at selected pressure and counts deflated pods as zero volume."
     }
   }
 }

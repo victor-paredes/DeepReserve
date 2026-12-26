@@ -30,7 +30,7 @@
     @media print{.molecule canvas{print-color-adjust:exact}.chemistry-table{min-width:0}.geo-swatch .swatch-copy{background:none;color:#222;box-shadow:none}.swatch-copy em{display:none}}
   </style>
   <link rel="stylesheet" href="../assets/chemistry/viewer.css?v=4">
-  <link rel="stylesheet" href="../assets/diagrams/diagram.css?v=4">
+  <link rel="stylesheet" href="../assets/diagrams/diagram.css?v=gravity-1">
 </head>
 <body data-page="pages/onyx.html" data-chapter="">
   <header>
@@ -45,7 +45,7 @@
     <main class="content" id="main" tabindex="-1">
       <div class="crumb">Deep Reserve / World design</div>
       <h1 class="geo-title">Onyx — the atmospheric frontier</h1>
-      <p class="lead geo-intro">Onyx is the rocky remnant of an ancient gas-rich planet that has gradually lost much of its original atmosphere. Its remaining dense, chemically active atmosphere supports naturally buoyant, mineral-rich island formations, while recent advances in environmental protection, resource extraction and atmospheric engineering have made large-scale mining, settlement and localized terraforming economically viable for the first time.</p>
+      <p class="lead geo-intro">Onyx is the rocky remnant of an ancient gas giant that has gradually lost much of its original atmosphere. Its remaining dense, chemically active atmosphere supports naturally buoyant, mineral-rich island formations, while recent advances in environmental protection, resource extraction and atmospheric engineering have made large-scale mining, settlement and localized terraforming economically viable for the first time.</p>
       <section class="exec" id="executive">
         <div class="eyebrow">Executive summary</div>
         <h2>Onyx at a glance</h2>
@@ -53,7 +53,7 @@
           <article>
             <h3>Geography</h3>
             <ul>
-              <li>Onyx was once a gas-rich mini-Neptune; long-term atmospheric escape left a rocky remnant with a deep secondary atmosphere.</li>
+              <li>Onyx was once a full-fledged gas giant; an extraordinary loss of its original gaseous envelope left a massive rocky remnant with a deep secondary atmosphere.</li>
               <li>Early settlements occupy aeroliths: small to medium floating islands, mostly hollow, whose mineral-encrusted tops are supported by sealed light-gas cells and a porous lattice.</li>
               <li>A three-dimensional archipelago drifts in the upper accessible atmosphere; the Veil and increasingly high-pressure layers conceal the true crust. No conventional global water ocean is required.</li>
               <li>The crust is a later exploration frontier with vents, underground fluids and interconnected hydrothermal conduits.</li>
@@ -89,7 +89,7 @@
         <div class="geo-orbit">
           <img class="game-wide" alt="New Onyx orbital concept" src="../media/planet.png" loading="lazy" width="1536" height="1024">
           <div>
-            <p>Onyx is not a present-day gas giant; its atmosphere surrounds a solid rocky remnant. Stellar escape over billions of years removed much of an ancient light-gas envelope. Later outgassing produced a heavier secondary atmosphere. This history makes the setting plausible, but the chosen planet is fictional and its climate is not yet fully simulated; the atlas supplies an explicitly provisional reference atmosphere.</p>
+            <p>Onyx is not a present-day gas giant; its atmosphere surrounds a solid rocky remnant. An extraordinary, not yet resolved stripping event removed most of its original giant-planet envelope; stellar erosion alone is not assumed sufficient. Later outgassing produced a heavier secondary atmosphere. This history makes the setting plausible, but the chosen planet is fictional and its climate is not yet fully simulated; the atlas supplies an explicitly provisional reference atmosphere.</p>
             <p>The accessible environment is above the crust, rather than the crust itself. The commercial breakthrough is recent technology and rights, not a sudden loss of an entire gas envelope.</p>
           </div>
         </div>
@@ -100,7 +100,7 @@
           </div>
           <div class="game-step">
             <h3>02 · Erosion</h3>
-            <p>Stellar escape reduces envelope over geological time.</p>
+            <p>Extreme atmospheric loss removes most of the original gas giant envelope.</p>
           </div>
           <div class="game-step">
             <h3>03 · Transformation</h3>
@@ -123,13 +123,13 @@
             <tbody>
               <tr>
                 <td>Planet type</td>
-                <td>Rocky remnant of a former gas-rich world</td>
+                <td>Rocky remnant of a former gas giant</td>
                 <td>Speculative history; real atmospheric escape precedent</td>
               </tr>
               <tr>
                 <td>Working gravity</td>
-                <td>~<span data-onyx-unit="acceleration" data-value="8.825985" data-digits="2" data-end="11.76798">0.9–1.2 g</span></td>
-                <td>Placeholder; does not change buoyant mass balance</td>
+                <td><span data-onyx-unit="acceleration" data-value="10.787315" data-digits="4">10.7873 m/s²</span> (1.10 g at 1.5 bar)</td>
+                <td>Proposed 13,000 km reference radius; about 4.57 Earth masses enclosed. Gravity varies with altitude, but does not change buoyant mass balance.</td>
               </tr>
               <tr>
                 <td>Habitable working altitude</td>
@@ -179,8 +179,8 @@
                 <div class="atlas-loading" role="status">Loading atmospheric atlas…</div>
                 <noscript><img class="atlas-fallback" src="../media/atmosphere-profile.svg" alt="Conceptual vertical atmospheric profile" width="760" height="700"></noscript>
               </div>
-              <div class="atlas-probe-control"><label for="atlas-depth">Research probe · model altitude and pressure</label><output class="atlas-depth-value" for="atlas-depth">23.3 km · 1.41 bar</output><input class="atlas-depth" id="atlas-depth" type="range" min="0" max="100" step="1" value="31"><div class="atlas-range-labels"><span>Upper atmosphere</span><span>Crust</span></div></div>
-              <p class="atlas-tip">Drag horizontally to orbit · Hover or tap any symbol to identify it. The diagram uses schematic depth, not a linear altitude scale.</p><p class="atlas-profile-caption" aria-live="polite">Select a profile reading to focus its numerical axis.</p>
+              <div class="atlas-probe-control"><label for="atlas-depth">Research probe · altitude, pressure and gravity</label><output class="atlas-depth-value" for="atlas-depth">21.6 km · 1.41 bar · 1.0999 g</output><input class="atlas-depth" id="atlas-depth" type="range" min="0" max="100" step="1" value="31"><div class="atlas-range-labels"><span>Upper atmosphere</span><span>Crust</span></div></div>
+              <p class="atlas-gravity-note"><strong>Planetary gravity:</strong> 1.10 g at the 1.5-bar settlement datum; the modeled working atmosphere spans approximately 31 km and stays close to 1.10 g. Exact Earth gravity occurs approximately 635 km above the datum, outside the pressure and temperature model. The gravity trace magnifies the small local variation.</p><p class="atlas-tip">Drag horizontally to orbit · Hover or tap any symbol to identify it. The diagram uses schematic depth, not a linear altitude scale.</p><p class="atlas-profile-caption" aria-live="polite">Select a profile reading to focus its numerical axis.</p>
             </div>
             <div class="atlas-inspector">
               <div class="atlas-inspector-head"><div class="eyebrow">Research probe</div><h3 class="atlas-region" aria-live="polite">The Archipelago</h3><p class="atlas-environment">Provisional working band.</p><p class="atlas-probe-location"></p><p class="atlas-model-status">Reference model · proposed values, not measurements</p></div>
@@ -190,10 +190,19 @@
               <p class="atlas-scenario-note"></p>
             </div>
           </div>
-          <div class="atlas-control-heading"><h3>Visualization layers</h3><span class="atlas-overlay-count">23 / 23 enabled</span></div>
+          <section class="atlas-drifter-panel" data-pods="3" aria-labelledby="atlas-drifter-title">
+            <div class="atlas-drifter-head"><div><h3 id="atlas-drifter-title">Veil Drifter · buoyancy experiment</h3><p>Move the existing research probe to test the creature at that altitude. The three translucent gas chambers adjust their gas and volume; the experiment holds intact volume fixed at local pressure.</p></div><div class="atlas-drifter-symbol" aria-hidden="true"><i></i><i></i><i></i></div></div>
+            <div class="atlas-drifter-controls"><div class="atlas-drifter-gas-select"></div><div class="atlas-drifter-mix-select"></div><div class="atlas-drifter-pod-select"></div>
+              <label class="atlas-drifter-range">Combined intact chamber design volume <output class="atlas-drifter-volume-value">3,000 m³</output><input class="atlas-drifter-volume-input atlas-depth" type="range" min="500" max="20000" step="500" value="3000"></label>
+              <label class="atlas-drifter-range">Body and membrane mass <output class="atlas-drifter-mass-value">2,000 kg</output><input class="atlas-drifter-mass-input atlas-depth" type="range" min="100" max="20000" step="100" value="2000"></label>
+            </div>
+            <div class="atlas-drifter-results"><div><span>Ambient density</span><strong class="atlas-drifter-ambient">—</strong></div><div><span>Lifting gas density</span><strong class="atlas-drifter-gas">—</strong></div><div><span>Gross supported mass</span><strong class="atlas-drifter-capacity">—</strong></div><div><span>Net mass margin</span><strong class="atlas-drifter-margin">—</strong></div><div><span>Net vertical force</span><strong class="atlas-drifter-force">—</strong></div><div><span>Instantaneous tendency</span><strong class="atlas-drifter-direction">—</strong></div></div>
+            <p class="atlas-drifter-ecology" aria-live="polite"></p><p>Gas production, pod survival and vertical currents are speculative. The ambient composition experiment is a local comparison at the selected pressure and temperature, not a global climate change. A deflated pod contributes no lift; remaining body mass is retained. Pressure, heat and chemistry may prevent survival even when theoretical lift is positive. <a href="https://ntrs.nasa.gov/citations/19770038871" target="_blank" rel="noopener noreferrer">Scientific analogue: Sagan &amp; Salpeter's Jovian floaters</a>.</p>
+          </section>
+          <div class="atlas-control-heading"><h3>Visualization layers</h3><span class="atlas-overlay-count">26 / 26 enabled</span></div>
           <div class="atlas-groups"></div>
           <div class="atlas-reference"><h3>Overlay reference</h3><p>Values follow the selected probe and scenario. Expand a group to identify every graphic, its units, scientific basis and remaining unknowns.</p><div class="atlas-reference-groups"></div></div>
-          <details class="atlas-reference-group atlas-model"><summary>Reference atmosphere · assumptions and scientific sources</summary><div class="atlas-model-body"><p><strong>Proposed model:</strong> 70% CO₂, 29% N₂, 0.98% CH₄ and 0.02% trace gases at the reference working level; <span data-onyx-unit="acceleration" data-value="10" data-digits="2">10 m/s²</span> gravity, <span data-onyx-unit="pressure" data-value="1.5" data-digits="2">1.5 bar</span> / <span data-onyx-unit="temperature" data-value="290" data-digits="0">290 K</span> anchor, <span data-onyx-unit="pressure" data-value="30" data-digits="1">30 bar</span> surface target. Hydrostatic integration estimates elevation above crust. This is a game-design reference, not a measured planet or a climate simulation.</p><p><strong>Profiles:</strong> T = 290 (P / 1.5)<sup>0.14</sup>; ρ = PM / RT; optical range = −ln(0.05) / extinction. Sulfur gas and aerosol mass are provisional band inputs. All trace scales are independent; the highlighted trace uses the numeric axis. Data and assumptions are included in Scene data.</p><ul class="atlas-model-assumptions"></ul><h4>Scientific analogues</h4><ul class="atlas-model-sources"></ul></div></details>
+          <details class="atlas-reference-group atlas-model"><summary>Reference atmosphere · assumptions and scientific sources</summary><div class="atlas-model-body"><p><strong>Proposed model:</strong> 70% CO₂, 29% N₂, 0.98% CH₄ and 0.02% trace gases at the reference working level; <span data-onyx-unit="acceleration" data-value="10.787315" data-digits="4">10.7873 m/s²</span> (1.10 g) gravity at the reference level, <span data-onyx-unit="pressure" data-value="1.5" data-digits="2">1.5 bar</span> / <span data-onyx-unit="temperature" data-value="290" data-digits="0">290 K</span> anchor, <span data-onyx-unit="pressure" data-value="30" data-digits="1">30 bar</span> surface target. Inverse-square gravity and hydrostatic integration estimate elevation above crust. Reference radius 13,000 km; enclosed mass approximately 4.57 Earth masses. This is a game-design reference, not a measured planet or a climate simulation.</p><p><strong>Profiles:</strong> T = 290 (P / 1.5)<sup>0.14</sup>; ρ = PM / RT; g = GM / r²; hydrogen lift = ρ<sub>ambient</sub> − ρ<sub>H₂</sub>; optical range = −ln(0.05) / extinction. Sulfur gas and aerosol mass are provisional band inputs. All trace scales are independent; the highlighted trace uses the numeric axis. Data and assumptions are included in Scene data.</p><ul class="atlas-model-assumptions"></ul><h4>Scientific analogues</h4><ul class="atlas-model-sources"></ul></div></details>
           <p class="atlas-qualification">Proposed reference values, not observations or finalized canon. Pressure and temperature are continuous model estimates; aerosol, sulfur chemistry and wind are band-specific design inputs. Surface readouts describe air just above the crust. The horizontal geometry is schematic; clouds are not liquid oceans.</p>
         </div>
         <div class="geo-table-wrap">
@@ -276,7 +285,7 @@
           </article>
         </div>
         <div class="math">Net gross lifting mass = (ambient gas density − lift gas density) × displaced volume</div>
-        <p style="margin-top:14px">At <span data-onyx-unit="pressure" data-value="2" data-digits="2">2 bar</span> and <span data-onyx-unit="temperature" data-value="290" data-digits="0">290 K</span>, pure CO₂ has ideal-gas density about <span data-onyx-unit="density" data-value="3.65" data-digits="2">3.65 kg/m³</span>, while hydrogen has about <span data-onyx-unit="density" data-value="0.17" data-digits="2">0.17 kg/m³</span>. A <span data-onyx-unit="length" data-value="30" data-digits="1">30 m</span> diameter sphere displaces ~<span data-onyx-unit="volume" data-value="14137" data-digits="0">14,137 m³</span>, providing ~<span data-onyx-unit="mass" data-value="49000" data-digits="0">49 metric tonnes</span> of gross lift before subtracting all structure, minerals, living tissue and equipment. A CO₂/N₂ mixture gives less lift; an irregular island gives different volume. A thick solid rock slab is not viable.</p>
+        <p style="margin-top:14px">At the atlas reference level of <span data-onyx-unit="pressure" data-value="1.5" data-digits="2">1.5 bar</span> and <span data-onyx-unit="temperature" data-value="290" data-digits="0">290 K</span>, Onyx’s reference mixture has ideal-gas density about <span data-onyx-unit="density" data-value="2.4324" data-digits="2">2.43 kg/m³</span>, while hydrogen has about <span data-onyx-unit="density" data-value="0.1254" data-digits="2">0.13 kg/m³</span>. A <span data-onyx-unit="length" data-value="30" data-digits="1">30 m</span> diameter sphere displaces ~<span data-onyx-unit="volume" data-value="14137" data-digits="0">14,137 m³</span>, providing ~<span data-onyx-unit="mass" data-value="32613" data-digits="0">32.6 metric tonnes</span> of gross lift before subtracting all structure, minerals, living tissue and equipment. A different gas mixture or irregular island shape changes lift capacity. A thick solid rock slab is not viable.</p>
         <div class="geo-call"><strong>Equilibrium and stability:</strong> To remain aloft at a stable altitude, total supported mass must match the displaced gas mass. A rigid or volume-regulated cell structure generally finds neutral buoyancy as density changes; flexible gas cells need volume limits, gas regulation or other mechanisms. Lower gravity reduces force and structural load but does not magically increase buoyant mass capacity. Horizontal position requires tethers, propulsion or drift management.</div>
         <div class="geo-table-wrap">
           <table class="geo-table">
@@ -437,7 +446,7 @@
             </tbody>
           </table>
         </div>
-        <p>Luminescent landscapes can become a visible expression of ecological change. A settlement that has improved its conditions for human habitation may witness the disappearance of formerly abundant native organisms, or the emergence of different luminous communities. This offers research, environmental monitoring and conservation decisions without requiring constant tactical intervention. Biological interactions are proposed simulation options, not mandatory behavior for every decorative nature asset.</p>
+        <p>Luminescent landscapes can become a visible expression of ecological change. A settlement that has improved its conditions for human habitation may witness the disappearance of formerly abundant native organisms, or the emergence of different luminous communities. Changing gas composition, density and temperature also changes Veil Drifter lift; terraforming may displace their preferred habitat. This offers research, environmental monitoring and conservation decisions without requiring constant tactical intervention. Biological interactions are proposed simulation options, not mandatory behavior for every decorative nature asset.</p>
         <h3>Visual identity</h3>
         <p>Keep extensive dark terrain and shadowed atmospheric layers, punctuated by delicate internal light, small colonies, intermittent pulses and isolated mineral highlights. Avoid uniformly emissive surfaces and excessive bloom. Suggested color associations are artistic conventions, not universal chemical or biological codes; actual visibility depends on wavelengths, local illumination and atmospheric composition.</p>
         <div class="geo-swatches">
@@ -489,7 +498,7 @@
             <p>Atmospheric corridors link island clusters. Descend via probes, controlled-buoyancy craft or pressure vessels. Deep data unlocks new resources and explains underground conduit networks.</p>
           </article>
         </div>
-        <div class="geo-call"><strong>Proposed simulation variables:</strong> altitude, ambient density, pressure, temperature, wind vectors, total payload, displaced volume, gas type and cell integrity, lift margin, center of mass, structural stress, ecological growth, aerosol concentration, corrosion, local breathable oxygen partial pressure and contamination. Local oxygenation and sealed habitats should not imply global habitability.</div>
+        <div class="geo-call"><strong>Proposed simulation variables:</strong> altitude, local gravity, ambient density, pressure, temperature, wind vectors, total payload, displaced volume, gas type and cell integrity, lift margin, center of mass, structural stress, ecological growth, aerosol concentration, corrosion, local breathable oxygen partial pressure and contamination. Local oxygenation and sealed habitats should not imply global habitability.</div>
         <p>Regional operations manage territories, transport corridors, rights and evacuation plans; local maps govern unit movement, construction, extraction, protection and monitoring. As before, the game emphasizes slow, deliberate organizational decisions rather than constant combat.</p>
       </section>
       <section class="section geo-section" id="equipment"><h2>Personnel and equipment</h2><div class="geo-grid"><article class="geo-card"><h3>Civilian / field EPS</h3><p>Independent breathing gas, CO₂ removal if closed loop, sealed chemical barrier, visor, telemetry and temperature regulation.</p></article><article class="geo-card"><h3>Industrial EPS</h3><p>Reinforced gloves, boots and shell, corrosion protection, extra endurance, contamination monitoring and structural load precautions.</p></article><article class="geo-card"><h3>Security / rescue</h3><p>Armored modular shell, environmental seals, communications and emergency rescue/oxygen capability; optional short-hop thruster upgrade, not unlimited flight.</p></article><article class="geo-card"><h3>Aerostat / deep vehicle</h3><p>Buoyancy control, ballast, anchors, pressure and temperature rating, independent atmosphere, remote instruments and redundant descent/recovery systems.</p></article></div><p>Initial islands may have near-Earth atmospheric pressure, so a flexible chemical-protection suit may be sufficient, but breathing gas must be supplied independently. Deeper exploration requires pressure-rated equipment. Real industrial and space life-support concepts inform the design; actual protective performance is hypothetical and chemistry-dependent.</p><a href="../index.html" class="action-link">View original playable roles and equipment →</a> <a href="technology.html" class="action-link primary">Explore materials, machinery and infrastructure →</a> <a href="technology.html#suits" class="action-link">Inspect the science and Vanguard suits in 3D →</a></section>
@@ -527,7 +536,7 @@
   <script src="../assets/scroll.js"></script>
   <script src="../assets/chemistry/viewer.js?v=5" defer></script>
   <script src="../assets/diagrams/engine.js?v=4" defer></script>
-  <script src="../assets/diagrams/atmosphere.js?v=5" defer></script>
+  <script src="../assets/diagrams/atmosphere.js?v=gravity-1" defer></script>
   <script>
   (() => {
     "use strict";
@@ -569,3 +578,4 @@
   </script>
 </body>
 </html>
+
