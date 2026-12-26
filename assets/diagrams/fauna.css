@@ -26,8 +26,8 @@
 .fauna-spoiler{border:1px solid #466789;background:#101d2e;margin:14px 0}
 .fauna-spoiler>summary{cursor:pointer;padding:14px;color:#e1effc;font:700 14px/1.4 var(--title-font)}
 .fauna-spoiler>summary span{font:400 11px/1.4 var(--body-font);color:#dca883;float:right;margin-left:10px}
-.fauna-spoiler-body{padding:0 clamp(10px,1.8vw,22px) 18px}.fauna-spoiler-body>h3{margin:26px 0 12px;color:#cfe4f9;font-size:20px}
-.fauna-spoiler-body>h4{margin-top:20px;color:#cfe4f9}.fauna-process h4{margin:0 0 5px;font-size:13px}
+.fauna-spoiler-body{padding:0 clamp(10px,1.8vw,22px) 18px}.fauna-spoiler-body>h4{margin:26px 0 12px;color:#cfe4f9;font-size:20px}
+.fauna-spoiler-body>h5{margin-top:20px;color:#cfe4f9}.fauna-process h5{margin:0 0 5px;font-size:13px}
 .fauna-model:not(.is-ready) button{visibility:hidden}
 @container fauna (max-width:680px){.fauna-model-layout{grid-template-columns:1fr}.fauna-parts{grid-template-columns:repeat(2,minmax(0,1fr))}.fauna-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container fauna (max-width:340px){.fauna-parts,.fauna-readouts{grid-template-columns:1fr}.fauna-toolbar button{flex:1 1 90px}.fauna-stage canvas{height:310px}}
