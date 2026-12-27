@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="The selected ferrous brine chemistry, geological formation and environmental response of Onyx brine pools.">
+  <title>Brine Pools — Deep Reserve</title>
+  <link rel="stylesheet" href="../assets/site.css?v=fauna-1">
+</head>
+<body data-page="pages/geography-brine-pools.html" data-chapter="">
+  <header>
+    <div class="brand">DEEP RESERVE<small>GAME OVERVIEW · ONYX CAMPAIGN</small></div>
+    <button type="button" id="mobileNav" aria-controls="side" aria-expanded="true">Navigation</button>
+    <div class="toolbar"><button type="button" id="print">Print</button></div>
+  </header>
+  <div id="layout">
+    <aside id="side" aria-label="Site navigation"></aside>
+    <main class="content" id="main" tabindex="-1">
+      <div class="crumb"><a href="geography.html" data-page-parent>Deep Reserve / Onyx / Geography</a></div>
+      <div class="eyebrow">Vantage Infosystem · Physical Geography</div>
+      <h1 class="geo-title">Brine Pools</h1>
+      <p class="lead">Onyx's aerolith brine pools are ferrous, mineral-rich aqueous liquids, not bodies of pure water. They are natural depressions where chemically active precipitation, dissolved iron and mineral sediments accumulate.</p>
+      <section class="section geo-section" id="composition" data-page-body>
+        <h2>Chemical composition</h2>
+        <div class="geo-table-wrap"><table class="geo-table">
+          <thead><tr><th scope="col">Constituent</th><th scope="col">Chemical role</th></tr></thead>
+          <tbody>
+            <tr><td>Water (H₂O)</td><td>Solvent carrying a high mineral load; not chemically pure or potable.</td></tr>
+            <tr><td>Ferrous iron (Fe²⁺)</td><td>Dissolved reduced iron, favored in oxygen-poor conditions where local pH and redox chemistry permit it.</td></tr>
+            <tr><td>Iron sulfates (e.g. FeSO₄)</td><td>Contribute dissolved iron and sulfate ions, originating from mineral dissolution and sulfur-bearing atmospheric deposition.</td></tr>
+            <tr><td>Carbonic acid (H₂CO₃)</td><td>Forms as atmospheric CO₂ dissolves in the liquid; contributes to acidity, subject to mineral buffering.</td></tr>
+            <tr><td>Suspended iron minerals</td><td>Produce colored sediment and turbidity; precipitate or dissolve as local chemistry changes.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="geo-call"><strong>Design status:</strong> Ferrous brine is the selected native pool chemistry. Exact concentrations, pH, salinity, density, depths and temperature-dependent behavior remain unfinalized and should be measured or parameterized in the simulation rather than assigned arbitrary fixed values.</p>
+      </section>
+      <section class="section geo-section" id="formation" data-page-body>
+        <h2>Formation and distribution</h2>
+        <p>Rainfall and fog-derived condensate gather in hollows on the mineral skin of an aerolith. Dissolved CO₂ and acidic atmospheric deposition can mobilize iron-bearing minerals. Evaporation concentrates solutes, while fresh precipitation dilutes them. Pools persist where drainage is restricted and the rate of replenishment offsets evaporation and leakage.</p>
+        <p>The typical setting is a shallow irregular basin, with mineral shelves, sediment at its margins and channels carrying overflow toward lower points or off the aerolith. Pool size and retained liquid mass are constrained by island structure, buoyancy and local load distribution.</p>
+      </section>
+      <section class="section geo-section" id="appearance" data-page-body>
+        <h2>Color and oxidation</h2>
+        <p>In the native oxygen-poor atmosphere, dissolved Fe²⁺ may produce a muted greenish color when concentration and lighting are sufficient. As oxygenation increases during terraforming, ferrous iron oxidizes to ferric iron (Fe³⁺). Depending on pH, redox state and dissolved species, iron-rich precipitates may develop ochre, rust and reddish-brown colors in the liquid or along the shoreline. The surface does not turn red simply because oxygen is present: precipitation and color also depend on chemical equilibrium, reaction rates and sediment transport.</p>
+        <div class="geo-swatches" data-nav-ignore>
+          <div class="geo-swatch"><b style="background:#526653"></b><div>Reduced ferrous brine</div><button type="button" class="brine-copy" data-hex="#526653" aria-label="Copy #526653 to clipboard">#526653 · Copy</button></div>
+          <div class="geo-swatch"><b style="background:#84613E"></b><div>Transitional ochre</div><button type="button" class="brine-copy" data-hex="#84613E" aria-label="Copy #84613E to clipboard">#84613E · Copy</button></div>
+          <div class="geo-swatch"><b style="background:#A04732"></b><div>Oxidized iron-rich sediment</div><button type="button" class="brine-copy" data-hex="#A04732" aria-label="Copy #A04732 to clipboard">#A04732 · Copy</button></div>
+        </div>
+        <p class="geo-mini">Art-direction palette only; actual color depends on concentration, turbidity, illumination, mineral phases and suspended sediment. Oxidation may occur at the surface first, or at oxygenated inflows.</p>
+      </section>
+      <section class="section geo-section" id="simulation" data-page-body>
+        <h2>Environmental and gameplay behavior</h2>
+        <ul>
+          <li><strong>Water balance:</strong> rainfall, drainage, evaporation, freezing and thawing affect pool level, mass and concentration.</li>
+          <li><strong>Redox response:</strong> track dissolved oxygen, Fe²⁺, Fe³⁺, pH, sulfate and mineral precipitation; update visual appearance gradually.</li>
+          <li><strong>Ecology:</strong> iron-rich, oxygen-poor pools provide a possible habitat for specialized native organisms. Oxygenation or chemical changes can alter which organisms survive; species-specific requirements remain a separate biological design.</li>
+          <li><strong>Industrial exposure:</strong> acidic mineral-rich liquid can contaminate equipment and accelerate corrosion, depending on material resistance; it is not a potable water source without treatment.</li>
+          <li><strong>Aerolith loading:</strong> retained liquid and deposited solids contribute to payload mass and may affect structural stability. Drainage and containment are operational considerations.</li>
+        </ul>
+      </section>
+      <section class="section geo-section" id="references" data-page-body>
+        <h2>Scientific basis</h2>
+        <div class="geo-sources">
+          <article class="geo-source"><a href="https://pubs.usgs.gov/circ/1994/1097/report.pdf" target="_blank" rel="noopener noreferrer">USGS — Geology and surface-water contamination</a><p>Iron-rich acidic waters can deposit orange, red and yellow ferric precipitates as oxygen exposure or pH changes. See the discussion of mine-drainage reactions and Figure 27.</p></article>
+          <article class="geo-source"><a href="https://www.usgs.gov/publications/ph-dependence-iron-photoreduction-a-rocky-mountain-stream-affected-acid-mine-drainage" target="_blank" rel="noopener noreferrer">USGS — pH dependence of iron photoreduction</a><p>Observed ferrous iron transport is influenced by oxidation, photoreduction, precipitation, dissolution and pH. These are terrestrial analogues; Onyx's atmospheric composition is fictional.</p></article>
+        </div>
+      </section>
+      <style>.brine-copy{display:block;width:100%;margin-top:8px;padding:6px 9px;font-family:var(--body-font);font-size:12px;font-weight:400}.brine-copy.is-copied{color:var(--green)}@media print{.brine-copy{display:none}.geo-swatch b{print-color-adjust:exact}}</style>
+      <script>
+      document.querySelectorAll('.brine-copy').forEach(button=>{
+        const hex=button.dataset.hex.toUpperCase(); let timer;
+        button.addEventListener('click',async()=>{
+          clearTimeout(timer);let copied=false;
+          try{await navigator.clipboard.writeText(hex);copied=true;}catch{
+            const field=document.createElement('textarea');field.value=hex;
+            field.style.cssText='position:fixed;left:0;top:0;opacity:0';
+            document.body.append(field);field.select();try{copied=document.execCommand('copy');}catch{}field.remove();button.focus();
+          }
+          button.textContent=hex+(copied?' · Copied':' · Failed');button.classList.toggle('is-copied',copied);
+          timer=setTimeout(()=>{button.textContent=hex+' · Copy';button.classList.remove('is-copied');},1700);
+        });
+      });
+      </script>
+    </main>
+  </div>
+  <script src="../assets/ui.js?v=2" data-onyx-ui defer></script>
+  <script src="../assets/settings.js?v=1" data-onyx-settings defer></script>
+  <script src="../assets/navigation.js?v=pages-1"></script>
+  <script src="../assets/scroll.js"></script>
+</body>
+</html>
