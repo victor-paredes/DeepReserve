@@ -52,7 +52,7 @@
 <details class="chapter" data-chapter="1">
   <summary><a class="actbtn" data-link="pages/chapter-1.html" href="pages/chapter-1.html"><span>A Foothold on Onyx<br><small>Winter · 01–10</small></span></a></summary>
   <div class="missionlist">
-    <a class="navbtn" data-link="pages/mission-01.html" href="pages/mission-01.html"><span class="num">01</span><span class="role-dot" style="background:#ce7866"></span>The Last Rotation</a>
+    <a class="navbtn" data-link="pages/mission-01.html" href="pages/mission-01.html"><span class="num">01</span><span class="role-dot" style="background:#7ab9c4"></span>First Light</a>
     <a class="navbtn" data-link="pages/mission-02.html" href="pages/mission-02.html"><span class="num">02</span><span class="role-dot" style="background:#ce7866"></span>Whiteout</a>
     <a class="navbtn" data-link="pages/mission-03.html" href="pages/mission-03.html"><span class="num">03</span><span class="role-dot" style="background:#ce7866"></span>Something in the Snow</a>
     <a class="navbtn" data-link="pages/mission-04.html" href="pages/mission-04.html"><span class="num">04</span><span class="role-dot" style="background:#7ab9c4"></span>A Breath of Onyx</a>
