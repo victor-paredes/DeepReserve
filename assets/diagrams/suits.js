@@ -10,7 +10,7 @@ const layers=[
  ["Restraining textile","#79849e","High-tenacity woven reinforcement supports joints and limits deformation of the gas barrier."],
  ["Chemical barrier laminate","#e2c79c","Proposed nonporous PFA/FEP-family film bonded to a flexible support. Validated seams, gloves and seals complete the barrier."],
  ["Weather and abrasion cover","#e9e9de","PTFE-rich or fluoropolymer-faced reinforced textile; sacrificial protection for the underlying membrane."],
- ["Vanguard protective modules","#aab6b9","Removable rounded composite plates and resilient padding for environmental, industrial, rescue and security hazards. No validated ballistic rating."]
+ ["Vanguard protective modules","#aab6b9","Removable rounded armor-grade Peryn™ composite plates and resilient padding for environmental, industrial, rescue and security hazards. No validated ballistic rating."]
 ];
 const info={
  helmet:["Helmet and neck seal","Broad optical shield, replaceable scratch cover, anti-fog airflow, microphones and sealed neck interface."],
@@ -20,7 +20,7 @@ const info={
  gloves:["Sealed gloves","Replaceable abrasion cover and gas/chemical barrier. Science prioritizes dexterity; Vanguard adds protection and grip."],
  boots:["Field boots","Sealed interfaces, insulation, replaceable traction and toe protection."],
  tools:["External modules","Sampling tubes and instruments for science; radio, rescue equipment and emergency reserve for Vanguard. External to the gas envelope."],
- armor:["Vanguard protective modules","Replaceable rounded shoulder, limb, shin and chest covers backed by resilient padding; no claim of invulnerability."],
+ armor:["Vanguard protective modules","Replaceable rounded Peryn™ shoulder, limb, shin and chest covers backed by resilient padding; no claim of invulnerability."],
  joints:["Flexible joints and seals","Segmented joint covers maintain motion. Interfaces are inspected separately for cyclic wear and leaks."]
 };
 function mesh(g,geo,m,p,s,region){const o=new T.Mesh(geo,m);o.position.set(...p);if(s)o.scale.set(...s);o.userData.region=region;g.add(o);return o;}
