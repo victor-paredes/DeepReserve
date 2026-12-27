@@ -68,12 +68,41 @@
         </div>
         <p class="geo-mini">Art-direction palette only; actual color depends on concentration, turbidity, illumination, mineral phases and suspended sediment. Oxidation may occur at the surface first, or at oxygenated inflows.</p>
       </section>
+      <section class="section geo-section" id="brine-ecology" data-page-body>
+        <h2 id="native-ecology">Native ecology and energy sources</h2>
+        <p>Green ferrous brine is Onyx's native reduced pool state. It can sustain a chemically powered food web, even where sunlight is limited. In this proposed ecosystem, microorganisms use chemical reactions to conserve energy and build organic matter, supporting grazers, predators and symbiotic hosts such as the <a href="fauna-brine-leech.html">Brine Leech</a>.</p>
+        <div class="geo-table-wrap"><table class="geo-table"><thead><tr><th scope="col">Environmental constituent</th><th scope="col">Potential biological function</th></tr></thead><tbody>
+          <tr><td>Ferrous iron (Fe²⁺)</td><td>Electron donor for iron-oxidizing microorganisms when suitable electron acceptors or light-driven pathways are available.</td></tr>
+          <tr><td>Sulfates (SO₄²⁻)</td><td>Potential electron acceptor for sulfate-respiring microbes, alongside an appropriate electron donor.</td></tr>
+          <tr><td>Dissolved CO₂</td><td>Carbon source for autotrophic microorganisms producing organic biomass.</td></tr>
+          <tr><td>Dissolved minerals</td><td>Nutrients and materials for specialized biological structures, within tolerable concentrations.</td></tr>
+          <tr><td>Low oxygen</td><td>Maintains reducing conditions and limits oxidative stress for oxygen-sensitive organisms.</td></tr>
+        </tbody></table></div>
+        <p>Ferrous iron is not an unlimited energy supply. Biological oxidation requires an electron acceptor such as nitrate if available, or a light-driven pathway. Reactants must be replenished by precipitation, mineral dissolution, chemical cycling or other processes. The microbial pathways and their inputs are design hypotheses to be evaluated; nitrate abundance has not been established as part of Onyx's canonical pool composition.</p>
+        <div class="brine-comparison brine-stages">
+          <article><strong>Primary producers</strong><p>Free-living microbial films and symbiotic microorganisms generate organic biomass from chemical energy and carbon sources.</p></article>
+          <article><strong>Consumers</strong><p>Smaller organisms graze on microbial films or absorb organic compounds, transferring energy into the larger food web.</p></article>
+          <article><strong>Predators</strong><p>Animals such as the Brine Leech consume prey and may supplement nutrition through internal microbial partners.</p></article>
+        </div>
+        <p>Earth's iron-oxidizing microorganisms and the chemosynthetic symbionts of deep-sea mussels and tube worms demonstrate related metabolic and nutritional strategies. These terrestrial animals typically still require oxygen; a fully anaerobic macroscopic Onyx organism is a speculative adaptation, not an established Earth analogue.</p>
+      </section>
+      <section class="section geo-section" id="terraforming-ecology" data-page-body>
+        <h2 id="oxygen-impact">Oxygen as an ecological stressor</h2>
+        <p>Human terraforming can make local conditions more suitable for humans while degrading habitats that evolved in native reducing brine. Oxygen may directly stress anaerobic organisms, alter the chemistry their food webs depend on, and create iron precipitates capable of fouling feeding or exchange structures.</p>
+        <div class="brine-comparison brine-stages">
+          <article><strong><span class="brine-dot" style="background:#526653"></span>Native · green</strong><p>Reduced iron and established microbial communities support native food webs and reproduction.</p></article>
+          <article><strong><span class="brine-dot" style="background:#84613E"></span>Transition · ochre</strong><p>Mixed redox conditions form. Sensitive populations may decline or retreat to sheltered areas; mineral buildup can impede gills and feeding structures.</p></article>
+          <article><strong><span class="brine-dot" style="background:#A04732"></span>Oxidized · rust</strong><p>Where oxygen exposure exceeds tolerance and reduced substrates become scarce, sensitive species may lose habitat, fail to reproduce or die. Other organisms can occupy emerging niches.</p></article>
+        </div>
+        <p class="geo-call"><strong>Terraforming principle:</strong> oxygen can act as a pollutant for oxygen-sensitive native fauna even while improving human habitability. This is not universally true of native life: some iron-oxidizing microbes may benefit from small oxygen inputs, and resistant organisms may expand as the food web changes.</p>
+        <p>Migration and local survival depend on the presence of suitable anoxic refuges and viable connections between pools. Avoid using color alone to infer habitat quality; monitor dissolved oxygen, redox state, pH, reactant supply, salinity, microbial productivity and species-specific tolerance. Ecological recovery or replacement may lag behind chemical changes.</p>
+      </section>
       <section class="section geo-section" id="simulation" data-page-body>
         <h2>Environmental and gameplay behavior</h2>
         <ul>
           <li><strong>Water balance:</strong> rainfall, drainage, evaporation, freezing and thawing affect pool level, mass and concentration.</li>
           <li><strong>Redox response:</strong> track dissolved oxygen, Fe²⁺, Fe³⁺, pH, sulfate and mineral precipitation; update visual appearance gradually.</li>
-          <li><strong>Ecology:</strong> iron-rich, oxygen-poor pools provide a possible habitat for specialized native organisms. Oxygenation or chemical changes can alter which organisms survive; species-specific requirements remain a separate biological design.</li>
+          <li><strong>Ecology:</strong> model oxygen-sensitive and oxygen-tolerant species independently; track microbial productivity, prey availability, refuge habitat, exposure duration, reproduction and delayed population shifts. Human habitability and native habitat quality are separate variables.</li>
           <li><strong>Industrial exposure:</strong> acidic mineral-rich liquid can contaminate equipment and accelerate corrosion, depending on material resistance; it is not a potable water source without treatment.</li>
           <li><strong>Aerolith loading:</strong> retained liquid and deposited solids contribute to payload mass and may affect structural stability. Drainage and containment are operational considerations.</li>
         </ul>
@@ -83,6 +112,8 @@
         <div class="geo-sources">
           <article class="geo-source"><a href="https://pubs.usgs.gov/circ/1994/1097/report.pdf" target="_blank" rel="noopener noreferrer">USGS — Geology and surface-water contamination</a><p>Iron-rich acidic waters can deposit orange, red and yellow ferric precipitates as oxygen exposure or pH changes. See the discussion of mine-drainage reactions and Figure 27.</p></article>
           <article class="geo-source"><a href="https://www.usgs.gov/publications/ph-dependence-iron-photoreduction-a-rocky-mountain-stream-affected-acid-mine-drainage" target="_blank" rel="noopener noreferrer">USGS — pH dependence of iron photoreduction</a><p>Observed ferrous iron transport is influenced by oxidation, photoreduction, precipitation, dissolution and pH. These are terrestrial analogues; Onyx's atmospheric composition is fictional.</p></article>
+          <article class="geo-source"><a href="https://www.nature.com/articles/nrmicro3347" target="_blank" rel="noopener noreferrer">Nature Reviews Microbiology — Microbial iron cycling</a><p>Reviews the coupling of ferrous iron oxidation to oxygen, nitrate and light-driven microbial pathways.</p></article>
+          <article class="geo-source"><a href="https://oceanexplorer.noaa.gov/explainers/marine-life/" target="_blank" rel="noopener noreferrer">NOAA Ocean Exploration — Chemosynthetic marine life</a><p>Explains chemosynthetic microbial communities and nutritional symbiosis in deep-sea animals.</p></article>
         </div>
       </section>
       <style>.brine-illustration{margin:20px 0 12px}.brine-illustration img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:8px}.brine-illustration figcaption{font-size:.9em;opacity:.8;line-height:1.5;margin-top:8px}.brine-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 24px}.brine-comparison article{padding:14px;border:1px solid rgba(160,165,170,.2);border-radius:8px;background:rgba(128,128,128,.045)}.brine-comparison p{margin:8px 0 0}.brine-stages{grid-template-columns:repeat(3,minmax(0,1fr))}.brine-dot{display:inline-block;width:12px;height:12px;margin-right:8px;border-radius:50%;vertical-align:baseline}.brine-equation{font-size:1.5em;line-height:1.7;margin:6px 0}.brine-reaction p{margin:0}@media(max-width:680px){.brine-comparison,.brine-stages{grid-template-columns:1fr}}.brine-copy{display:block;width:100%;margin-top:8px;padding:6px 9px;font-family:var(--body-font);font-size:12px;font-weight:400}.brine-copy.is-copied{color:var(--green)}@media print{.brine-copy{display:none}.geo-swatch b{print-color-adjust:exact}}</style>
