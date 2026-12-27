@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Scientific basis and references — Deep Reserve</title>
+  <link rel="stylesheet" href="../assets/site.css?v=fauna-1">
+  <style>
+    /* Onyx planetary science: interactive molecules and clickable swatches. */
+    .chemistry-table{min-width:860px;table-layout:fixed}
+    .chemistry-table th:nth-child(1){width:19%}
+    .chemistry-table th:nth-child(2){width:20%}
+    .chemistry-table th:nth-child(3){width:25%}
+    .chemistry-table td{vertical-align:middle}
+    .chemical-name a{display:inline-block;line-height:1.4}
+    .chemical-formula{display:block;margin-top:5px;color:var(--muted);font-size:1.02rem}
+    .molecule-cell{min-width:140px;text-align:center!important;padding:8px!important}
+    .molecule{margin:0;max-width:210px}
+    .molecule canvas{width:100%;height:auto;display:block;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 50%,#20375366,#0a1625);border:1px solid #365579}
+    .molecule canvas:active{cursor:grabbing}
+    .molecule canvas:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+    .molecule figcaption{font-size:11px;color:var(--muted);line-height:1.3;padding:5px 0 2px}
+    .molecule-instructions{margin-bottom:8px}
+    .molecule-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px;color:var(--muted);font-size:12px}
+    .molecule-legend span{display:inline-flex;align-items:center;gap:7px}
+    .molecule-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #8ca3ba}
+    .geo-swatch .swatch-copy{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;font-family:var(--body-font);font-weight:400;font-size:12px;padding:6px 9px;margin-top:7px;white-space:nowrap}
+    .geo-swatch .swatch-copy.is-copied{color:var(--green);background:var(--selected)}
+    .swatch-copy em{font-style:normal;color:var(--muted);font-size:10px}
+    @media print{.molecule canvas{print-color-adjust:exact}.chemistry-table{min-width:0}.geo-swatch .swatch-copy{background:none;color:#222;box-shadow:none}.swatch-copy em{display:none}}
+  </style>
+  <link rel="stylesheet" href="../assets/chemistry/viewer.css?v=4">
+  <link rel="stylesheet" href="../assets/diagrams/diagram.css?v=gravity-1">
+</head>
+<body data-page="pages/onyx-sources.html" data-chapter="">
+  <header>
+    <div class="brand">DEEP RESERVE<small>GAME OVERVIEW · ONYX CAMPAIGN</small></div>
+    <button type="button" id="mobileNav" aria-controls="side" aria-expanded="true">Navigation</button>
+    <div class="toolbar">
+      <button type="button" id="print">Print</button>
+    </div>
+  </header>
+  <div id="layout">
+    <aside id="side" aria-label="Site navigation"></aside>
+    <main class="content" id="main" tabindex="-1">
+      <div class="crumb"><a href="onyx.html" data-page-parent>Deep Reserve / Onyx geography &amp; science</a></div>
+      <h1 class="geo-title">Scientific basis and references</h1>
+      <section class="section geo-section" id="sources" data-page-body="">
+        
+        <p>These links support the component physics and chemistry, not the existence of Onyx or its airborne organisms. Aerolith formation, mineral accumulation at scale and the full atmospheric climate remain fictional design hypotheses.</p>
+        <div class="geo-sources">
+          <article class="geo-source"><a href="https://ntrs.nasa.gov/citations/20205008515" target="_blank" rel="noopener noreferrer">NASA — Settling Venus: A City in the Clouds? ↗</a><p>Real aerostat settlements at roughly <span data-onyx-unit="altitude" data-value="50" data-digits="1">50 km</span> in Venus’s atmosphere; habitable pressure/temperature band and non-breathable surroundings.</p></article>
+          <article class="geo-source"><a href="https://ntrs.nasa.gov/citations/20205008515/downloads/Venus_cities-AIAA-ASCEND-smaller.pdf" target="_blank" rel="noopener noreferrer">NASA — Venus city lifting-gas presentation ↗</a><p>Air is lighter than CO₂ at identical temperature and pressure. Hydrogen leaks and requires replenishment.</p></article>
+          <article class="geo-source"><a href="https://ntrs.nasa.gov/api/citations/20240004989/downloads/50th%20Anniversary%20Ed%20Scientific%20Ballooning%20Handbook.pdf" target="_blank" rel="noopener noreferrer">NASA — Scientific Ballooning Handbook / buoyancy ↗</a><p>Archimedes’ principle, net displaced-gas lift and equilibrium.</p></article>
+          <article class="geo-source"><a href="https://cdhc.noaa.gov/coral-biology/coral-skeleton/" target="_blank" rel="noopener noreferrer">NOAA — Coral skeleton ↗</a><p>Real colonial biomineralization and interconnected porous skeleton; not a flying island.</p></article>
+          <article class="geo-source"><a href="https://science.nasa.gov/missions/hubble/puffy-planets-lose-atmospheres-become-super-earths/" target="_blank" rel="noopener noreferrer">NASA — Puffy planets lose atmospheres ↗</a><p>Stellar radiation can erode mini-Neptune envelopes over geological time.</p></article>
+          <article class="geo-source"><a href="https://www.nasa.gov/general/the-titan-haze-simulation-experiment-on-cosmic/" target="_blank" rel="noopener noreferrer">NASA — Titan haze simulation ↗</a><p>UV and energetic chemistry creates organic aerosol from N₂ and methane; Titan’s actual haze is orange.</p></article>
+          <article class="geo-source"><a href="https://pubmed.ncbi.nlm.nih.gov/12570266/" target="_blank" rel="noopener noreferrer">Applied Optics — Modeling twilight’s purple light ↗</a><p>Red and blue components of atmospheric scattered light; purple daytime haze on Onyx remains a proposed extrapolation.</p></article>
+          <article class="geo-source"><a href="https://science.nasa.gov/sun/auroras/" target="_blank" rel="noopener noreferrer">NASA — Auroras ↗</a><p>Nitrogen emissions can be blue and pink; trace atomic oxygen can emit green or red at altitude.</p></article>
+          <article class="geo-source"><a href="https://www.usgs.gov/programs/VHP/volcanic-gases-can-be-harmful-health-vegetation-and-infrastructure" target="_blank" rel="noopener noreferrer">USGS — Volcanic gases ↗</a><p>Sulfur dioxide, hydrogen sulfide, acidic aerosols and their hazards.</p></article>
+          <article class="geo-source"><a href="https://www.usgs.gov/publications/hydrothermal-ore-forming-processes-light-studies-rock-buffered-systems-ii-some-general" target="_blank" rel="noopener noreferrer">USGS — Hydrothermal ore-forming processes ↗</a><p>Pressure, temperature, pH, and chemical changes transport and fix metals into mineral deposits.</p></article>
+          <article class="geo-source"><a href="https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2018.00011/full" target="_blank" rel="noopener noreferrer">Kawah Ijen hydrothermal brine study ↗</a><p>Real warm, extremely acidic, mineral-rich crater lake; analogous local fluids, not evidence of a global Onyx ocean.</p></article>
+          <article class="geo-source"><a href="https://www.mdpi.com/2227-9717/9/2/214" target="_blank" rel="noopener noreferrer">Vanadium chemistry review ↗</a><p>V(II), V(III), V(IV) and V(V) aqueous species can have characteristic violet, green, blue and yellow colors.</p></article>
+          <article class="geo-source"><a href="https://www.nasa.gov/centers-and-facilities/johnson/spacewalk-spacesuit-basics/" target="_blank" rel="noopener noreferrer">NASA — Spacewalk spacesuit basics ↗</a><p>Existing cooling, seals, oxygen and portable life support as design inspiration.</p></article>
+          <article class="geo-source"><a href="https://oceanservice.noaa.gov/facts/biolum.html" target="_blank" rel="noopener noreferrer">NOAA — Bioluminescence ↗</a><p>Light-producing organisms use chemical reactions for communication, feeding and defense.</p></article>
+          <article class="geo-source"><a href="https://pubmed.ncbi.nlm.nih.gov/25802150/" target="_blank" rel="noopener noreferrer">Current Biology — Circadian control sheds light on fungal bioluminescence ↗</a><p>Experiments show that luminous fungi attract insects that may contribute to spore dispersal.</p></article>
+          <article class="geo-source"><a href="https://www.annualreviews.org/content/journals/10.1146/annurev.cellbio.14.1.197" target="_blank" rel="noopener noreferrer">Annual Review of Cell and Developmental Biology — Bioluminescence ↗</a><p>Independent evolution of luminous systems; known terrestrial reactions require molecular oxygen.</p></article>
+          <article class="geo-source"><a href="https://chemistry-europe.onlinelibrary.wiley.com/doi/full/10.1002/cbic.202400106" target="_blank" rel="noopener noreferrer">ChemBioChem — The Vibrant Glow of Nature and its Chemical Mechanisms ↗</a><p>Reviews bioluminescent chemistry, including the proposed oxygen-detoxification evolutionary hypothesis.</p></article>
+          <article class="geo-source"><a href="https://cameo.mfa.org/wiki/Fluorescent_minerals" target="_blank" rel="noopener noreferrer">Museum of Fine Arts, Boston — Fluorescent minerals ↗</a><p>Mineral fluorescence, phosphorescence and triboluminescence.</p></article>
+          <article class="geo-source"><a href="https://glossary.ametsoc.org/wiki/st-elmo-s-fire/" target="_blank" rel="noopener noreferrer">American Meteorological Society — St. Elmo’s fire ↗</a><p>Corona discharges in strong atmospheric electric fields.</p></article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/ui.js?v=2" data-onyx-ui defer></script>
+  <script src="../assets/settings.js?v=1" data-onyx-settings defer></script>
+  <script src="../assets/navigation.js?v=pages-1"></script>
+  <script src="../assets/scroll.js"></script>
+  <script src="../assets/chemistry/viewer.js?v=5" defer></script>
+  <script src="../assets/diagrams/engine.js?v=4" defer></script>
+  <script>
+  (() => {
+    "use strict";
+    // All swatches on this page get a real copy button, including the luminous palette.
+    for(const swatch of document.querySelectorAll(".geo-swatch")){
+      const chip=swatch.querySelector("b[style]");
+      const match=chip?.getAttribute("style")?.match(/#([0-9a-f]{6})\b/i);
+      if(!match)continue;
+      const hex=match[0].toUpperCase();
+      const info=swatch.querySelector(".geo-mini");
+      if(info && /^#[0-9a-f]{6}$/i.test(info.textContent.trim()))info.remove();
+      const button=document.createElement("button");
+      button.type="button";button.className="swatch-copy";
+      button.setAttribute("aria-label","Copy "+hex+" to clipboard");
+      const value=document.createElement("span");value.textContent=hex;
+      const status=document.createElement("em");status.textContent="Copy";
+      status.setAttribute("aria-live","polite");
+      button.append(value,status);swatch.appendChild(button);
+      let timer;
+      button.addEventListener("click",async()=>{
+        clearTimeout(timer);
+        try {
+          if(!navigator.clipboard?.writeText)throw new Error("Clipboard API unavailable");
+          await navigator.clipboard.writeText(hex);
+          status.textContent="Copied";button.classList.add("is-copied");
+        } catch {
+          const field=document.createElement("textarea");field.value=hex;
+          field.style.cssText="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0";
+          document.body.appendChild(field);field.select();
+          let copied=false;try{copied=document.execCommand("copy");}catch{}
+          field.remove();button.focus();
+          status.textContent=copied?"Copied":"Failed";
+          button.classList.toggle("is-copied",copied);
+        }
+        timer=setTimeout(()=>{status.textContent="Copy";button.classList.remove("is-copied");},1700);
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
+
+
+

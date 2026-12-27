@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Deep Reserve's aerospace polymer composites, robotic construction, wired power, expeditionary vehicles, maintenance and technology development on Onyx.">
+  <title>Mobile settlements and expedition mechanics — Deep Reserve</title>
+  <link rel="stylesheet" href="../assets/site.css?v=fauna-1">
+  <link rel="stylesheet" href="../assets/diagrams/cutaway.css?v=1">
+  <link rel="stylesheet" href="../assets/diagrams/suits.css?v=1">
+  <script src="../assets/ui.js?v=2" data-onyx-ui defer></script>
+  <script src="../assets/settings.js?v=1" data-onyx-settings defer></script>
+  <style>
+    .technology-page .tech-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:center;margin-bottom:22px}
+    .technology-page .tech-hero h1{font-size:clamp(34px,4.6vw,61px)}
+    .technology-page .tech-hero figure,.technology-page .tech-feature figure,.technology-page .tech-pair figure{margin:0;min-width:0}
+    .technology-page .tech-image{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:7px;background:#303741}
+    .technology-page .tech-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:24px}
+    .technology-page .tech-feature.reverse figure{order:2}
+    .technology-page .tech-pair,.technology-page .tech-grid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .technology-page .tech-grid article{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+    .technology-page .tech-grid article p:last-child{margin:0}
+    .technology-page .tech-note{border-left:3px solid var(--green);padding:13px 16px;margin:18px 0 0;background:#84947715}
+    .technology-page .tech-note p{margin:0}
+    .technology-page .tech-table{border-collapse:collapse;width:100%;min-width:620px;text-align:left}
+    .technology-page .tech-table th,.technology-page .tech-table td{border-bottom:1px solid var(--line);padding:11px 12px;vertical-align:top}
+    .technology-page .tech-table th{font-weight:650;color:var(--green)}
+    .technology-page .tech-table td:first-child{font-weight:600}
+    .technology-page .tech-table tr:last-child td{border-bottom:0}
+    .technology-page .tech-process{list-style:none!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0!important;margin:17px 0!important}
+    .technology-page .tech-process li{padding:13px!important;border-top:2px solid var(--green);background:#8494770e;border-radius:0 0 5px 5px}
+    .technology-page .tech-process strong{display:block;color:var(--green);margin-bottom:6px}
+    .technology-page .tech-material-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+    .technology-page .tech-layers{list-style:none!important;padding:0!important;margin:0!important;border:1px solid var(--line);overflow:hidden;border-radius:6px}
+    .technology-page .tech-layers li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px!important;background:#8494770d;border-bottom:1px solid var(--line)}
+    .technology-page .tech-layers li:last-child{border:0}
+    .technology-page .tech-layers i{display:block;height:42px;width:54px;border-radius:5px;border:1px solid #778088}
+    .technology-page .tech-layers strong{display:block;color:var(--green)}
+    .technology-page .tech-layers span{color:var(--muted);font-size:13px}
+    .technology-page .tech-sub{margin-top:23px}
+    .technology-page .tech-references p{font-size:13px}
+    .technology-page .tech-references a{overflow-wrap:anywhere}
+    @media(max-width:1000px){.technology-page .tech-process{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){.technology-page .tech-hero,.technology-page .tech-feature,.technology-page .tech-material-layout{grid-template-columns:minmax(0,1fr)}.technology-page .tech-feature.reverse figure{order:0}}
+    @media(max-width:530px){.technology-page .tech-pair,.technology-page .tech-grid,.technology-page .tech-process{grid-template-columns:minmax(0,1fr)}.technology-page .tech-layers li{grid-template-columns:42px minmax(0,1fr)}.technology-page .tech-layers i{width:42px}}
+    @media print{.technology-page .tech-image,.technology-page .tech-layers i{print-color-adjust:exact}.technology-page .tech-table{min-width:0}.technology-page .tech-hero,.technology-page .tech-feature,.technology-page .tech-material-layout{display:block}.technology-page .tech-image{max-width:60%;margin:auto}.technology-page .tech-note{background:none}.technology-page figure{break-inside:avoid}}
+  </style>
+</head>
+<body data-page="pages/technology-mobility.html" data-chapter="">
+  <header>
+    <div class="brand">DEEP RESERVE<small>GAME OVERVIEW · ONYX CAMPAIGN</small></div>
+    <button type="button" id="mobileNav" aria-controls="side" aria-expanded="true">Navigation</button>
+    <div class="toolbar"><button type="button" id="print">Print</button></div>
+  </header>
+  <div id="layout">
+    <aside id="side" aria-label="Site navigation"></aside>
+    <main class="content technology-page" id="main" tabindex="-1">
+      <div class="crumb"><a href="technology.html" data-page-parent>Deep Reserve / Technology</a></div>
+      <h1 class="geo-title">Mobile settlements and expedition mechanics</h1>
+      <section class="section game-block" id="mobility" data-page-body="">
+        
+        <div class="tech-feature">
+          <figure>
+            <img class="tech-image" src="../media/technology/dock.webp" alt="Close-up of the Mobile HQ's telescopic legs and staircase with a white retractable service dock attached to its separate utility socket." width="1100" height="800" loading="lazy">
+            <figcaption class="game-caption">Mobile HQ utility coupler, access stairs and articulated landing gear · development model.</figcaption>
+          </figure>
+          <div>
+            <p>The Mobile HQ is a self-contained expedition structure with segmented gas chambers, internal facilities and powered propulsion. Buoyancy assistance reduces the required lift force; pressure, atmospheric density, payload, damage and reserve energy determine whether relocation is safe. Full flight feasibility in Onyx's fictional atmosphere is a design target, not a validated aerospace calculation.</p>
+            <p>Fixed hinges, telescoping pistons, pivoting footpads and a folding staircase allow the HQ to settle onto prepared ground, retract its external access equipment and leave. A separate Citadel ring provides stationary protection and services. The dock extends a physical coupler only after landing and alignment, and retracts before liftoff; the two structures remain independent.</p>
+          </div>
+        </div>
+        <div class="tech-pair tech-sub">
+          <figure><img class="tech-image" src="../media/technology/landing-gear.webp" alt="Deployed Mobile HQ landing gear with white cylindrical sleeve, metal sliding piston and articulated footpad." width="1100" height="800" loading="lazy"><figcaption class="game-caption">Telescopic landing gear in the deployed configuration.</figcaption></figure>
+          <figure><img class="tech-image" src="../media/technology/folded-stairs.webp" alt="Two hinged stairs folded against the closed Mobile HQ airlock." width="1100" height="800" loading="lazy"><figcaption class="game-caption">Stowed articulated staircase; no shrinking or hiding of the mesh.</figcaption></figure>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/navigation.js?v=pages-1"></script>
+  <script src="../assets/scroll.js"></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+</body>
+</html>
+
+

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The luminous biosphere — why light matters on Onyx — Deep Reserve</title>
+  <link rel="stylesheet" href="../assets/site.css?v=fauna-1">
+  <style>
+    /* Onyx planetary science: interactive molecules and clickable swatches. */
+    .chemistry-table{min-width:860px;table-layout:fixed}
+    .chemistry-table th:nth-child(1){width:19%}
+    .chemistry-table th:nth-child(2){width:20%}
+    .chemistry-table th:nth-child(3){width:25%}
+    .chemistry-table td{vertical-align:middle}
+    .chemical-name a{display:inline-block;line-height:1.4}
+    .chemical-formula{display:block;margin-top:5px;color:var(--muted);font-size:1.02rem}
+    .molecule-cell{min-width:140px;text-align:center!important;padding:8px!important}
+    .molecule{margin:0;max-width:210px}
+    .molecule canvas{width:100%;height:auto;display:block;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 50%,#20375366,#0a1625);border:1px solid #365579}
+    .molecule canvas:active{cursor:grabbing}
+    .molecule canvas:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+    .molecule figcaption{font-size:11px;color:var(--muted);line-height:1.3;padding:5px 0 2px}
+    .molecule-instructions{margin-bottom:8px}
+    .molecule-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px;color:var(--muted);font-size:12px}
+    .molecule-legend span{display:inline-flex;align-items:center;gap:7px}
+    .molecule-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #8ca3ba}
+    .geo-swatch .swatch-copy{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;font-family:var(--body-font);font-weight:400;font-size:12px;padding:6px 9px;margin-top:7px;white-space:nowrap}
+    .geo-swatch .swatch-copy.is-copied{color:var(--green);background:var(--selected)}
+    .swatch-copy em{font-style:normal;color:var(--muted);font-size:10px}
+    @media print{.molecule canvas{print-color-adjust:exact}.chemistry-table{min-width:0}.geo-swatch .swatch-copy{background:none;color:#222;box-shadow:none}.swatch-copy em{display:none}}
+  </style>
+  <link rel="stylesheet" href="../assets/chemistry/viewer.css?v=4">
+  <link rel="stylesheet" href="../assets/diagrams/diagram.css?v=gravity-1">
+</head>
+<body data-page="pages/onyx-luminescence.html" data-chapter="">
+  <header>
+    <div class="brand">DEEP RESERVE<small>GAME OVERVIEW · ONYX CAMPAIGN</small></div>
+    <button type="button" id="mobileNav" aria-controls="side" aria-expanded="true">Navigation</button>
+    <div class="toolbar">
+      <button type="button" id="print">Print</button>
+    </div>
+  </header>
+  <div id="layout">
+    <aside id="side" aria-label="Site navigation"></aside>
+    <main class="content" id="main" tabindex="-1">
+      <div class="crumb"><a href="onyx.html" data-page-parent>Deep Reserve / Onyx geography &amp; science</a></div>
+      <h1 class="geo-title">The luminous biosphere — why light matters on Onyx</h1>
+      <section class="section geo-section" id="luminescence" data-page-body="">
+        
+        <p class="lead">Natural luminescence is a defining characteristic of Onyx, not merely a visual effect. The planet’s dense aerosol-rich atmosphere, limited sunlight in the Veil, dispersed nutrients and chemically active environment favor organisms that use light to communicate, feed, reproduce and interact with one another.</p>
+        <p>On Earth, many deep-ocean species independently evolved light-producing adaptations in a fluid environment where ordinary vision is limited. Onyx’s atmospheric archipelago presents analogous evolutionary pressures: organisms drift through three-dimensional air currents, compete for suspended nutrients and colonize isolated floating habitats. Light can be useful over local distances in dim conditions, although dense aerosols also scatter and absorb signals, limiting their range. Luminescent life is expected to be more prevalent in shaded habitats and darker atmospheric bands, rather than uniformly distributed across the planet.</p>
+        <h3 id="nav-natural-sources-of-light">Natural sources of light</h3>
+        <div class="geo-table-wrap">
+          <table class="geo-table">
+            <thead><tr><th scope="col">Mechanism</th><th scope="col">Scientific basis</th><th scope="col">Expression on Onyx</th></tr></thead>
+            <tbody>
+              <tr><td>Bioluminescence</td><td>Chemical reactions within living organisms release energy as light.</td><td>Intermittent signals, amber photocytes, luminous feeding structures and colonial coordination.</td></tr>
+              <tr><td>Fluorescence</td><td>Materials absorb radiation and promptly re-emit light at different wavelengths.</td><td>Organic tissues, mineral inclusions and suspended particles respond to sunlight, ultraviolet radiation or survey lamps.</td></tr>
+              <tr><td>Phosphorescence</td><td>Previously absorbed energy is released gradually after excitation ends.</td><td>Some mineral deposits and biomineralized surfaces retain a diminishing glow after sunset or exposure to survey lights.</td></tr>
+              <tr><td>Triboluminescence</td><td>Mechanical processes such as fracture or friction can produce transient light.</td><td>Rare flashes from suitable crystals during mining, erosion or structural damage.</td></tr>
+              <tr><td>Electrical luminescence</td><td>Electrical excitation of gases produces light; examples include auroras and corona discharge.</td><td>High-altitude auroral curtains and localized blue-violet discharges near exposed formations during electrically active weather.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 id="nav-evolutionary-importance">Evolutionary importance</h3>
+        <div class="geo-grid">
+          <article class="geo-card"><h3 id="nav-communication-and-coordination">Communication and coordination</h3><p>Light signals can convey presence, reproductive readiness or feeding activity. Pulses within connected tissues may accompany coordinated biological processes.</p></article>
+          <article class="geo-card"><h3 id="nav-feeding-and-competition">Feeding and competition</h3><p>Some organisms attract light-sensitive airborne prey or symbiotic species. Others signal their presence, allowing neighboring colonies to maintain separation and reduce competition for suspended nutrients.</p></article>
+          <article class="geo-card"><h3 id="nav-reproduction-and-dispersal">Reproduction and dispersal</h3><p>Light can attract mobile species that transport spores or other reproductive material between isolated aeroliths, complementing dispersal by wind.</p></article>
+          <article class="geo-card"><h3 id="nav-defense">Defense</h3><p>Sudden flashes may startle predators, distract them or signal an attack to nearby organisms. Producing light consumes energy and can also expose an organism to predators.</p></article>
+          <article class="geo-card"><h3 id="nav-chemical-regulation">Chemical regulation</h3><p>Luminescence may originally have been a byproduct of metabolic reactions involving reactive oxidants before becoming an adaptive signaling mechanism. This evolutionary origin remains a hypothesis.</p></article>
+          <article class="geo-card"><h3 id="nav-symbiosis">Symbiosis</h3><p>Colonial organisms can benefit from partnerships with luminous microbes, photosynthetic organisms or mobile species that provide nutrients, oxidants or reproductive services.</p></article>
+        </div>
+        <div class="geo-call"><strong>The oxygen constraint:</strong> Known terrestrial bioluminescent reactions require molecular oxygen. Onyx has very little ambient free oxygen, so native luminous species could concentrate trace oxygen or host photosynthetic symbionts that produce oxygen locally where adequate light and water are available. Alternative oxidant-based biochemistry remains a speculative research possibility, not an established mechanism. Organisms must obtain energy and reactants from their environment; glowing does not create energy or imply that the surrounding air is breathable.</div>
+        <h3 id="nav-applications-to-native-life">Applications to native life</h3>
+        <div class="geo-grid">
+          <article class="geo-card"><h3 id="nav-lumenveil">Lumenveil</h3><p>Small mushroom-like organisms with translucent pale-blue tissue and warm amber photocytes. Caps intercept aerosols and droplets, while light may attract spore-carrying aerial organisms. Their intensity and distribution can vary with local conditions, maturity and feeding. An Earth analogue is fungal bioluminescence associated with attraction of potential spore-dispersing insects.</p></article>
+          <article class="geo-card"><h3 id="nav-veil-drifters">Veil Drifters</h3><p>Three translucent gas pods and fine feeding filaments intercept airborne nutrients. Localized, irregular internal flashes accompany neural activity; these eyeless animals do not communicate visually. Individuals usually maintain feeding separation. <a href="fauna-veil-drifters.html#veil-drifters">Explore the anatomy and field observations.</a></p></article>
+          <article class="geo-card"><h3 id="nav-aerolith-lattice-and-independent-foliage">Aerolith lattice and independent foliage</h3><p>The lattice itself is nonliving geology. Mineral deposits can glow under excitation, and independent organisms may inhabit its surfaces. Visible changes do not establish biological activity within the lattice; instruments remain necessary to assess structural integrity and gas-cell health.</p></article>
+        </div>
+        <h3 id="nav-geological-and-atmospheric-importance">Geological and atmospheric importance</h3>
+        <p>Aeroliths accumulate mineral-bearing particles from the atmosphere, allowing localized deposits with fluorescent or phosphorescent impurities. These can offer useful clues during exploration, although luminescence alone does not establish mineral composition, value or radioactivity. Mechanical flashes may accompany particular mineral fractures. Corona discharges during storms and high-altitude auroras provide separate atmospheric sources of light, distinct from the violet haze itself.</p>
+        <h3 id="nav-terraforming-and-environmental-consequences">Terraforming and environmental consequences</h3>
+        <div class="geo-table-wrap">
+          <table class="geo-table">
+            <thead><tr><th scope="col">Environmental change</th><th scope="col">Possible response</th></tr></thead>
+            <tbody>
+              <tr><td>Oxygenation</td><td>Oxidant-limited organisms may glow more strongly; oxygen-sensitive species may decline or die. Responses are species-specific.</td></tr>
+              <tr><td>Atmospheric clearing</td><td>Changes signal visibility, ultraviolet exposure and ecological competition. Evolutionary changes occur over generations, not instantly.</td></tr>
+              <tr><td>Industrial pollution</td><td>Changes in chemistry may stimulate, suppress or disrupt light production and alter species distribution.</td></tr>
+              <tr><td>Nutrient currents and seasons</td><td>Feeding, reproduction, dormancy and recovery can change local luminous patterns.</td></tr>
+              <tr><td>Electrical storms and excavation</td><td>Temporary electrical or mineral flashes may reveal environmental activity.</td></tr>
+              <tr><td>Aerolith deterioration</td><td>Structural deterioration can damage the gas chambers; independent foliage and passive mineral luminescence may change separately.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Luminescent landscapes can become a visible expression of ecological change. A settlement that has improved its conditions for human habitation may witness the disappearance of formerly abundant native organisms, or the emergence of different luminous communities. Changing gas composition, density and temperature also changes Veil Drifter lift; terraforming may displace their preferred habitat. This offers research, environmental monitoring and conservation decisions without requiring constant tactical intervention. Biological interactions are proposed simulation options, not mandatory behavior for every decorative nature asset.</p>
+        <h3 id="nav-visual-identity">Visual identity</h3>
+        <p>Keep extensive dark terrain and shadowed atmospheric layers, punctuated by delicate internal light, small colonies, intermittent pulses and isolated mineral highlights. Avoid uniformly emissive surfaces and excessive bloom. Suggested color associations are artistic conventions, not universal chemical or biological codes; actual visibility depends on wavelengths, local illumination and atmospheric composition.</p>
+        <div class="geo-swatches">
+          <div class="geo-swatch"><b style="background:#F3BB76"></b>Warm amber<div class="geo-mini">Photocytes / fungal-like organisms</div></div>
+          <div class="geo-swatch"><b style="background:#87CDD9"></b>Pale cyan<div class="geo-mini">Aerial organisms / incidental glow</div></div>
+          <div class="geo-swatch"><b style="background:#a9bd9b"></b>Sage green<div class="geo-mini">Aurora / selected minerals</div></div>
+          <div class="geo-swatch"><b style="background:#9F87CF"></b>Muted violet<div class="geo-mini">Fluorescence / electrical activity</div></div>
+          <div class="geo-swatch"><b style="background:#D28375"></b>Muted red<div class="geo-mini">Selected defenses / minerals</div></div>
+        </div>
+        <p class="geo-mini">See <a href="onyx-sources.html#sources">scientific references</a> for the terrestrial analogues supporting these proposals. The specific organisms, chemistry and ecological responses of Onyx are fictional world design.</p>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/ui.js?v=2" data-onyx-ui defer></script>
+  <script src="../assets/settings.js?v=1" data-onyx-settings defer></script>
+  <script src="../assets/navigation.js?v=pages-1"></script>
+  <script src="../assets/scroll.js"></script>
+  <script src="../assets/chemistry/viewer.js?v=5" defer></script>
+  <script src="../assets/diagrams/engine.js?v=4" defer></script>
+  <script>
+  (() => {
+    "use strict";
+    // All swatches on this page get a real copy button, including the luminous palette.
+    for(const swatch of document.querySelectorAll(".geo-swatch")){
+      const chip=swatch.querySelector("b[style]");
+      const match=chip?.getAttribute("style")?.match(/#([0-9a-f]{6})\b/i);
+      if(!match)continue;
+      const hex=match[0].toUpperCase();
+      const info=swatch.querySelector(".geo-mini");
+      if(info && /^#[0-9a-f]{6}$/i.test(info.textContent.trim()))info.remove();
+      const button=document.createElement("button");
+      button.type="button";button.className="swatch-copy";
+      button.setAttribute("aria-label","Copy "+hex+" to clipboard");
+      const value=document.createElement("span");value.textContent=hex;
+      const status=document.createElement("em");status.textContent="Copy";
+      status.setAttribute("aria-live","polite");
+      button.append(value,status);swatch.appendChild(button);
+      let timer;
+      button.addEventListener("click",async()=>{
+        clearTimeout(timer);
+        try {
+          if(!navigator.clipboard?.writeText)throw new Error("Clipboard API unavailable");
+          await navigator.clipboard.writeText(hex);
+          status.textContent="Copied";button.classList.add("is-copied");
+        } catch {
+          const field=document.createElement("textarea");field.value=hex;
+          field.style.cssText="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0";
+          document.body.appendChild(field);field.select();
+          let copied=false;try{copied=document.execCommand("copy");}catch{}
+          field.remove();button.focus();
+          status.textContent=copied?"Copied":"Failed";
+          button.classList.toggle("is-copied",copied);
+        }
+        timer=setTimeout(()=>{status.textContent="Copy";button.classList.remove("is-copied");},1700);
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
+
+
+

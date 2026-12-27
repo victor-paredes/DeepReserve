@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aerolith anatomy and buoyancy — Deep Reserve</title>
+  <link rel="stylesheet" href="../assets/site.css?v=fauna-1">
+  <style>
+    /* Onyx planetary science: interactive molecules and clickable swatches. */
+    .chemistry-table{min-width:860px;table-layout:fixed}
+    .chemistry-table th:nth-child(1){width:19%}
+    .chemistry-table th:nth-child(2){width:20%}
+    .chemistry-table th:nth-child(3){width:25%}
+    .chemistry-table td{vertical-align:middle}
+    .chemical-name a{display:inline-block;line-height:1.4}
+    .chemical-formula{display:block;margin-top:5px;color:var(--muted);font-size:1.02rem}
+    .molecule-cell{min-width:140px;text-align:center!important;padding:8px!important}
+    .molecule{margin:0;max-width:210px}
+    .molecule canvas{width:100%;height:auto;display:block;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 50%,#20375366,#0a1625);border:1px solid #365579}
+    .molecule canvas:active{cursor:grabbing}
+    .molecule canvas:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+    .molecule figcaption{font-size:11px;color:var(--muted);line-height:1.3;padding:5px 0 2px}
+    .molecule-instructions{margin-bottom:8px}
+    .molecule-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px;color:var(--muted);font-size:12px}
+    .molecule-legend span{display:inline-flex;align-items:center;gap:7px}
+    .molecule-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #8ca3ba}
+    .geo-swatch .swatch-copy{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;font-family:var(--body-font);font-weight:400;font-size:12px;padding:6px 9px;margin-top:7px;white-space:nowrap}
+    .geo-swatch .swatch-copy.is-copied{color:var(--green);background:var(--selected)}
+    .swatch-copy em{font-style:normal;color:var(--muted);font-size:10px}
+    @media print{.molecule canvas{print-color-adjust:exact}.chemistry-table{min-width:0}.geo-swatch .swatch-copy{background:none;color:#222;box-shadow:none}.swatch-copy em{display:none}}
+  </style>
+  <link rel="stylesheet" href="../assets/chemistry/viewer.css?v=4">
+  <link rel="stylesheet" href="../assets/diagrams/diagram.css?v=gravity-1">
+</head>
+<body data-page="pages/onyx-aeroliths.html" data-chapter="">
+  <header>
+    <div class="brand">DEEP RESERVE<small>GAME OVERVIEW · ONYX CAMPAIGN</small></div>
+    <button type="button" id="mobileNav" aria-controls="side" aria-expanded="true">Navigation</button>
+    <div class="toolbar">
+      <button type="button" id="print">Print</button>
+    </div>
+  </header>
+  <div id="layout">
+    <aside id="side" aria-label="Site navigation"></aside>
+    <main class="content" id="main" tabindex="-1">
+      <div class="crumb"><a href="onyx.html" data-page-parent>Deep Reserve / Onyx geography &amp; science</a></div>
+      <h1 class="geo-title">Aerolith anatomy and buoyancy</h1>
+      <section class="section geo-section" id="aeroliths" data-page-body="">
+        
+        <figure class="geo-figure">
+          <img class="game-wide" alt="New aerolith structural cutaway concept" src="../media/lattice.png" loading="lazy" width="1536" height="1024">
+          <figcaption>Concept art of a thin mineral-encrusted crust and cellular skeleton. Illustration is not an engineering blueprint.</figcaption>
+        </figure>
+        <figure class="geo-figure">
+          <img class="technical-diagram" src="../media/aerolith-cutaway.svg" alt="Aerolith cutaway with thin crust, load-bearing lattice and sealed hydrogen cells" width="760" height="460">
+          <figcaption>Lattice cutaway: solid thin crust, porous structural trusses, isolated sealed gas chambers, independently colonizing foliage and engineered load anchors.</figcaption>
+        </figure>
+        <div class="geo-grid">
+          <article class="geo-card">
+            <h3 id="nav-mineral-skin">Mineral skin</h3>
+            <p>Thin hard crust formed by collected and precipitated particles; textured, dark and locally crystalline. Must be much thinner than terrestrial bedrock.</p>
+          </article>
+          <article class="geo-card">
+            <h3 id="nav-load-bearing-lattice">Load-bearing lattice</h3>
+            <p>Lightweight, porous mineral trusses distribute loads and resist local collapse. The aerolith’s lattice is nonliving and electrically responsive; its natural formation mechanism remains fictional.</p>
+          </article>
+          <article class="geo-card">
+            <h3 id="nav-sealed-gas-chambers">Sealed gas chambers</h3>
+            <p>Individually isolated geological cells trap light gas. Mineral seals and passive gas exchange may limit losses; engineered maintenance may supplement natural retention. Open pores alone provide no lift.</p>
+          </article>
+          <article class="geo-card">
+            <h3 id="nav-aerolith-lattice-geology">Aerolith lattice geology</h3>
+            <p>A nonliving mineral structure may form through deposition and precipitation, trapping gases in hollow chambers. It responds electrically without metabolism, neurons or biological growth. Independent foliage may colonize its surfaces, but does not create the lattice.</p>
+          </article>
+          <article class="geo-card">
+            <h3 id="nav-attachment-systems">Attachment systems</h3>
+            <p>Anchors spread facility loads across many trusses; tether systems join neighboring islands without assuming fixed position.</p>
+          </article>
+        </div>
+        <div class="math">Net gross lifting mass = (ambient gas density − lift gas density) × displaced volume</div>
+        <p style="margin-top:14px">At the atlas reference level of <span data-onyx-unit="pressure" data-value="1.5" data-digits="2">1.5 bar</span> and <span data-onyx-unit="temperature" data-value="290" data-digits="0">290 K</span>, Onyx’s reference mixture has ideal-gas density about <span data-onyx-unit="density" data-value="2.4324" data-digits="2">2.43 kg/m³</span>, while hydrogen has about <span data-onyx-unit="density" data-value="0.1254" data-digits="2">0.13 kg/m³</span>. A <span data-onyx-unit="length" data-value="30" data-digits="1">30 m</span> diameter sphere displaces ~<span data-onyx-unit="volume" data-value="14137" data-digits="0">14,137 m³</span>, providing ~<span data-onyx-unit="mass" data-value="32613" data-digits="0">32.6 metric tonnes</span> of gross lift before subtracting all structure, minerals, attached organisms and equipment. A different gas mixture or irregular island shape changes lift capacity. A thick solid rock slab is not viable.</p>
+        <div class="geo-call"><strong>Equilibrium and stability:</strong> To remain aloft at a stable altitude, total supported mass must match the displaced gas mass. A rigid or volume-regulated cell structure generally finds neutral buoyancy as density changes; flexible gas cells need volume limits, gas regulation or other mechanisms. Lower gravity reduces force and structural load but does not magically increase buoyant mass capacity. Horizontal position requires tethers, propulsion or drift management.</div>
+        <div class="geo-table-wrap">
+          <table class="geo-table">
+            <thead>
+              <tr>
+                <th scope="col">Formation class</th>
+                <th scope="col">Indicative span</th>
+                <th scope="col">Use / limits</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Small</td>
+                <td><span data-onyx-unit="length" data-value="5" data-digits="1" data-end="20">5–20 m</span></td>
+                <td>Survey stations and short-hop platforms; limited payload.</td>
+              </tr>
+              <tr>
+                <td>Medium</td>
+                <td><span data-onyx-unit="length" data-value="20" data-digits="1" data-end="100">20–100 m</span></td>
+                <td>Research and mining outposts; support requires mostly hollow volume and strong lattice.</td>
+              </tr>
+              <tr>
+                <td>Large / colony clusters</td>
+                <td>Hundreds of meters</td>
+                <td>Rare interconnected formations; strength, weather, gas loss and total loading constrain growth.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/ui.js?v=2" data-onyx-ui defer></script>
+  <script src="../assets/settings.js?v=1" data-onyx-settings defer></script>
+  <script src="../assets/navigation.js?v=pages-1"></script>
+  <script src="../assets/scroll.js"></script>
+  <script src="../assets/chemistry/viewer.js?v=5" defer></script>
+  <script src="../assets/diagrams/engine.js?v=4" defer></script>
+  <script>
+  (() => {
+    "use strict";
+    // All swatches on this page get a real copy button, including the luminous palette.
+    for(const swatch of document.querySelectorAll(".geo-swatch")){
+      const chip=swatch.querySelector("b[style]");
+      const match=chip?.getAttribute("style")?.match(/#([0-9a-f]{6})\b/i);
+      if(!match)continue;
+      const hex=match[0].toUpperCase();
+      const info=swatch.querySelector(".geo-mini");
+      if(info && /^#[0-9a-f]{6}$/i.test(info.textContent.trim()))info.remove();
+      const button=document.createElement("button");
+      button.type="button";button.className="swatch-copy";
+      button.setAttribute("aria-label","Copy "+hex+" to clipboard");
+      const value=document.createElement("span");value.textContent=hex;
+      const status=document.createElement("em");status.textContent="Copy";
+      status.setAttribute("aria-live","polite");
+      button.append(value,status);swatch.appendChild(button);
+      let timer;
+      button.addEventListener("click",async()=>{
+        clearTimeout(timer);
+        try {
+          if(!navigator.clipboard?.writeText)throw new Error("Clipboard API unavailable");
+          await navigator.clipboard.writeText(hex);
+          status.textContent="Copied";button.classList.add("is-copied");
+        } catch {
+          const field=document.createElement("textarea");field.value=hex;
+          field.style.cssText="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0";
+          document.body.appendChild(field);field.select();
+          let copied=false;try{copied=document.execCommand("copy");}catch{}
+          field.remove();button.focus();
+          status.textContent=copied?"Copied":"Failed";
+          button.classList.toggle("is-copied",copied);
+        }
+        timer=setTimeout(()=>{status.textContent="Copy";button.classList.remove("is-copied");},1700);
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
+
+
+

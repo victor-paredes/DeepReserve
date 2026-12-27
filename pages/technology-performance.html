@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Deep Reserve's aerospace polymer composites, robotic construction, wired power, expeditionary vehicles, maintenance and technology development on Onyx.">
+  <title>Strength, durability and service life — Deep Reserve</title>
+  <link rel="stylesheet" href="../assets/site.css?v=fauna-1">
+  <link rel="stylesheet" href="../assets/diagrams/cutaway.css?v=1">
+  <link rel="stylesheet" href="../assets/diagrams/suits.css?v=1">
+  <script src="../assets/ui.js?v=2" data-onyx-ui defer></script>
+  <script src="../assets/settings.js?v=1" data-onyx-settings defer></script>
+  <style>
+    .technology-page .tech-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:center;margin-bottom:22px}
+    .technology-page .tech-hero h1{font-size:clamp(34px,4.6vw,61px)}
+    .technology-page .tech-hero figure,.technology-page .tech-feature figure,.technology-page .tech-pair figure{margin:0;min-width:0}
+    .technology-page .tech-image{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:7px;background:#303741}
+    .technology-page .tech-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:24px}
+    .technology-page .tech-feature.reverse figure{order:2}
+    .technology-page .tech-pair,.technology-page .tech-grid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .technology-page .tech-grid article{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+    .technology-page .tech-grid article p:last-child{margin:0}
+    .technology-page .tech-note{border-left:3px solid var(--green);padding:13px 16px;margin:18px 0 0;background:#84947715}
+    .technology-page .tech-note p{margin:0}
+    .technology-page .tech-table{border-collapse:collapse;width:100%;min-width:620px;text-align:left}
+    .technology-page .tech-table th,.technology-page .tech-table td{border-bottom:1px solid var(--line);padding:11px 12px;vertical-align:top}
+    .technology-page .tech-table th{font-weight:650;color:var(--green)}
+    .technology-page .tech-table td:first-child{font-weight:600}
+    .technology-page .tech-table tr:last-child td{border-bottom:0}
+    .technology-page .tech-process{list-style:none!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0!important;margin:17px 0!important}
+    .technology-page .tech-process li{padding:13px!important;border-top:2px solid var(--green);background:#8494770e;border-radius:0 0 5px 5px}
+    .technology-page .tech-process strong{display:block;color:var(--green);margin-bottom:6px}
+    .technology-page .tech-material-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+    .technology-page .tech-layers{list-style:none!important;padding:0!important;margin:0!important;border:1px solid var(--line);overflow:hidden;border-radius:6px}
+    .technology-page .tech-layers li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px!important;background:#8494770d;border-bottom:1px solid var(--line)}
+    .technology-page .tech-layers li:last-child{border:0}
+    .technology-page .tech-layers i{display:block;height:42px;width:54px;border-radius:5px;border:1px solid #778088}
+    .technology-page .tech-layers strong{display:block;color:var(--green)}
+    .technology-page .tech-layers span{color:var(--muted);font-size:13px}
+    .technology-page .tech-sub{margin-top:23px}
+    .technology-page .tech-references p{font-size:13px}
+    .technology-page .tech-references a{overflow-wrap:anywhere}
+    @media(max-width:1000px){.technology-page .tech-process{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){.technology-page .tech-hero,.technology-page .tech-feature,.technology-page .tech-material-layout{grid-template-columns:minmax(0,1fr)}.technology-page .tech-feature.reverse figure{order:0}}
+    @media(max-width:530px){.technology-page .tech-pair,.technology-page .tech-grid,.technology-page .tech-process{grid-template-columns:minmax(0,1fr)}.technology-page .tech-layers li{grid-template-columns:42px minmax(0,1fr)}.technology-page .tech-layers i{width:42px}}
+    @media print{.technology-page .tech-image,.technology-page .tech-layers i{print-color-adjust:exact}.technology-page .tech-table{min-width:0}.technology-page .tech-hero,.technology-page .tech-feature,.technology-page .tech-material-layout{display:block}.technology-page .tech-image{max-width:60%;margin:auto}.technology-page .tech-note{background:none}.technology-page figure{break-inside:avoid}}
+  </style>
+</head>
+<body data-page="pages/technology-performance.html" data-chapter="">
+  <header>
+    <div class="brand">DEEP RESERVE<small>GAME OVERVIEW · ONYX CAMPAIGN</small></div>
+    <button type="button" id="mobileNav" aria-controls="side" aria-expanded="true">Navigation</button>
+    <div class="toolbar"><button type="button" id="print">Print</button></div>
+  </header>
+  <div id="layout">
+    <aside id="side" aria-label="Site navigation"></aside>
+    <main class="content technology-page" id="main" tabindex="-1">
+      <div class="crumb"><a href="technology.html" data-page-parent>Deep Reserve / Technology</a></div>
+      <h1 class="geo-title">Strength, durability and service life</h1>
+      <section class="section game-block" id="performance" data-page-body="">
+        
+        <p>Materials are selected for the operating environment rather than treated as indestructible armor. Onyx's carbon dioxide-rich atmosphere, sulfur-bearing gases, aerosols, brines, storm loading, high-pressure depths and changing oxygen content create distinct risks. Composite skins can avoid the ordinary rust mechanism of iron-based parts, but polymers, fibers, seals and metal inserts each have their own degradation modes.</p>
+        <div class="tech-grid">
+          <article><h3 id="nav-load-and-payload">Load and payload</h3><p>Fiber direction, local ribs, reinforced mounting points and curved geometry distribute the design loads. Inspect overloaded rail mounts, gear pivots and pressure hulls. Heavy structures must respect an aerolith's buoyancy and structural reserve.</p></article>
+          <article><h3 id="nav-chemical-weathering">Chemical weathering</h3><p>Resins, protective films and sealed interfaces are selected for expected gas, aerosol and liquid exposure. Abrasion, corrosion at metal inserts, permeation and chemical attack still require inspections and replacement.</p></article>
+          <article><h3 id="nav-heat-cold-and-pressure">Heat, cold and pressure</h3><p>Repeated thermal changes can cause microcracks and stresses at material interfaces; polymers may creep under sustained load or soften at high temperature. Seals, pressure barriers and joints have their own temperature and pressure ratings.</p></article>
+          <article><h3 id="nav-impact-and-fatigue">Impact and fatigue</h3><p>Impact can fracture fibers or separate layers, including damage that is not obvious from outside. Stiffness, strength, pressure integrity and electrical isolation are verified independently. Local reinforcement is preferable to making every component heavier.</p></article>
+          <article><h3 id="nav-radiation-light-and-static-charge">Radiation, light and static charge</h3><p>UV-resistant coatings and validated electrical bonding control exposure and charge buildup. Carbon fibers can conduct electricity, so insulation and bonding are deliberate, separate design features.</p></article>
+          <article><h3 id="nav-fire-and-atmospheric-change">Fire and atmospheric change</h3><p>As terraforming increases oxygen, material flammability, ignition limits and hot-work restrictions must be reevaluated. Flame-resistant grades and enclosure systems reduce hazards but do not eliminate them.</p></article>
+        </div>
+        <p class="tech-note">Gameplay: each component can have condition, mass, environmental resistance, pressure rating and repair requirements. Damage and exposure affect maintenance and service availability. Numerical strength, expected service life and thresholds remain to be balanced rather than represented as measured material data.</p>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/navigation.js?v=pages-1"></script>
+  <script src="../assets/scroll.js"></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+</body>
+</html>
+
+

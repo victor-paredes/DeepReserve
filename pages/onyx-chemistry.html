@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Atmospheric chemistry and visual identity — Deep Reserve</title>
+  <link rel="stylesheet" href="../assets/site.css?v=fauna-1">
+  <style>
+    /* Onyx planetary science: interactive molecules and clickable swatches. */
+    .chemistry-table{min-width:860px;table-layout:fixed}
+    .chemistry-table th:nth-child(1){width:19%}
+    .chemistry-table th:nth-child(2){width:20%}
+    .chemistry-table th:nth-child(3){width:25%}
+    .chemistry-table td{vertical-align:middle}
+    .chemical-name a{display:inline-block;line-height:1.4}
+    .chemical-formula{display:block;margin-top:5px;color:var(--muted);font-size:1.02rem}
+    .molecule-cell{min-width:140px;text-align:center!important;padding:8px!important}
+    .molecule{margin:0;max-width:210px}
+    .molecule canvas{width:100%;height:auto;display:block;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 50%,#20375366,#0a1625);border:1px solid #365579}
+    .molecule canvas:active{cursor:grabbing}
+    .molecule canvas:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+    .molecule figcaption{font-size:11px;color:var(--muted);line-height:1.3;padding:5px 0 2px}
+    .molecule-instructions{margin-bottom:8px}
+    .molecule-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px;color:var(--muted);font-size:12px}
+    .molecule-legend span{display:inline-flex;align-items:center;gap:7px}
+    .molecule-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #8ca3ba}
+    .geo-swatch .swatch-copy{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;font-family:var(--body-font);font-weight:400;font-size:12px;padding:6px 9px;margin-top:7px;white-space:nowrap}
+    .geo-swatch .swatch-copy.is-copied{color:var(--green);background:var(--selected)}
+    .swatch-copy em{font-style:normal;color:var(--muted);font-size:10px}
+    @media print{.molecule canvas{print-color-adjust:exact}.chemistry-table{min-width:0}.geo-swatch .swatch-copy{background:none;color:#222;box-shadow:none}.swatch-copy em{display:none}}
+  </style>
+  <link rel="stylesheet" href="../assets/chemistry/viewer.css?v=4">
+  <link rel="stylesheet" href="../assets/diagrams/diagram.css?v=gravity-1">
+</head>
+<body data-page="pages/onyx-chemistry.html" data-chapter="">
+  <header>
+    <div class="brand">DEEP RESERVE<small>GAME OVERVIEW · ONYX CAMPAIGN</small></div>
+    <button type="button" id="mobileNav" aria-controls="side" aria-expanded="true">Navigation</button>
+    <div class="toolbar">
+      <button type="button" id="print">Print</button>
+    </div>
+  </header>
+  <div id="layout">
+    <aside id="side" aria-label="Site navigation"></aside>
+    <main class="content" id="main" tabindex="-1">
+      <div class="crumb"><a href="onyx.html" data-page-parent>Deep Reserve / Onyx geography &amp; science</a></div>
+      <h1 class="geo-title">Atmospheric chemistry and visual identity</h1>
+      <section class="section geo-section" id="chemistry" data-page-body="">
+        
+        <p class="geo-mini molecule-instructions">Rotate the holographic models by dragging or using the arrow keys. Select Inspect to open molecular analysis, compare display modes, measure bonds and export the shared game catalog. Geometry uses reference bond lengths in Å; atom display radii are adjustable. Mixture views are illustrative.</p><div class="chemistry-exports"><a class="action-link" href="../assets/chemistry/catalog.json" download>Export shared chemistry catalog</a> <a class="action-link" href="../assets/chemistry/onyx_molecule.gd" download>Godot 4 renderer</a> <a class="action-link" href="../assets/chemistry/README.md">Integration guide</a></div>
+        <div class="molecule-legend" aria-label="Atom colors"><span><i style="background:#9AAFC5"></i>Carbon</span><span><i style="background:#E1F5FF"></i>Hydrogen</span><span><i style="background:#678DFF"></i>Nitrogen</span><span><i style="background:#FF667E"></i>Oxygen</span><span><i style="background:#FFD75C"></i>Sulfur</span></div>
+        <div class="geo-table-wrap">
+          <table class="geo-table chemistry-table">
+            <thead>
+              <tr>
+                <th scope="col">Constituent</th>
+                <th scope="col">3D structure</th>
+                <th scope="col">Role</th>
+                <th scope="col">Implication</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Carbon_dioxide" target="_blank" rel="noopener noreferrer">Carbon dioxide</a><span class="chemical-formula">CO₂</span></td>
+                <td class="molecule-cell"><figure class="molecule"><div class="chem-preview-frame"><canvas width="336" height="200" data-molecule="co2" tabindex="0" role="img" aria-label="Carbon dioxide, Linear · 180°. Drag or use arrow keys to rotate.">Linear · <span data-onyx-unit="angle" data-value="180" data-digits="2">180°</span></canvas><span class="chem-preview-status" role="status">Loading model…</span></div><figcaption>Linear · <span data-onyx-unit="angle" data-value="180" data-digits="2">180°</span></figcaption><button type="button" class="chem-inspect" disabled>Inspect</button></figure></td>
+                <td>Dense background gas / greenhouse effect</td>
+                <td>Non-breathable; raises density; excessive partial pressure is hazardous.</td>
+              </tr>
+              <tr>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Nitrogen" target="_blank" rel="noopener noreferrer">Nitrogen</a><span class="chemical-formula">N₂</span></td>
+                <td class="molecule-cell"><figure class="molecule"><div class="chem-preview-frame"><canvas width="336" height="200" data-molecule="n2" tabindex="0" role="img" aria-label="Nitrogen, Diatomic · triple bond. Drag or use arrow keys to rotate.">Diatomic · triple bond</canvas><span class="chem-preview-status" role="status">Loading model…</span></div><figcaption>Diatomic · triple bond</figcaption><button type="button" class="chem-inspect" disabled>Inspect</button></figure></td>
+                <td>Background gas / haze precursor</td>
+                <td>Chemically relatively inert; no oxygen supplied.</td>
+              </tr>
+              <tr>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Methane" target="_blank" rel="noopener noreferrer">Methane</a><span class="chemical-formula">CH₄</span></td>
+                <td class="molecule-cell"><figure class="molecule"><div class="chem-preview-frame"><canvas width="336" height="200" data-molecule="ch4" tabindex="0" role="img" aria-label="Methane, Tetrahedral · 109.5°. Drag or use arrow keys to rotate.">Tetrahedral · <span data-onyx-unit="angle" data-value="109.5" data-digits="2">109.5°</span></canvas><span class="chem-preview-status" role="status">Loading model…</span></div><figcaption>Tetrahedral · <span data-onyx-unit="angle" data-value="109.5" data-digits="2">109.5°</span></figcaption><button type="button" class="chem-inspect" disabled>Inspect</button></figure></td>
+                <td>Greenhouse gas / organic haze precursor</td>
+                <td>Photochemistry can build aerosols; oxygenation may create combustible mixtures.</td>
+              </tr>
+              <tr>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Sulfur_dioxide" target="_blank" rel="noopener noreferrer">Sulfur dioxide</a><span class="chemical-formula">SO₂</span></td>
+                <td class="molecule-cell"><figure class="molecule"><div class="chem-preview-frame"><canvas width="336" height="200" data-molecule="so2" tabindex="0" role="img" aria-label="Sulfur dioxide, Bent · ~119°. Drag or use arrow keys to rotate.">Bent · ~<span data-onyx-unit="angle" data-value="119" data-digits="2">119°</span></canvas><span class="chem-preview-status" role="status">Loading model…</span></div><figcaption>Bent · ~<span data-onyx-unit="angle" data-value="119" data-digits="2">119°</span></figcaption><button type="button" class="chem-inspect" disabled>Inspect</button></figure></td>
+                <td>Volcanic trace gas</td>
+                <td>Toxic; sulfur gases can create acidic aerosols and condensates when conditions permit.</td>
+              </tr>
+              <tr>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Hydrogen_sulfide" target="_blank" rel="noopener noreferrer">Hydrogen sulfide</a><span class="chemical-formula">H₂S</span></td>
+                <td class="molecule-cell"><figure class="molecule"><div class="chem-preview-frame"><canvas width="336" height="200" data-molecule="h2s" tabindex="0" role="img" aria-label="Hydrogen sulfide, Bent · ~92°. Drag or use arrow keys to rotate.">Bent · ~<span data-onyx-unit="angle" data-value="92" data-digits="2">92°</span></canvas><span class="chem-preview-status" role="status">Loading model…</span></div><figcaption>Bent · ~<span data-onyx-unit="angle" data-value="92" data-digits="2">92°</span></figcaption><button type="button" class="chem-inspect" disabled>Inspect</button></figure></td>
+                <td>Volcanic trace gas</td>
+                <td>Toxic; sulfur gases can create acidic aerosols and condensates when conditions permit.</td>
+              </tr>
+              <tr>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Hydrogen" target="_blank" rel="noopener noreferrer">Hydrogen</a><span class="chemical-formula">H₂</span></td>
+                <td class="molecule-cell"><figure class="molecule"><div class="chem-preview-frame"><canvas width="336" height="200" data-molecule="h2" tabindex="0" role="img" aria-label="Hydrogen, Diatomic · single bond. Drag or use arrow keys to rotate.">Diatomic · single bond</canvas><span class="chem-preview-status" role="status">Loading model…</span></div><figcaption>Diatomic · single bond</figcaption><button type="button" class="chem-inspect" disabled>Inspect</button></figure></td>
+                <td>Sealed buoyancy chambers</td>
+                <td>Low molar mass provides lift; permeation and loss reduce buoyancy; combustion risk if mixed with oxidizer.</td>
+              </tr>
+              <tr>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Aerosol" target="_blank" rel="noopener noreferrer">Organic &amp; mineral aerosols</a></td><td class="molecule-cell"><figure class="molecule"><div class="chem-preview-frame"><canvas width="336" height="200" data-molecule="aerosols" tabindex="0" role="img" aria-label="Illustrative suspended particles"></canvas><span class="chem-preview-status" role="status">Loading model…</span></div><figcaption>Illustrative particle mixture</figcaption><button type="button" class="chem-inspect" disabled>Inspect</button></figure></td>
+                <td>Haze, light scattering, atmospheric deposits</td>
+                <td>Optical depth, particle size and chemistry set color; airborne contaminants affect visibility and exposure.</td>
+              </tr>
+              <tr>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Brine" target="_blank" rel="noopener noreferrer">Metal-rich brines</a></td><td class="molecule-cell"><figure class="molecule"><div class="chem-preview-frame"><canvas width="336" height="200" data-molecule="brines" tabindex="0" role="img" aria-label="Illustrative hydrated metal ion"></canvas><span class="chem-preview-status" role="status">Loading model…</span></div><figcaption>Illustrative hydration</figcaption><button type="button" class="chem-inspect" disabled>Inspect</button></figure></td>
+                <td>Local pools and subsurface reservoirs</td>
+                <td>Corrosive; redox-sensitive metals can change solution color, precipitation and resource value.</td>
+              </tr>
+              <tr>
+                <td class="chemical-name"><a href="https://en.wikipedia.org/wiki/Oxygen" target="_blank" rel="noopener noreferrer">Oxygen</a><span class="chemical-formula">O₂</span></td>
+                <td class="molecule-cell"><figure class="molecule"><div class="chem-preview-frame"><canvas width="336" height="200" data-molecule="o2" tabindex="0" role="img" aria-label="Oxygen, Diatomic · double bond. Drag or use arrow keys to rotate.">Diatomic · double bond</canvas><span class="chem-preview-status" role="status">Loading model…</span></div><figcaption>Diatomic · double bond</figcaption><button type="button" class="chem-inspect" disabled>Inspect</button></figure></td>
+                <td>Trace initially; introduced locally later</td>
+                <td>Needed for breathing; changes oxidation state, ecological conditions and gas/fire hazards.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="geo-call"><strong>Two distinct optical effects:</strong> smoky purple haze is scattering and absorption by gas and aerosol particles; aurora is light emitted by excited upper-atmosphere species. Green emission may require oxygen atoms at high altitude, not breathable oxygen in the settlement band. The precise purple daylight spectrum requires radiative-transfer modeling; Titan’s real haze is usually orange.</div>
+        <p>CO₂ and N₂ remain gas-like at the proposed working conditions. The deep atmosphere may gradually transition to denser or supercritical fluids depending on its pressure and temperature; there is no requirement for a sharp interface. Local condensates and metal-rich fluids can collect in shallow hollows or geological basins. Pure liquid methane seas would require much colder conditions and are not the default Onyx design.</p>
+        <p>Smoky charcoal and desaturated aubergine; slate-black aerolith crust; restrained sage-green auroral ribbons and muted dusty-orange industrial lights; never neon magenta. A native lattice is visually identifiable below each thin mineral surface, not conventional chunks of levitating bedrock. Local pools and chemical condensates are permitted, but broad cloud seas are gas and particles, not water. Existing images of roles, equipment and missions are legacy concepts with a unified visual grade; the new geography concept illustrations are the reference for world design.</p>
+        <div class="geo-swatches">
+          <div class="geo-swatch"><b style="background:#171420"></b>Charcoal<div class="geo-mini">#171420</div></div>
+          <div class="geo-swatch"><b style="background:#393247"></b>Smoky plum<div class="geo-mini">#393247</div></div>
+          <div class="geo-swatch"><b style="background:#685f78"></b>Haze<div class="geo-mini">#685f78</div></div>
+          <div class="geo-swatch"><b style="background:#a9bd9b"></b>Sage<div class="geo-mini">#a9bd9b</div></div>
+          <div class="geo-swatch"><b style="background:#d0a17a"></b>Dusty orange<div class="geo-mini">#d0a17a</div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/ui.js?v=2" data-onyx-ui defer></script>
+  <script src="../assets/settings.js?v=1" data-onyx-settings defer></script>
+  <script src="../assets/navigation.js?v=pages-1"></script>
+  <script src="../assets/scroll.js"></script>
+  <script src="../assets/chemistry/viewer.js?v=5" defer></script>
+  <script src="../assets/diagrams/engine.js?v=4" defer></script>
+  <script>
+  (() => {
+    "use strict";
+    // All swatches on this page get a real copy button, including the luminous palette.
+    for(const swatch of document.querySelectorAll(".geo-swatch")){
+      const chip=swatch.querySelector("b[style]");
+      const match=chip?.getAttribute("style")?.match(/#([0-9a-f]{6})\b/i);
+      if(!match)continue;
+      const hex=match[0].toUpperCase();
+      const info=swatch.querySelector(".geo-mini");
+      if(info && /^#[0-9a-f]{6}$/i.test(info.textContent.trim()))info.remove();
+      const button=document.createElement("button");
+      button.type="button";button.className="swatch-copy";
+      button.setAttribute("aria-label","Copy "+hex+" to clipboard");
+      const value=document.createElement("span");value.textContent=hex;
+      const status=document.createElement("em");status.textContent="Copy";
+      status.setAttribute("aria-live","polite");
+      button.append(value,status);swatch.appendChild(button);
+      let timer;
+      button.addEventListener("click",async()=>{
+        clearTimeout(timer);
+        try {
+          if(!navigator.clipboard?.writeText)throw new Error("Clipboard API unavailable");
+          await navigator.clipboard.writeText(hex);
+          status.textContent="Copied";button.classList.add("is-copied");
+        } catch {
+          const field=document.createElement("textarea");field.value=hex;
+          field.style.cssText="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0";
+          document.body.appendChild(field);field.select();
+          let copied=false;try{copied=document.execCommand("copy");}catch{}
+          field.remove();button.focus();
+          status.textContent=copied?"Copied":"Failed";
+          button.classList.toggle("is-copied",copied);
+        }
+        timer=setTimeout(()=>{status.textContent="Copy";button.classList.remove("is-copied");},1700);
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
+
+
+

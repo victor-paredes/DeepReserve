@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Planetary origin — Deep Reserve</title>
+  <link rel="stylesheet" href="../assets/site.css?v=fauna-1">
+  <style>
+    /* Onyx planetary science: interactive molecules and clickable swatches. */
+    .chemistry-table{min-width:860px;table-layout:fixed}
+    .chemistry-table th:nth-child(1){width:19%}
+    .chemistry-table th:nth-child(2){width:20%}
+    .chemistry-table th:nth-child(3){width:25%}
+    .chemistry-table td{vertical-align:middle}
+    .chemical-name a{display:inline-block;line-height:1.4}
+    .chemical-formula{display:block;margin-top:5px;color:var(--muted);font-size:1.02rem}
+    .molecule-cell{min-width:140px;text-align:center!important;padding:8px!important}
+    .molecule{margin:0;max-width:210px}
+    .molecule canvas{width:100%;height:auto;display:block;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 50%,#20375366,#0a1625);border:1px solid #365579}
+    .molecule canvas:active{cursor:grabbing}
+    .molecule canvas:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+    .molecule figcaption{font-size:11px;color:var(--muted);line-height:1.3;padding:5px 0 2px}
+    .molecule-instructions{margin-bottom:8px}
+    .molecule-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px;color:var(--muted);font-size:12px}
+    .molecule-legend span{display:inline-flex;align-items:center;gap:7px}
+    .molecule-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #8ca3ba}
+    .geo-swatch .swatch-copy{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;font-family:var(--body-font);font-weight:400;font-size:12px;padding:6px 9px;margin-top:7px;white-space:nowrap}
+    .geo-swatch .swatch-copy.is-copied{color:var(--green);background:var(--selected)}
+    .swatch-copy em{font-style:normal;color:var(--muted);font-size:10px}
+    @media print{.molecule canvas{print-color-adjust:exact}.chemistry-table{min-width:0}.geo-swatch .swatch-copy{background:none;color:#222;box-shadow:none}.swatch-copy em{display:none}}
+  </style>
+  <link rel="stylesheet" href="../assets/chemistry/viewer.css?v=4">
+  <link rel="stylesheet" href="../assets/diagrams/diagram.css?v=gravity-1">
+</head>
+<body data-page="pages/onyx-origin.html" data-chapter="">
+  <header>
+    <div class="brand">DEEP RESERVE<small>GAME OVERVIEW · ONYX CAMPAIGN</small></div>
+    <button type="button" id="mobileNav" aria-controls="side" aria-expanded="true">Navigation</button>
+    <div class="toolbar">
+      <button type="button" id="print">Print</button>
+    </div>
+  </header>
+  <div id="layout">
+    <aside id="side" aria-label="Site navigation"></aside>
+    <main class="content" id="main" tabindex="-1">
+      <div class="crumb"><a href="onyx.html" data-page-parent>Deep Reserve / Onyx geography &amp; science</a></div>
+      <h1 class="geo-title">Planetary origin</h1>
+      <section class="section geo-section" id="origin" data-page-body="">
+        
+        <div class="geo-orbit">
+          <img class="game-wide" alt="New Onyx orbital concept" src="../media/planet.png" loading="lazy" width="1536" height="1024">
+          <div>
+            <p>Onyx is not a present-day gas giant; its atmosphere surrounds a solid rocky remnant. An extraordinary, not yet resolved stripping event removed most of its original giant-planet envelope; stellar erosion alone is not assumed sufficient. Later outgassing produced a heavier secondary atmosphere. This history makes the setting plausible, but the chosen planet is fictional and its climate is not yet fully simulated; the atlas supplies an explicitly provisional reference atmosphere.</p>
+            <p>The accessible environment is above the crust, rather than the crust itself. The commercial breakthrough is recent technology and rights, not a sudden loss of an entire gas envelope.</p>
+          </div>
+        </div>
+        <div class="game-steps" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+          <div class="game-step">
+            <h3 id="nav-01-formation">01 · Formation</h3>
+            <p>Rocky interior and deep primordial light-gas envelope.</p>
+          </div>
+          <div class="game-step">
+            <h3 id="nav-02-erosion">02 · Erosion</h3>
+            <p>Extreme atmospheric loss removes most of the original gas giant envelope.</p>
+          </div>
+          <div class="game-step">
+            <h3 id="nav-03-transformation">03 · Transformation</h3>
+            <p>Outgassing, hydrothermal activity and evolving atmospheric chemistry.</p>
+          </div>
+          <div class="game-step">
+            <h3 id="nav-04-development">04 · Development</h3>
+            <p>New detection, extraction and support technologies make aerolith settlements viable.</p>
+          </div>
+        </div>
+        <div class="geo-table-wrap">
+          <table class="geo-table">
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Working design</th>
+                <th scope="col">Qualification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Planet type</td>
+                <td>Rocky remnant of a former gas giant</td>
+                <td>Speculative history; real atmospheric escape precedent</td>
+              </tr>
+              <tr>
+                <td>Working gravity</td>
+                <td><span data-onyx-unit="acceleration" data-value="10.787315" data-digits="4">10.7873 m/s²</span> (1.10 g at 1.5 bar)</td>
+                <td>Proposed 13,000 km reference radius; about 4.57 Earth masses enclosed. Gravity varies with altitude, but does not change buoyant mass balance.</td>
+              </tr>
+              <tr>
+                <td>Habitable working altitude</td>
+                <td>~<span data-onyx-unit="pressure" data-value="1" data-digits="2" data-end="2">1–2 bar</span>, temperate target</td>
+                <td>Illustrative local zone, not a measured surface pressure</td>
+              </tr>
+              <tr>
+                <td>Deep atmosphere</td>
+                <td>Pressure rises continuously; much greater near crust</td>
+                <td>Atlas proposes a <span data-onyx-unit="pressure" data-value="30" data-digits="1">30 bar</span> surface reference; full climate modeling remains necessary</td>
+              </tr>
+              <tr>
+                <td>Dominant gases</td>
+                <td>CO₂ + N₂; CH₄ and trace gases</td>
+                <td>Atlas proposes a 70% CO₂ / 29% N₂ reference mixture; composition remains subject to review</td>
+              </tr>
+              <tr>
+                <td>Ambient oxygen</td>
+                <td>Insufficient for human respiration</td>
+                <td>Independent supply required</td>
+              </tr>
+              <tr>
+                <td>Surface</td>
+                <td>Unknown rocky crust; brines, vents and stable minerals possible</td>
+                <td>No liquid water ocean assumed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/ui.js?v=2" data-onyx-ui defer></script>
+  <script src="../assets/settings.js?v=1" data-onyx-settings defer></script>
+  <script src="../assets/navigation.js?v=pages-1"></script>
+  <script src="../assets/scroll.js"></script>
+  <script src="../assets/chemistry/viewer.js?v=5" defer></script>
+  <script src="../assets/diagrams/engine.js?v=4" defer></script>
+  <script>
+  (() => {
+    "use strict";
+    // All swatches on this page get a real copy button, including the luminous palette.
+    for(const swatch of document.querySelectorAll(".geo-swatch")){
+      const chip=swatch.querySelector("b[style]");
+      const match=chip?.getAttribute("style")?.match(/#([0-9a-f]{6})\b/i);
+      if(!match)continue;
+      const hex=match[0].toUpperCase();
+      const info=swatch.querySelector(".geo-mini");
+      if(info && /^#[0-9a-f]{6}$/i.test(info.textContent.trim()))info.remove();
+      const button=document.createElement("button");
+      button.type="button";button.className="swatch-copy";
+      button.setAttribute("aria-label","Copy "+hex+" to clipboard");
+      const value=document.createElement("span");value.textContent=hex;
+      const status=document.createElement("em");status.textContent="Copy";
+      status.setAttribute("aria-live","polite");
+      button.append(value,status);swatch.appendChild(button);
+      let timer;
+      button.addEventListener("click",async()=>{
+        clearTimeout(timer);
+        try {
+          if(!navigator.clipboard?.writeText)throw new Error("Clipboard API unavailable");
+          await navigator.clipboard.writeText(hex);
+          status.textContent="Copied";button.classList.add("is-copied");
+        } catch {
+          const field=document.createElement("textarea");field.value=hex;
+          field.style.cssText="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0";
+          document.body.appendChild(field);field.select();
+          let copied=false;try{copied=document.execCommand("copy");}catch{}
+          field.remove();button.focus();
+          status.textContent=copied?"Copied":"Failed";
+          button.classList.toggle("is-copied",copied);
+        }
+        timer=setTimeout(()=>{status.textContent="Copy";button.classList.remove("is-copied");},1700);
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
+
+
+

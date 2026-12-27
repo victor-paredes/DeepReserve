@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vertical geography — Deep Reserve</title>
+  <link rel="stylesheet" href="../assets/site.css?v=fauna-1">
+  <style>
+    /* Onyx planetary science: interactive molecules and clickable swatches. */
+    .chemistry-table{min-width:860px;table-layout:fixed}
+    .chemistry-table th:nth-child(1){width:19%}
+    .chemistry-table th:nth-child(2){width:20%}
+    .chemistry-table th:nth-child(3){width:25%}
+    .chemistry-table td{vertical-align:middle}
+    .chemical-name a{display:inline-block;line-height:1.4}
+    .chemical-formula{display:block;margin-top:5px;color:var(--muted);font-size:1.02rem}
+    .molecule-cell{min-width:140px;text-align:center!important;padding:8px!important}
+    .molecule{margin:0;max-width:210px}
+    .molecule canvas{width:100%;height:auto;display:block;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 50%,#20375366,#0a1625);border:1px solid #365579}
+    .molecule canvas:active{cursor:grabbing}
+    .molecule canvas:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+    .molecule figcaption{font-size:11px;color:var(--muted);line-height:1.3;padding:5px 0 2px}
+    .molecule-instructions{margin-bottom:8px}
+    .molecule-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 14px;color:var(--muted);font-size:12px}
+    .molecule-legend span{display:inline-flex;align-items:center;gap:7px}
+    .molecule-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #8ca3ba}
+    .geo-swatch .swatch-copy{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;font-family:var(--body-font);font-weight:400;font-size:12px;padding:6px 9px;margin-top:7px;white-space:nowrap}
+    .geo-swatch .swatch-copy.is-copied{color:var(--green);background:var(--selected)}
+    .swatch-copy em{font-style:normal;color:var(--muted);font-size:10px}
+    @media print{.molecule canvas{print-color-adjust:exact}.chemistry-table{min-width:0}.geo-swatch .swatch-copy{background:none;color:#222;box-shadow:none}.swatch-copy em{display:none}}
+  </style>
+  <link rel="stylesheet" href="../assets/chemistry/viewer.css?v=4">
+  <link rel="stylesheet" href="../assets/diagrams/diagram.css?v=gravity-1">
+</head>
+<body data-page="pages/onyx-layers.html" data-chapter="">
+  <header>
+    <div class="brand">DEEP RESERVE<small>GAME OVERVIEW · ONYX CAMPAIGN</small></div>
+    <button type="button" id="mobileNav" aria-controls="side" aria-expanded="true">Navigation</button>
+    <div class="toolbar">
+      <button type="button" id="print">Print</button>
+    </div>
+  </header>
+  <div id="layout">
+    <aside id="side" aria-label="Site navigation"></aside>
+    <main class="content" id="main" tabindex="-1">
+      <div class="crumb"><a href="onyx.html" data-page-parent>Deep Reserve / Onyx geography &amp; science</a></div>
+      <h1 class="geo-title">Vertical geography</h1>
+      <section class="section geo-section" id="layers" data-page-body="">
+        
+        <div class="atlas" data-onyx-atlas>
+          <div class="atlas-heading">
+            <div><div class="eyebrow">Planetary research terminal</div><h3>Atmospheric atlas</h3></div>
+            <div class="atlas-exports"><a class="action-link atlas-export" href="../assets/diagrams/atmosphere.json" download>Scene data</a><a class="action-link atlas-export" href="../assets/diagrams/registry.json" download>Asset registry</a></div>
+          </div>
+          <div class="atlas-toolbar">
+            <div class="atlas-scenario"></div><div class="atlas-quality"></div><div class="atlas-speed"></div>
+            <div class="atlas-actions"></div>
+          </div>
+          <div class="atlas-main">
+            <div class="atlas-visual">
+              <div class="atlas-stage">
+                <canvas class="atlas-canvas" width="760" height="620" tabindex="0" role="img" aria-label="Interactive schematic 3D atmospheric cross-section. Drag horizontally or use left and right arrow keys to orbit. Select a band or object to inspect."></canvas>
+                <div class="atlas-bands" aria-label="Atmospheric regions"></div>
+                <div class="atlas-loading" role="status">Loading atmospheric atlas…</div>
+                <noscript><img class="atlas-fallback" src="../media/atmosphere-profile.svg" alt="Conceptual vertical atmospheric profile" width="760" height="700"></noscript>
+              </div>
+              <div class="atlas-probe-control"><label for="atlas-depth">Research probe · altitude, pressure and gravity</label><output class="atlas-depth-value" for="atlas-depth">21.6 km · 1.41 bar · 1.0999 g</output><input class="atlas-depth" id="atlas-depth" type="range" min="0" max="100" step="1" value="31"><div class="atlas-range-labels"><span>Upper atmosphere</span><span>Crust</span></div></div>
+              <p class="atlas-gravity-note"><strong>Planetary gravity:</strong> 1.10 g at the 1.5-bar settlement datum; the modeled working atmosphere spans approximately 31 km and stays close to 1.10 g. Exact Earth gravity occurs approximately 635 km above the datum, outside the pressure and temperature model. The gravity trace magnifies the small local variation.</p><p class="atlas-tip">Drag horizontally to orbit · Hover or tap any symbol to identify it. The diagram uses schematic depth, not a linear altitude scale.</p><p class="atlas-profile-caption" aria-live="polite">Select a profile reading to focus its numerical axis.</p>
+            </div>
+            <div class="atlas-inspector">
+              <div class="atlas-inspector-head"><div class="eyebrow">Research probe</div><h3 class="atlas-region" aria-live="polite">The Archipelago</h3><p class="atlas-environment">Provisional working band.</p><p class="atlas-probe-location"></p><p class="atlas-model-status">Reference model · proposed values, not measurements</p></div>
+              <div class="atlas-readings" aria-label="Enabled environmental profiles"></div>
+              <div class="atlas-facts"><div><span class="atlas-mini-label">Operations</span><p class="atlas-operations"></p></div><div><span class="atlas-mini-label">Exposure</span><p class="atlas-hazard"></p></div></div>
+              <div class="atlas-object" hidden><span class="atlas-mini-label">Selected object</span><h4 class="atlas-object-name"></h4><p class="atlas-object-detail"></p></div>
+              <p class="atlas-scenario-note"></p>
+            </div>
+          </div>
+          <section class="atlas-drifter-panel" data-pods="3" aria-labelledby="atlas-drifter-title">
+            <div class="atlas-drifter-head"><div><h3 id="atlas-drifter-title">Veil Drifter · buoyancy experiment</h3><p>Move the existing research probe to test the creature at that altitude. The three translucent gas chambers adjust their gas and volume; the experiment holds intact volume fixed at local pressure.</p></div><div class="atlas-drifter-symbol" aria-hidden="true"><i></i><i></i><i></i></div></div>
+            <div class="atlas-drifter-controls"><div class="atlas-drifter-gas-select"></div><div class="atlas-drifter-mix-select"></div><div class="atlas-drifter-pod-select"></div>
+              <label class="atlas-drifter-range">Combined intact chamber design volume <output class="atlas-drifter-volume-value">3,000 m³</output><input class="atlas-drifter-volume-input atlas-depth" type="range" min="500" max="20000" step="500" value="3000"></label>
+              <label class="atlas-drifter-range">Body and membrane mass <output class="atlas-drifter-mass-value">2,000 kg</output><input class="atlas-drifter-mass-input atlas-depth" type="range" min="100" max="20000" step="100" value="2000"></label>
+            </div>
+            <div class="atlas-drifter-results"><div><span>Ambient density</span><strong class="atlas-drifter-ambient">—</strong></div><div><span>Lifting gas density</span><strong class="atlas-drifter-gas">—</strong></div><div><span>Gross supported mass</span><strong class="atlas-drifter-capacity">—</strong></div><div><span>Net mass margin</span><strong class="atlas-drifter-margin">—</strong></div><div><span>Net vertical force</span><strong class="atlas-drifter-force">—</strong></div><div><span>Instantaneous tendency</span><strong class="atlas-drifter-direction">—</strong></div></div>
+            <p class="atlas-drifter-ecology" aria-live="polite"></p><p>Gas production, pod survival and vertical currents are speculative. The ambient composition experiment is a local comparison at the selected pressure and temperature, not a global climate change. A deflated pod contributes no lift; remaining body mass is retained. Pressure, heat and chemistry may prevent survival even when theoretical lift is positive. <a href="https://ntrs.nasa.gov/citations/19770038871" target="_blank" rel="noopener noreferrer">Scientific analogue: Sagan &amp; Salpeter's Jovian floaters</a>.</p>
+          </section>
+          <div class="atlas-control-heading"><h3>Visualization layers</h3><span class="atlas-overlay-count">26 / 26 enabled</span></div>
+          <div class="atlas-groups"></div>
+          <div class="atlas-reference"><h3>Overlay reference</h3><p>Values follow the selected probe and scenario. Expand a group to identify every graphic, its units, scientific basis and remaining unknowns.</p><div class="atlas-reference-groups"></div></div>
+          <details class="atlas-reference-group atlas-model"><summary>Reference atmosphere · assumptions and scientific sources</summary><div class="atlas-model-body"><p><strong>Proposed model:</strong> 70% CO₂, 29% N₂, 0.98% CH₄ and 0.02% trace gases at the reference working level; <span data-onyx-unit="acceleration" data-value="10.787315" data-digits="4">10.7873 m/s²</span> (1.10 g) gravity at the reference level, <span data-onyx-unit="pressure" data-value="1.5" data-digits="2">1.5 bar</span> / <span data-onyx-unit="temperature" data-value="290" data-digits="0">290 K</span> anchor, <span data-onyx-unit="pressure" data-value="30" data-digits="1">30 bar</span> surface target. Inverse-square gravity and hydrostatic integration estimate elevation above crust. Reference radius 13,000 km; enclosed mass approximately 4.57 Earth masses. This is a game-design reference, not a measured planet or a climate simulation.</p><p><strong>Profiles:</strong> T = 290 (P / 1.5)<sup>0.14</sup>; ρ = PM / RT; g = GM / r²; hydrogen lift = ρ<sub>ambient</sub> − ρ<sub>H₂</sub>; optical range = −ln(0.05) / extinction. Sulfur gas and aerosol mass are provisional band inputs. All trace scales are independent; the highlighted trace uses the numeric axis. Data and assumptions are included in Scene data.</p><ul class="atlas-model-assumptions"></ul><h4>Scientific analogues</h4><ul class="atlas-model-sources"></ul></div></details>
+          <p class="atlas-qualification">Proposed reference values, not observations or finalized canon. Pressure and temperature are continuous model estimates; aerosol, sulfur chemistry and wind are band-specific design inputs. Surface readouts describe air just above the crust. The horizontal geometry is schematic; clouds are not liquid oceans.</p>
+        </div>
+        <div class="geo-table-wrap">
+          <table class="geo-table">
+            <thead>
+              <tr>
+                <th scope="col">Geographic band</th>
+                <th scope="col">Environment</th>
+                <th scope="col">Operations</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Upper atmosphere</td>
+                <td>Thinner, more sunlit; auroral emissions higher still.</td>
+                <td>Small lightweight colonies and atmospheric research; wind and UV exposure.</td>
+              </tr>
+              <tr>
+                <td>Atmospheric archipelago</td>
+                <td>Initial development zone, a provisional <span data-onyx-unit="pressure" data-value="1" data-digits="2" data-end="2">1–2 bar</span> working band.</td>
+                <td>Walkable aeroliths, ship-like drift, linked clusters, outposts, routes and extraction.</td>
+              </tr>
+              <tr>
+                <td>The Veil</td>
+                <td>Increasing optical depth, dense aerosol and cloud bands.</td>
+                <td>Instrument navigation, descending probes, communications relays and new deposits.</td>
+              </tr>
+              <tr>
+                <td>Deep atmosphere</td>
+                <td>Increasing pressure; potentially hot, chemically aggressive and dark.</td>
+                <td>Specialized vehicles, sealed pressure habitats and pressure-rated sensors.</td>
+              </tr>
+              <tr>
+                <td>The crust</td>
+                <td>Solid planetary ground beneath the atmosphere.</td>
+                <td>Unknown topography and geochemistry; mapped progressively, not literally impossible to detect.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="geo-figure">
+          <img class="game-wide" alt="New atmospheric regional map concept" src="../media/atmospheric-map.png" loading="lazy" width="1672" height="941">
+          <figcaption>Regional map concept: drifting island clusters, vertical connections, development corridors and settlements. Geography is three-dimensional.</figcaption>
+        </figure>
+        <figure class="geo-figure">
+          <img class="game-wide" alt="New atmospheric descent concept" src="../media/descent.png" loading="lazy" width="1536" height="1024">
+          <figcaption>A descent expedition pushes through the Veil; the deeper planetary surface remains the largely unexplored destination.</figcaption>
+        </figure>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/ui.js?v=2" data-onyx-ui defer></script>
+  <script src="../assets/settings.js?v=1" data-onyx-settings defer></script>
+  <script src="../assets/navigation.js?v=pages-1"></script>
+  <script src="../assets/scroll.js"></script>
+  <script src="../assets/chemistry/viewer.js?v=5" defer></script>
+  <script src="../assets/diagrams/engine.js?v=4" defer></script>
+  <script src="../assets/diagrams/atmosphere.js?v=gravity-1" defer></script>
+  <script>
+  (() => {
+    "use strict";
+    // All swatches on this page get a real copy button, including the luminous palette.
+    for(const swatch of document.querySelectorAll(".geo-swatch")){
+      const chip=swatch.querySelector("b[style]");
+      const match=chip?.getAttribute("style")?.match(/#([0-9a-f]{6})\b/i);
+      if(!match)continue;
+      const hex=match[0].toUpperCase();
+      const info=swatch.querySelector(".geo-mini");
+      if(info && /^#[0-9a-f]{6}$/i.test(info.textContent.trim()))info.remove();
+      const button=document.createElement("button");
+      button.type="button";button.className="swatch-copy";
+      button.setAttribute("aria-label","Copy "+hex+" to clipboard");
+      const value=document.createElement("span");value.textContent=hex;
+      const status=document.createElement("em");status.textContent="Copy";
+      status.setAttribute("aria-live","polite");
+      button.append(value,status);swatch.appendChild(button);
+      let timer;
+      button.addEventListener("click",async()=>{
+        clearTimeout(timer);
+        try {
+          if(!navigator.clipboard?.writeText)throw new Error("Clipboard API unavailable");
+          await navigator.clipboard.writeText(hex);
+          status.textContent="Copied";button.classList.add("is-copied");
+        } catch {
+          const field=document.createElement("textarea");field.value=hex;
+          field.style.cssText="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0";
+          document.body.appendChild(field);field.select();
+          let copied=false;try{copied=document.execCommand("copy");}catch{}
+          field.remove();button.focus();
+          status.textContent=copied?"Copied":"Failed";
+          button.classList.toggle("is-copied",copied);
+        }
+        timer=setTimeout(()=>{status.textContent="Copy";button.classList.remove("is-copied");},1700);
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
+
+
+
