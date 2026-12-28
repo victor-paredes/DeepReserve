@@ -14,9 +14,9 @@
 .suit-component-info strong{display:block;color:#c2e6fb;font-size:14px}.suit-component-info p{font-size:13px;color:var(--muted);margin:5px 0 0!important}
 .suit-hint,.suit-status{color:#a8c4d6;font-size:12px;margin:9px 0!important}
 .onyx-suit:not(.is-ready) .suit-toolbar,.onyx-suit:not(.is-ready) .suit-layers,.onyx-suit:not(.is-ready) .suit-component-info{visibility:hidden}
-.suit-layers{min-height:282px}[data-onyx-suit="vanguard"] .suit-layers{min-height:330px}
-@media(max-width:930px){.suit-layers{min-height:138px}[data-onyx-suit="vanguard"] .suit-layers{min-height:186px}}
-@media(max-width:520px){.suit-layers{min-height:282px}[data-onyx-suit="vanguard"] .suit-layers{min-height:330px}}
+.suit-layers{min-height:282px}[data-onyx-suit="outrider"] .suit-layers{min-height:330px}
+@media(max-width:930px){.suit-layers{min-height:138px}[data-onyx-suit="outrider"] .suit-layers{min-height:186px}}
+@media(max-width:520px){.suit-layers{min-height:282px}[data-onyx-suit="outrider"] .suit-layers{min-height:330px}}
 .suit-table-wrap{overflow-x:auto}.suit-table{width:100%;min-width:620px;border-collapse:collapse}
 .suit-table th,.suit-table td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}.suit-table th{color:var(--green)}.suit-table tbody th{font-weight:650;color:var(--text);width:21%}
 .suit-subhead{margin-top:24px}.suit-reference-list{margin-top:14px}
