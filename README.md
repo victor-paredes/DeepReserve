@@ -2,14 +2,14 @@
 
 **[View the live Deep Reserve website](https://victor-paredes.github.io/DeepReserve/)**
 
-[Open the interactive Onyx Atmospheric Atlas](https://victor-paredes.github.io/DeepReserve/pages/onyx-layers.html) · [Fauna / Veil Drifters](https://victor-paredes.github.io/DeepReserve/pages/fauna-veil-drifters.html) · [Technology](https://victor-paredes.github.io/DeepReserve/pages/technology.html)
+[Open the interactive Onyx Atmospheric Atlas](https://victor-paredes.github.io/DeepReserve/pages/onyx-layers.html) · [Fauna / Veil Drifters](https://victor-paredes.github.io/DeepReserve/pages/fauna-veil-drifters.html) · [Fauna / Whorl Grazer](https://victor-paredes.github.io/DeepReserve/pages/fauna-whorl-grazer.html) · [Technology](https://victor-paredes.github.io/DeepReserve/pages/technology.html)
 
 Open index.html in Safari or Chrome, or deploy the folder contents to your static website host. No build process is needed.
 
 Content is ordinary HTML. Major subsections are individual pages, with in-page anchors for deeper topics and compatibility redirects from former section URLs:
 - index.html — game overview and links to the individual game design pages.
 - pages/onyx.html — planetary science directory; individual topics are in pages/onyx-*.html.
-- pages/fauna.html — fauna directory; pages/fauna-veil-drifters.html contains the Veil Drifter report and all three interactive models.
+- pages/fauna.html — fauna directory; pages/fauna-veil-drifters.html contains the Veil Drifter report and all three interactive models; pages/fauna-brine-leech.html describes the aquatic predator; pages/fauna-whorl-grazer.html contains the Whorl Grazer evolutionary and biological report and interactive animated game model.
 - pages/ — chapters, missions, characters and narrative pages.
 - assets/site.css — shared styling.
 - assets/navigation.js — shared navigation and the contentPages registry for second-level documents; lower-level headings are discovered automatically.

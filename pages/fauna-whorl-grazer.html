@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Whorl Grazer: evolution, anatomy, powered flight, feeding, cave colonies, Brine Leech predation and environmental simulation on Onyx.">
+  <title>Whorl Grazer — Deep Reserve</title>
+  <link rel="stylesheet" href="../assets/site.css?v=nav-motion-4">
+  <link rel="stylesheet" href="../assets/diagrams/fauna.css?v=2">
+  <style>
+    .whorl-figure{margin:16px 0 0}
+    .whorl-figure img{display:block;width:100%;max-height:420px;object-fit:contain;background:#111825;border:1px solid #355779}
+    .whorl-stage{position:relative}
+    .whorl-stage .whorl-fallback{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#111825}
+    .whorl-stage canvas{visibility:hidden}
+    .whorl-stage[data-ready="true"] canvas{visibility:visible}
+    .whorl-stage[data-ready="true"] .whorl-fallback{display:none}
+    .whorl-evolution{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+    .whorl-evolution>div{border:1px solid #355779;background:#0c1927;padding:14px}
+    .whorl-evolution strong{display:block;color:#dcefff;margin-bottom:7px}
+    .whorl-evolution p{margin:0;font-size:.9rem}
+    .whorl-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .whorl-metrics>div{padding:10px;border:1px solid #355779;background:#0c1927}
+    .whorl-metrics strong{display:block;color:#daeafb;font-size:1.1rem}
+    .whorl-stage .fauna-model-status{z-index:1}
+    .whorl-controls[hidden]{display:none}
+    @media(max-width:800px){.whorl-evolution{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:480px){.whorl-evolution,.whorl-metrics{grid-template-columns:1fr}}
+    @media print{.whorl-stage canvas{display:none}.whorl-stage .whorl-fallback{display:block;position:static;height:auto}.whorl-controls{display:none!important}}
+  </style>
+  <script src="../assets/ui.js?v=2" data-onyx-ui defer></script>
+  <script src="../assets/settings.js?v=1" data-onyx-settings defer></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+</head>
+<body data-page="pages/fauna-whorl-grazer.html" data-chapter="">
+  <header>
+    <div class="brand">DEEP RESERVE<small>GAME OVERVIEW · ONYX CAMPAIGN</small></div>
+    <button type="button" id="mobileNav" aria-controls="side" aria-expanded="true">Navigation</button>
+    <div class="toolbar"><button type="button" id="print">Print</button></div>
+  </header>
+  <div id="layout">
+    <aside id="side" aria-label="Site navigation"></aside>
+    <main class="content fauna-page" id="main" tabindex="-1">
+      <div class="crumb"><a href="fauna.html" data-page-parent>Deep Reserve / Onyx / Fauna</a></div>
+      <div class="eyebrow">Vantage Infosystem · Xenobiology</div>
+      <h1 class="geo-title">Whorl Grazer</h1>
+      <p class="lead">A small, radial herbivore of the Archipelago, capable of sustained powered flight between distant aerolith islands. It shelters in natural cavities, feeds across island surfaces in small groups, and visits brine pools for water and minerals, where it is frequently preyed upon by Brine Leeches.</p>
+      <div class="fauna-facts">
+        <div><span>Body plan</span><strong>Tri-radial carapace</strong></div>
+        <div><span>Locomotion</span><strong>Six flight paddles</strong></div>
+        <div><span>Scale</span><strong>Crab to king crab</strong></div>
+        <div><span>Trophic role</span><strong>Herbivore</strong></div>
+      </div>
+      <p class="fauna-muted">Approved visual design and ecological premise; evolutionary history, internal organs, energy pathways and numerical biological parameters below are proposed design hypotheses rather than established scientific findings or locked game values.</p>
+
+      <section class="section geo-section" data-page-body>
+        <h2 id="anatomy">Anatomy and physical adaptation</h2>
+        <p>The flattened mineral-organic carapace protects a compact central body; three radial muscular stalks each support two leaf-like flight membranes, alternating with three jointed walking feet. The underside contains an oral disc and a retractable bundle of flexible, fine feeding filaments. The adult's olive, cream and dark brown pigment markings break up its silhouette against moss and fractured rock. They are camouflage, not light-producing organs.</p>
+        <div class="fauna-model" data-whorl-model data-nav-ignore>
+          <div class="fauna-model-layout">
+            <div>
+              <div class="fauna-stage whorl-stage" data-ready="false">
+                <img class="whorl-fallback" src="../media/whorl-grazer.webp" alt="Whorl Grazer game model with mottled carapace, three pairs of flight membranes and walking legs.">
+                <canvas tabindex="0" aria-label="Interactive Whorl Grazer anatomy; drag or use arrow keys to rotate, plus and minus to zoom."></canvas>
+                <p class="fauna-model-status" role="status">Loading the animated game model…</p>
+              </div>
+              <div class="whorl-controls" hidden>
+                <div class="fauna-toolbar" role="group" aria-label="Model view">
+                  <button type="button" data-whorl-view="top">Dorsal</button><button type="button" data-whorl-view="under">Ventral</button><button type="button" data-whorl-view="reset">Reset view</button><button type="button" data-whorl-view="in">Zoom +</button><button type="button" data-whorl-view="out">Zoom −</button>
+                </div>
+                <div class="fauna-toolbar" role="group" aria-label="Animation">
+                  <button type="button" data-whorl-motion="Idle" aria-pressed="true">Idle</button><button type="button" data-whorl-motion="Walk" aria-pressed="false">Walk</button><button type="button" data-whorl-motion="Takeoff" aria-pressed="false">Takeoff</button><button type="button" data-whorl-motion="Flight" aria-pressed="false">Flight</button><button type="button" data-whorl-motion="Land" aria-pressed="false">Land</button><button type="button" data-whorl-motion="Flee" aria-pressed="false">Flee</button><button type="button" data-whorl-motion="Graze" aria-pressed="false">Graze</button><button type="button" data-whorl-motion="Drink" aria-pressed="false">Drink</button><button type="button" data-whorl-pause aria-pressed="false">Pause</button>
+                </div>
+              </div>
+              <p class="fauna-view-note">Actual textured game model with eight animation clips. Drag to rotate; scroll or use the zoom buttons to inspect. It shows the external anatomy, not a finalized internal-organ cutaway.</p>
+            </div>
+            <div class="fauna-inspector">
+              <p class="fauna-muted">External anatomy</p>
+              <div class="fauna-parts whorl-controls" hidden role="group" aria-label="Select anatomy">
+                <button type="button" data-whorl-part="all" aria-pressed="true">Complete animal</button><button type="button" data-whorl-part="shell" aria-pressed="false">Carapace</button><button type="button" data-whorl-part="pore" aria-pressed="false">Sensory pores</button><button type="button" data-whorl-part="stalk" aria-pressed="false">Flight stalks</button><button type="button" data-whorl-part="paddle" aria-pressed="false">Flight membranes</button><button type="button" data-whorl-part="leg" aria-pressed="false">Walking legs</button><button type="button" data-whorl-part="oral" aria-pressed="false">Oral disc</button><button type="button" data-whorl-part="filament" aria-pressed="false">Feeding filaments</button>
+              </div>
+              <h4 data-whorl-part-title>Complete animal</h4>
+              <p data-whorl-part-description>Three-part radial organization distributes flight forces and allows the grazer to orient toward food or danger without needing a conventional head or tail.</p>
+            </div>
+          </div>
+        </div>
+        <h3 id="scale">Size and growth</h3>
+        <div class="geo-table-wrap"><table class="geo-table"><thead><tr><th scope="col">Size class</th><th scope="col">Shell diameter</th><th scope="col">Extended flight span</th><th scope="col">Illustrative mass</th></tr></thead><tbody>
+          <tr><td>Small</td><td>25 cm</td><td>60 cm</td><td>~0.13 kg</td></tr>
+          <tr><td>Typical adult</td><td>45 cm</td><td>110 cm</td><td>~0.8 kg</td></tr>
+          <tr><td>Large adult</td><td>68 cm</td><td>165 cm</td><td>~2.7 kg</td></tr>
+        </tbody></table></div>
+        <p>Dimensions follow the current model's proposed scaling range. Mass is a provisional low-mass design target, assuming geometric similarity to a typical adult. The shell is a thin, porous, fiber-reinforced composite rather than a thick solid mineral slab. Large individuals have proportionally higher wing loading and may fly less often.</p>
+        <h3 id="organs">Proposed organ systems</h3>
+        <div class="geo-table-wrap"><table class="geo-table"><thead><tr><th scope="col">Organ / tissue</th><th scope="col">Proposed function</th></tr></thead><tbody>
+          <tr><td>Carapace and growth margin</td><td>Lightweight composite plates protect the central viscera; flexible seams permit growth and mechanical compliance. Local regenerative deposition repairs small cracks. Surface pigments and microtexture provide passive camouflage.</td></tr>
+          <tr><td>Three flight-muscle complexes</td><td>Radial muscle bundles work against elastic joints, drawing each pair of paddles through an alternating stroke and changing its angle of attack. Elastic recoil can recover some stroke energy.</td></tr>
+          <tr><td>Membrane vascular network</td><td>Light flexible fibers support each paddle. Internal fluid channels feed living tissue and return heat; rapid wounds may compromise lift and fluid retention.</td></tr>
+          <tr><td>Tripod walking appendages</td><td>Pointed grip surfaces and flexion joints support crawling and clinging on uneven porous terrain. Feet tuck during flight; all three brace against the surface for feeding or landing.</td></tr>
+          <tr><td>Oral disc / feeding filaments</td><td>Numerous compliant tendrils sense, grip and collect soft vegetation, spores and biological films. The oral disc transfers material to the central digestive cavity.</td></tr>
+          <tr><td>Digestive chamber and symbionts</td><td>Enzymes and microbial partners process fibrous material and store carbon-rich nutrients. Mineral ions obtained at brine edges replenish salts and support shell repair.</td></tr>
+          <tr><td>Sealed internal circulation</td><td>A branching pressurized fluid system carries nutrients, buffered ions and proposed electron-acceptor reserves to actively contracting tissues. It is not human blood.</td></tr>
+          <tr><td>Exchange pores / filter tissue</td><td>Small sensory openings around the rim sample ambient air; deeper protected exchange surfaces remove particles and regulate dissolved gases, moisture and ionic balance. Rim pores are not assumed to be conventional eyes or lungs.</td></tr>
+          <tr><td>Radial nerve ring and ganglia</td><td>Three local ganglia coordinate limbs and receive pressure, vibration and chemical input. A central integration ring synchronizes flight and navigation; local limb reflexes reduce reaction time.</td></tr>
+          <tr><td>Reproductive chamber</td><td>Protected tissue in the central body develops small encapsulated eggs. Exact reproductive anatomy and lifecycle duration remain open.</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="section geo-section" data-page-body>
+        <h2 id="evolution">Evolutionary history</h2>
+        <p>One coherent lineage is a descendant of shoreline and crevice grazers that diversified as the former gas giant lost much of its atmosphere and the present-day aerolith archipelago developed. This is a relative evolutionary sequence, not a claim that complex life emerged during the stripping event or that the present species survived the environment of the original gas giant unchanged. The date and origin of its ancestors remain unresolved.</p>
+        <div class="whorl-evolution">
+          <div><strong>Crevice grazer</strong><p>Early radial organisms hide within rock openings, grazing microbial and plant-like films. A low shell and three-point grip resist abrasion and currents.</p></div>
+          <div><strong>Current-assisted disperser</strong><p>Flattened outer appendages spread when dislodged, increasing drag and reducing the rate of descent. Individuals with stronger membranes survive more accidental aerial transfers.</p></div>
+          <div><strong>Controlled glider</strong><p>Swiveling joints and differential paddle angles steer toward nearby rock rather than falling. Larger membranes and sensory reflexes improve landing accuracy.</p></div>
+          <div><strong>Powered island migrant</strong><p>Muscular strokes and coordinated radial control provide active thrust and sustained flight. Selection favors efficient routes, light bodies, risk-sensitive feeding and the ability to find scattered habitats.</p></div>
+        </div>
+        <p>A radial body plan is advantageous when food, wind and safe footholds arrive from any direction. Paired paddle lobes can feather separately, producing lift or thrust in different phases of a stroke. The walking legs retain their original substrate role rather than transforming into the flight limbs. Spotted dorsal coloration evolves as individuals with lower contrast against vegetation and mineral deposits are less frequently detected. Local colors could diverge between island clusters without requiring different species.</p>
+        <p>Mobility maintains gene flow across the islands, but isolated cave colonies and persistent contrary winds may create regional populations, potentially driving speciation over long periods. This history distinguishes the grazer from gas-supported <a href="fauna-veil-drifters.html">Veil Drifters</a>: neither an aerolith lattice nor a gas bladder is required for the grazer to fly.</p>
+      </section>
+
+      <section class="section geo-section" data-page-body>
+        <h2 id="flight">Powered flight in the atmosphere of Onyx</h2>
+        <p>Flight depends on relative airflow and muscle power, not reduced gravity. The <a href="onyx-layers.html">atmospheric atlas</a> models the Archipelago at roughly 1–2 bar with a representative 1.414 bar, 287.6 K, density 2.31 kg/m³ and gravity 10.79 m/s² (1.10 g). This corresponds to air nearly twice as dense as terrestrial sea-level air; more force can be produced at a given paddle area and airspeed, although drag and turbulence also increase.</p>
+        <div class="whorl-metrics">
+          <div><span class="fauna-muted">Reference gravity</span><strong>10.79 m/s²</strong></div>
+          <div><span class="fauna-muted">Reference density</span><strong>2.31 kg/m³</strong></div>
+          <div><span class="fauna-muted">Illustrative local airspeed</span><strong>~9.7 m/s</strong></div>
+        </div>
+        <p>Using the simple lift relation L = ½ρv²SC<sub>L</sub>, an illustrative 0.8 kg adult with 0.10 m² effective paddle area and lift coefficient 0.8 requires approximately 9.7 m/s effective relative airflow to balance weight. This is a steady-flow order-of-magnitude check, not a measured cruising speed or a full flapping-wing model; paddle motion itself creates relative airflow, and the actual power requirement depends on the stroke and drag.</p>
+        <ul>
+          <li><strong>Takeoff:</strong> braces on three feet, deploys the six membranes and increases stroke amplitude until lift exceeds weight.</li>
+          <li><strong>Transit:</strong> powered alternating strokes sustain flight; the body can coast during favorable gusts. It changes pitch and radial thrust to steer. It is not restricted to ballistic hops or gliding.</li>
+          <li><strong>Navigation:</strong> pressure and airflow sensors inform orientation and approach; scent gradients and spatial memory identify candidate feeding islands. Chemical cues alone cannot guarantee safe landing, so short-range vibration and airflow feedback are also important.</li>
+          <li><strong>Landing:</strong> changes membrane pitch to brake, lowers the legs, grips and folds the flight appendages.</li>
+          <li><strong>Weather:</strong> the atlas reference wind is 18 m/s with an 8 m/s gust increment. At the illustrative airspeed, exposed headwinds can exceed its forward progress. It favors sheltered routes, downwind transfers, predictable vertical currents and calmer weather windows. Strong crosswinds, shear, heavy deposits or wet membranes can ground it.</li>
+        </ul>
+        <p>Island gaps may be kilometers wide. A low sustained mechanical power estimate of 15–30 W would require 60–120 W metabolic input at a hypothetical 25% conversion efficiency (36–72 kJ for ten minutes). These estimates only illustrate why the grazer needs stored energy and favorable wind, not an established metabolism or travel range. Flight distance depends on accessible destinations, energy reserves, payload, weather and actual thrust. Deeper Veil or Deep bands should not become automatic refuges merely because higher density increases lift: heat, pressure, sulfur exposure and shear can exceed tissue tolerances.</p>
+      </section>
+
+      <section class="section geo-section" data-page-body>
+        <h2 id="physiology">Metabolism, chemistry and respiration</h2>
+        <p>Onyx's reference gas mixture contains about 70% carbon dioxide, 29% nitrogen, trace methane, sulfur gases and only 0.001% oxygen (10 ppm). At Archipelago pressure that represents about 1.4 Pa oxygen partial pressure, insufficient to assume an Earth-like high-output animal respiration system. Carbon dioxide is not equivalent to breathable oxygen; nitrogen does not itself provide usable metabolic energy.</p>
+        <p class="geo-call"><strong>Principal biological hypothesis:</strong> a Grazer carries internally stored redox reserves gathered during feeding and mineral intake. Its proposed specialized cells and microbial partners exploit organic electron donors and a finite supply of oxidized nitrogen or other suitable electron acceptors. A dedicated storage system supplies high-output muscle activity without relying on ambient oxygen. This is speculative alien biochemistry; the atlas has not established a renewable source of nitrate or another adequate oxidant, and sustained macroscopic anaerobic flight has no demonstrated Earth analogue.</p>
+        <div class="geo-table-wrap"><table class="geo-table"><thead><tr><th scope="col">Environmental constituent</th><th scope="col">Possible biological consequence</th></tr></thead><tbody>
+          <tr><td>CO₂ / N₂</td><td>Dense flight medium. Buffered internal fluids and protected exchange surfaces reduce effects of excessive dissolved CO₂ and acidity.</td></tr>
+          <tr><td>CH₄</td><td>Background methane is not automatically useful food or fuel; its metabolism would require an appropriate electron acceptor. Do not assume it is the primary energy source.</td></tr>
+          <tr><td>SO₂ / H₂S</td><td>Native tolerance is proposed, not immunity. Protective secretions, selective membranes and microbial processing could limit cellular damage; acute exposure can still suppress flight and feeding.</td></tr>
+          <tr><td>Metal-rich brine</td><td>Water, dissolved ions and proposed nutrients. Ion-selective uptake and metal-binding proteins help prevent toxic accumulation; strongly altered brine can exceed these systems' capacity.</td></tr>
+          <tr><td>Oxidized nutrients / food tissues</td><td>A testable hypothesis is that island vegetation or mineral interfaces concentrate useful electron acceptors. Nitrate, if present, could support reductive microbial pathways; lightning or local oxidized microenvironments might contribute, but fluxes and energetic yield are unconfirmed.</td></tr>
+          <tr><td>Aerosols / industrial particulates</td><td>Deposits interfere with pore exchange, pressure sensing and flexible membranes. Cumulative loading may decrease flight performance even before mortality occurs.</td></tr>
+        </tbody></table></div>
+        <p>The energy budget is finite: reserves are replenished during feeding/rest, not generated by brine or nitrogen alone. An alternative hypothesis is limited oxygen-dependent activity supported by internal storage derived from oxygen-producing microhabitats; it would require an identified biological oxygen source and adequate reserves. Keep the precise electron acceptor, storage chemistry, yield, replenishment rate and oxygen tolerance unresolved until further research. No conflict with the <a href="onyx-chemistry.html">existing atmosphere model</a> is required.</p>
+      </section>
+
+      <section class="section geo-section" data-page-body>
+        <h2 id="senses">Senses, behavior and group organization</h2>
+        <p>Proposed chemical-sensitive and mechanosensitive receptors on the rim detect food, chemical changes, local airflow and surface vibration. Directional comparison across three sectors can locate gradients and help coordinate flight. Whether the dark pores include low-resolution light-sensitive receptors is unresolved; no conventional eyes are visible in the approved model. The species need not share the nonvisual communication biology of Veil Drifters.</p>
+        <p>Loose groups of several grazers may travel and rest together. Individuals follow successful routes or respond to agitation and alarm cues from neighbors; they spread when feeding to reduce competition. Caves serve as familiar shelters and nesting sites in natural aerolith crevices, with no claim that the animals built the geological lattice. They may clear soft debris from openings but do not mine or excavate solid rock. A single island can contain several small, partly independent colonies.</p>
+        <p>Proposed nonlinguistic signals include substrate vibration from foot contact, rhythmic membrane motion detectable in the air, and short-lived chemical alarm cues. These are social behaviors, not a human-like language or evidence of an advanced civilization.</p>
+      </section>
+
+      <section class="section geo-section" data-page-body>
+        <h2 id="diet">Diet, brine intake and predators</h2>
+        <p>Whorl Grazers prefer low-growing foliage, soft reproductive structures and vegetation films. They remove tender material using their oral filaments while gripping rock. The shell grazers are herbivores rather than rock-eaters; they obtain carbon-rich nutritional material primarily from native producers and may incidentally ingest microorganisms. Digestive symbionts can release nutrients from complex organic material.</p>
+        <p>The animals visit <a href="geography-brine-pools.html">brine pools</a> for solvent water and mineral nutrition. They approach the margins, lower the oral disc and extend a few tendrils into accessible liquid. Proposed selective uptake and excretory tissues reject excess ions; a grazer cannot simply drink any concentration of corrosive brine indiscriminately. Time at the edge creates a vulnerability to the <a href="fauna-brine-leech.html">Brine Leech</a>, which hides in submerged crevices or beneath overhangs. A successful encounter may result in capture or retreat; the predator remains confined to its accessible brine habitat, including openings in broken ice, rather than chasing airborne prey.</p>
+        <p>A disturbed group generally flees by unfolding its paddles and taking flight or retreating to a nearby cave. If a leech catches a feeding animal, the fragile appendages may be unable to lift it free. Loss of even one paddle can impair balance; a damaged grazer may crawl to shelter and recover rather than die immediately. Exact escape outcomes use actual damage, distance and flight availability.</p>
+      </section>
+
+      <section class="section geo-section" data-page-body>
+        <h2 id="lifecycle">Reproduction, development and population</h2>
+        <p>Proposed egg-laying reproduction in sheltered cavities provides a stable, moist microclimate and reduces exposure to wind. Eggs develop within protective organic membranes, with parental shelter attendance possible but not obligatory. Hatchlings crawl and feed close to the cave; their disproportionately small flight membranes grow as muscle complexes mature. Juveniles begin with short supervised or group-following flights, eventually crossing islands independently. Adult animals return to suitable cave clusters to breed or shelter.</p>
+        <div class="geo-table-wrap"><table class="geo-table"><thead><tr><th scope="col">Stage</th><th scope="col">Ecological behavior</th></tr></thead><tbody>
+          <tr><td>Egg</td><td>Hidden cavity, dependent on stable temperature, humidity and low contamination.</td></tr>
+          <tr><td>Hatchling</td><td>Small local crawler; relies on nearby food and shelter; does not undertake inter-island flight.</td></tr>
+          <tr><td>Juvenile</td><td>Increasing wing area and flight endurance; joins local foraging groups.</td></tr>
+          <tr><td>Adult</td><td>Disperses among viable islands, feeds, breeds and may return to preferred cave sites.</td></tr>
+        </tbody></table></div>
+        <p>No fixed clutch size, generation time, lifespan or breeding season has been selected. Population responds to survival, resource availability, safe cavities, migration and successful reproduction rather than unlimited respawning.</p>
+      </section>
+
+      <section class="section geo-section" data-page-body>
+        <h2 id="ecology">Ecological role and terraforming</h2>
+        <p>The grazer links scattered islands through mobile herbivory. It trims low foliage, redistributes spores or viable particles adhering to its membranes and feet, returns organic waste to cave and surface environments, and transfers nutrients obtained at pools into inland habitats. Some transported propagules may survive passage through its digestive system; this is a proposed mechanism, not guaranteed pollination. Its body provides food for Brine Leeches and scavengers. Local loss of grazers can reduce these transfers while allowing some vegetation to accumulate.</p>
+        <div class="geo-table-wrap"><table class="geo-table"><thead><tr><th scope="col">Change</th><th scope="col">Likely response / design hypothesis</th></tr></thead><tbody>
+          <tr><td>Aerosol pollution</td><td>Fouled pores and coated membranes; reduced endurance, slower feeding, greater exposure during repeated brine visits.</td></tr>
+          <tr><td>Cave excavation and mining</td><td>Loss of breeding refuge; colonies relocate only if accessible alternative shelters exist.</td></tr>
+          <tr><td>Brine oxidation / contamination</td><td>Changes in available minerals, pH, ionic balance and prey–predator interactions. Native green, ochre transition and rust states are chemical cues, not universal toxicity thresholds.</td></tr>
+          <tr><td>Atmospheric oxygenation</td><td>May disrupt proposed anaerobic tissues, symbionts and existing food plants or permit some alternative metabolic pathways. Direction and limits remain hypotheses; human-breathable does not automatically mean healthy for native fauna.</td></tr>
+          <tr><td>Changes in wind, density or temperature</td><td>Flight routes become feasible or impossible, affecting migration and genetic exchange. Less dense air increases required effective airspeed for the same mass and wing area.</td></tr>
+          <tr><td>Fragmented vegetation</td><td>Lower reserve replenishment and breeding success; fewer successful inter-island transfers; locally increased grazing on remaining patches.</td></tr>
+        </tbody></table></div>
+        <p>Recovery requires viable vegetation, suitable brine chemistry, refuge cavities and actual connections to surviving groups. Removing a pollution source does not immediately restore a depleted population. Habitat preservation should support an ecosystem with predator and prey rather than simply maximizing the number of individual grazers.</p>
+      </section>
+
+      <section class="section geo-section" data-page-body>
+        <h2 id="campaign">Campaign and simulation development notes</h2>
+        <p>Initially the player encounters a few grazer groups as ordinary wildlife moving among islands, feeding, visiting pools and retreating to small caves. No tutorial should immediately explain their significance. Later missions can reveal changing abundance and migration routes as ecological evidence, complementing (but not disclosing or replacing) the separate Veil Drifter storyline.</p>
+        <ul>
+          <li><strong>Research &amp; Development:</strong> compare populations, sample native vegetation and brine, identify the electron-acceptor pathway, test membrane contamination and compare native/terraformed habitats. Evidence accumulates across missions rather than unlocking an instant answer.</li>
+          <li><strong>Administrator:</strong> choose extraction limits, protect cave clusters or retain weather-linked habitat stepping stones; balance ecological connectivity with industrial priorities.</li>
+          <li><strong>Security Advisor:</strong> observe predators and protect vulnerable field personnel without making all wildlife hostile. A brine pool with regular grazer activity can indicate a potential Brine Leech encounter, but absence of grazers cannot prove it is safe.</li>
+          <li><strong>Civilian Affairs:</strong> manage exposure, preserve local vegetation and refuge boundaries, and respond to ecological loss or recovery alongside settlement development.</li>
+        </ul>
+        <p>Reuse existing fauna states and animation clips: Idle, Walk, Graze, Drink, Takeoff, Flight, Land and Flee. At the population scale, track accessible vegetation, refuge capacity, energy reserve, chemical stress, flight corridors, predator pressure and juvenile recruitment. At local scale use navigation, visibility, weather, existing biological damage and Brine Leech targeting. Do not install a separate simulation or turn the animal into a controllable faction unit. Keep response thresholds configurable and allow coexistence, relocation, decline or recovery rather than predetermined moral outcomes.</p>
+        <h3 id="open-questions">Open design questions</h3>
+        <ul>
+          <li>What actual electron acceptor is accessible at a sufficient rate to sustain its proposed flight metabolism?</li>
+          <li>How much oxidized nutrient can native producers or mineral interfaces concentrate? Do symbionts participate in reserve synthesis?</li>
+          <li>What is cruising and burst speed in the game's wind and density fields; what are feasible local routes and energy-limited ranges?</li>
+          <li>Are any rim organs light-sensitive, and how does the animal identify distant islands?</li>
+          <li>What are shell mass, clutch size, lifespan, group size, seasonal patterns, and regeneration times?</li>
+          <li>Which plants are preferred, and which brine minerals or ions are indispensable? What thresholds determine avoidance, stress and survival?</li>
+        </ul>
+      </section>
+      <section class="section geo-section" data-page-body>
+        <h2 id="scientific-basis">Scientific and design basis</h2>
+        <p>The <a href="onyx-layers.html">Onyx atmospheric atlas</a> and <a href="onyx-chemistry.html">atmospheric composition</a> supply the working environment. The <a href="geography-brine-pools.html">Brine Pools</a> and <a href="fauna-brine-leech.html">Brine Leech</a> reports establish the native/oxidized brine context and predator habitat. Body dimensions and animation vocabulary come from the approved Whorl Grazer model. The aerodynamic example uses the conventional steady-flow lift equation; the evolutionary lineage, organs, reproduction and proposed alien energy metabolism are worldbuilding hypotheses awaiting calibration.</p>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/navigation.js?v=whorl-grazer-1"></script>
+  <script src="../assets/scroll.js"></script>
+  <script type="module" src="../assets/diagrams/whorl-grazer.js?v=1"></script>
+</body>
+</html>
