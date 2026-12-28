@@ -889,26 +889,38 @@
   /* The HTML heading outline is the source of truth. Existing section IDs
      take precedence; headings without IDs receive deterministic anchors.
      Exclude UI-component/internal headings and hero subtitles, not content. */
+  /*
+   * The global catalogue owns page links. The local TOC is intentionally
+   * editorial: authors opt in only substantial scroll destinations with
+   * data-nav-section on a heading or on its enclosing named section.
+   * All previously generated anchors still exist for incoming URLs, but
+   * summary cards, bullet groups, small headings and component labels do not
+   * automatically get sidebar buttons.
+   */
   function discoverSections(doc){
     const main=doc.querySelector("main");if(!main)return [];
-    const used=new Set([...doc.querySelectorAll("[id]")].map(el=>el.id)),root=[],stack=[];
+    const used=new Set([...doc.querySelectorAll("[id]")].map(el=>el.id)),root=[];
     for(const heading of main.querySelectorAll("h2,h3,h4,h5,h6")){
-      if(heading.closest("nav,aside,dialog,header,footer,[data-nav-ignore],[data-onyx-atlas],.hero,.game-hero,.tech-hero"))continue;
       const section=heading.closest("section"),first=section?.querySelector("h1,h2,h3,h4,h5,h6");
+      const optedIn=heading.hasAttribute("data-nav-section")||(section?.hasAttribute("data-nav-section")&&first===heading);
+      const ignored=heading.closest("nav,aside,dialog,header,footer,[data-nav-ignore],[data-onyx-atlas],.hero,.game-hero,.tech-hero");
+      if(ignored&&!optedIn)continue;
+      // Preserve the previous automatic-anchor algorithm even for headings
+      // which are not displayed in the navigation.
       const sectionTarget=section&&first===heading&&section.id&&!section.hasAttribute("data-page-body")?section:null;
       const target=sectionTarget||heading;
       const title=(heading.dataset.navTitle||(sectionTarget?.dataset.navTitle)||heading.textContent).trim().replace(/\s+/g," ");
       if(!title)continue;
       if(!target.id){let id="nav-"+slug(title),n=2;while(used.has(id))id="nav-"+slug(title)+"-"+n++;target.id=id;used.add(id);target.classList.add("nav-auto-anchor");}
-      const level=Number(heading.tagName.slice(1)),item={id:target.id,title,level,children:[],element:target};
-      while(stack.length&&stack.at(-1).level>=level)stack.pop();
-      (stack.length?stack.at(-1).children:root).push(item);stack.push(item);
+      if(optedIn)root.push({id:target.id,title,level:Number(heading.tagName.slice(1)),children:[],element:target});
     }
     return root;
   }
-  const flatten = items => items.flatMap(item=>[item,...flatten(item.children)]);
-  const localOutline=discoverSections(document);
-  const localItems=flatten(localOutline);
+  const catalogueAnchors=new Set();
+  function registerAnchors(entries){for(const entry of entries){if(entry.path?.startsWith(current+"#"))catalogueAnchors.add(entry.path.split("#")[1]);if(entry.items)registerAnchors(entry.items);}}
+  registerAnchors(catalogue);
+  const localOutline=discoverSections(document).filter(item=>!catalogueAnchors.has(item.id));
+  const localItems=localOutline;
   const disclosureStates=new WeakMap();
   let animateNavigation=false;
   const motionQuery=matchMedia("(prefers-reduced-motion: reduce)");
