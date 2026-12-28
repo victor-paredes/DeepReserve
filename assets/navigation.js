@@ -872,7 +872,7 @@
   }
 ];
   const current=document.body.dataset.page || "index.html";
-  const PAGE_REVISION="structure-2";
+  const PAGE_REVISION="search-1";
   try{const clean=new URL(location.href);if(clean.searchParams.has("__onyx_nav")){clean.searchParams.delete("__onyx_nav");history.replaceState(history.state,"",clean.href);}}catch{}
   const navKey="deep-reserve-nav-v4:"+siteRoot.href;
   const navState=new Set();
@@ -1011,10 +1011,6 @@
     records.push({...entry,ancestors,link});
     if(!entry.path.includes("#"))pageLinks.set(entry.path,link);
   }
-  const finder=node("div","nav-finder");
-  const search=node("input","nav-search");search.type="search";search.placeholder="Find a page…";search.setAttribute("aria-label","Find a page");search.setAttribute("autocomplete","off");
-  const resultList=node("div","nav-search-results");resultList.hidden=true;resultList.setAttribute("aria-live","polite");
-  finder.append(search,resultList);sidebar.append(finder);
   const globalNav=node("nav","nav-catalogue");globalNav.setAttribute("aria-label","Browse by subject");sidebar.append(globalNav);
   const home=makeLink("index.html","Home","navbtn nav-home");globalNav.append(home);
   catalogue.forEach(group=>addCard(globalNav,group,[]));
@@ -1069,27 +1065,6 @@
     crumb.append(node("span","nav-crumb-separator","/"),node("span","nav-crumb-current",currentRecord.title));crumb.lastChild.setAttribute("aria-current","page");
     const existing=main.querySelector(":scope > .crumb");if(existing)existing.replaceWith(crumb);else main.prepend(crumb);
   }
-  function normalized(str){return str.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
-  const searchable=records.map(r=>({...r,hay:normalized([r.title,r.aliases||"",r.number||"",...r.ancestors].join(" ")),normalizedTitle:normalized(r.title)}));
-  function find(){
-    const q=normalized(search.value),tokens=q.split(" ").filter(Boolean);
-    resultList.replaceChildren();globalNav.hidden=!!tokens.length;localNav.hidden=!!tokens.length;roleKey.hidden=!!tokens.length;resultList.hidden=!tokens.length;
-    if(!tokens.length)return;
-    const matches=searchable.filter(r=>tokens.every(t=>r.hay.includes(t))).sort((a,b)=>{
-      const score=r=>r.normalizedTitle===q?0:r.normalizedTitle.startsWith(q)?1:r.normalizedTitle.includes(q)?2:tokens.every(t=>r.normalizedTitle.includes(t))?3:4;
-      return score(a)-score(b)||a.title.localeCompare(b.title);
-    });
-    resultList.append(node("div","nav-search-count",matches.length?matches.length+" matching "+(matches.length===1?"page":"pages"):"No matching pages"));
-    for(const r of matches){
-      const a=makeLink(r.path,r.number?r.number+" · "+r.title:r.title,"navbtn nav-search-result");
-      a.append(node("small","nav-search-context",r.ancestors.join(" / ")));resultList.append(a);
-    }
-  }
-  search.addEventListener("input",find);
-  search.addEventListener("keydown",e=>{
-    if(e.key==="Escape"){search.value="";find();}
-    if(e.key==="Enter"){const first=resultList.querySelector("a");if(first){e.preventDefault();first.click();}}
-  });
   function highlightHash(){
     let hash="";try{hash=decodeURIComponent(location.hash.slice(1));}catch{}
     for(const r of records)if(r.path.includes("#")){
@@ -1136,5 +1111,6 @@
     if(animateNow())setTimeout(go,380);else go();
   });
   window.addEventListener("pageshow",e=>{if(e.persisted){intent++;document.body.classList.remove("nav-page-leaving");refreshSection();}});
+  const searchScript=document.createElement("script");searchScript.src=new URL("assets/search.js?v=1",siteRoot).href;searchScript.dataset.onyxSearch="";document.head.append(searchScript);
   for(const wrap of document.querySelectorAll(".geo-table-wrap")){wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label","Scrollable reference table");}
 })();
