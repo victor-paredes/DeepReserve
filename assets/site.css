@@ -369,3 +369,44 @@ body.nav-page-leaving main.content{animation:onyx-main-exit var(--onyx-content-e
 :root[data-onyx-motion=reduce] main.content{animation:none!important;transition:none!important}
 :root[data-onyx-motion=reduce] body.nav-page-leaving main.content{opacity:1}
 @media print{main.content{animation:none!important;opacity:1!important}}
+
+/* Site-wide subject navigation — page hierarchy and local headings are separate. */
+#side .nav-finder{position:relative;margin:0 0 13px}
+#side .nav-search{box-sizing:border-box;width:100%;min-width:0;min-height:42px;padding:9px 12px;background:#0d2031;color:var(--ui-text);border:1px solid #496b91;border-radius:4px;font:400 14px/1.3 var(--body-font)}
+#side .nav-search::placeholder{color:#a1b7cc}
+#side .nav-search:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#side .nav-catalogue[hidden],#side .nav-local[hidden],#side .nav-role-legend[hidden],#side .nav-search-results[hidden]{display:none!important}
+#side .nav-catalogue>.nav-catalogue-group{margin:7px 0}
+#side .nav-catalogue-group>summary,#side .nav-local-branch>summary,#side .nav-role-legend>summary{border:1px solid #365676;border-radius:3px;background:linear-gradient(180deg,#243b52,#13283b);min-height:40px;padding:4px 7px;gap:5px;align-items:center}
+#side .nav-group-label{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;font:700 13px/1.3 var(--title-font);color:#dcecff;padding:5px 4px}
+#side .nav-catalogue-group[data-nav-expanded="true"]>summary{background:#1a3543;border-color:#658576}
+#side .nav-catalogue-list{margin:6px 0 6px 8px;padding-left:5px}
+#side .nav-catalogue-list .nav-catalogue-group>summary{min-height:34px;background:#14283b;border-color:#30485e}
+#side .nav-catalogue-list .nav-group-label{font:600 12px/1.35 var(--body-font);color:#c7d8e8}
+#side .nav-catalogue-list .navbtn{white-space:normal;gap:6px;min-height:34px;padding:7px 8px}
+#side .nav-catalogue-list .navbtn .num{flex:0 0 28px}
+#side .nav-home{margin-bottom:9px}
+#side .nav-local{margin-top:18px;padding-top:13px;border-top:1px solid #365577}
+#side .nav-local-list{margin-left:3px;padding-left:4px}
+#side .nav-local-list .nav-section-link{padding-left:calc(9px + var(--heading-depth,0)*10px);font-size:12px}
+#side .nav-role-legend{margin-top:12px}
+#side .nav-role-line{display:flex;align-items:center;gap:7px;font:400 12px/1.5 var(--body-font);padding:4px 0}
+#side .nav-search-count{color:var(--ui-muted);font-size:12px;padding:8px 2px 4px}
+#side .nav-search-result{display:flex;align-items:flex-start;flex-direction:column;gap:3px;min-height:48px;padding:8px 10px}
+#side .nav-search-result small{display:block;color:#9ab2ce;font:400 10px/1.3 var(--body-font)}
+.nav-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:#a0bad1;line-height:1.45}
+.nav-breadcrumb a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.nav-crumb-separator{color:#7892a9}.nav-crumb-current{color:#d9e8f5}
+.site-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 30px}
+.site-topic-card{background:var(--panel);border:1px solid var(--line);border-radius:6px;min-width:0;padding:17px 18px}
+.site-topic-card h2,.site-topic-card h3{margin:0 0 12px;font-size:clamp(17px,2vw,21px);line-height:1.25}
+.site-topic-card h2 a,.site-topic-card h3 a{text-decoration:none;color:#e1eefb}
+.site-topic-card ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.site-topic-card li{padding:0;margin:0}
+.site-topic-card li a{display:block;border-left:2px solid #4e6b80;padding:5px 8px;color:var(--green);text-decoration:none;line-height:1.45;background:rgba(14,30,44,.35)}
+.site-topic-card li a:hover{color:#f1f7ff;background:#213b4e;border-color:var(--green)}
+.site-topic-card li a:focus-visible{outline-offset:1px}
+.site-topic-card li a.featured{border-color:var(--green);font-weight:700}
+@media(max-width:810px){#side .nav-catalogue-group>summary,#side .nav-local-branch>summary,#side .nav-role-legend>summary{min-height:44px}#side .nav-catalogue-list .navbtn{min-height:42px}.site-topic-grid{gap:10px}}
+@media(max-width:560px){.site-topic-grid{grid-template-columns:minmax(0,1fr)}.site-topic-card{padding:14px}}
+@media print{.site-topic-card{background:white!important;border-color:#ccc;break-inside:avoid}.site-topic-card li a,.site-topic-card h2 a,.site-topic-card h3 a{color:#222!important;background:none!important}}

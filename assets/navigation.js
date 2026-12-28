@@ -31,143 +31,856 @@
     brand.replaceChildren(home,caption);
   }
 
-  sidebar.innerHTML = `
-<div class="navlabel">Deep Reserve</div>
-<a class="navbtn" data-link="index.html" href="index.html">Game overview</a>
-<a class="navbtn" data-link="pages/onyx.html" href="pages/onyx.html">Onyx geography &amp; science</a>
-<a class="navbtn" data-link="pages/geography.html" href="pages/geography.html">Geography</a>
-<a class="navbtn" data-link="pages/fauna.html" href="pages/fauna.html">Fauna</a>
-<a class="navbtn" data-link="pages/technology.html" href="pages/technology.html">Technology</a>
-<section class="role-key" aria-labelledby="role-key-title">
-  <h2 id="role-key-title">Role key</h2>
-  <ul>
-    <li><span class="role-dot" style="background:#d4a94f" aria-hidden="true"></span>Administrator</li>
-    <li><span class="role-dot" style="background:#7ab9c4" aria-hidden="true"></span>Research &amp; Development</li>
-    <li><span class="role-dot" style="background:#ce7866" aria-hidden="true"></span>Security Advisor</li>
-    <li><span class="role-dot" style="background:#85b47d" aria-hidden="true"></span>Civilian Affairs</li>
-  </ul>
-</section>
-<div class="navlabel">Campaign</div>
-<a class="navbtn" data-link="pages/campaign.html" href="pages/campaign.html">Campaign overview</a>
-<details class="chapter" data-chapter="1">
-  <summary><a class="actbtn" data-link="pages/chapter-1.html" href="pages/chapter-1.html"><span>A Foothold on Onyx<br><small>Winter · 01–10</small></span></a></summary>
-  <div class="missionlist">
-    <a class="navbtn" data-link="pages/mission-01.html" href="pages/mission-01.html"><span class="num">01</span><span class="role-dot" style="background:#7ab9c4"></span>First Light</a>
-    <a class="navbtn" data-link="pages/mission-02.html" href="pages/mission-02.html"><span class="num">02</span><span class="role-dot" style="background:#ce7866"></span>Whiteout</a>
-    <a class="navbtn" data-link="pages/mission-03.html" href="pages/mission-03.html"><span class="num">03</span><span class="role-dot" style="background:#ce7866"></span>Something in the Snow</a>
-    <a class="navbtn" data-link="pages/mission-04.html" href="pages/mission-04.html"><span class="num">04</span><span class="role-dot" style="background:#7ab9c4"></span>A Breath of Onyx</a>
-    <a class="navbtn" data-link="pages/mission-05.html" href="pages/mission-05.html"><span class="num">05</span><span class="role-dot" style="background:#d4a94f"></span>The First Foothold</a>
-    <a class="navbtn" data-link="pages/mission-06.html" href="pages/mission-06.html"><span class="num">06</span><span class="role-dot" style="background:#d4a94f"></span>A Private Discovery</a>
-    <a class="navbtn" data-link="pages/mission-07.html" href="pages/mission-07.html"><span class="num">07</span><span class="role-dot" style="background:#7ab9c4"></span>Beneath the Snow</a>
-    <a class="navbtn" data-link="pages/mission-08.html" href="pages/mission-08.html"><span class="num">08</span><span class="role-dot" style="background:#7ab9c4"></span>Proof of Concept</a>
-    <a class="navbtn" data-link="pages/mission-09.html" href="pages/mission-09.html"><span class="num">09</span><span class="role-dot" style="background:#d4a94f"></span>A Commercial Interest</a>
-    <a class="navbtn" data-link="pages/mission-10.html" href="pages/mission-10.html"><span class="num">10</span><span class="role-dot" style="background:#85b47d"></span>Winter Quarters</a>
-  </div>
-</details>
-<details class="chapter" data-chapter="2">
-  <summary><a class="actbtn" data-link="pages/chapter-2.html" href="pages/chapter-2.html"><span>The Thaw<br><small>Early spring · 11–16</small></span></a></summary>
-  <div class="missionlist">
-    <div class="branch-name">B1 · Route A</div>
-    <a class="navbtn" data-link="pages/mission-11a.html" href="pages/mission-11a.html"><span class="num">11A</span><span class="role-dot" style="background:#85b47d"></span>A Shared Future</a>
-    <a class="navbtn" data-link="pages/mission-12a.html" href="pages/mission-12a.html"><span class="num">12A</span><span class="role-dot" style="background:#d4a94f"></span>Mutual Obligations</a>
-    <div class="branch-name">B1 · Route B</div>
-    <a class="navbtn" data-link="pages/mission-11b.html" href="pages/mission-11b.html"><span class="num">11B</span><span class="role-dot" style="background:#85b47d"></span>Beyond the Outpost</a>
-    <a class="navbtn" data-link="pages/mission-12b.html" href="pages/mission-12b.html"><span class="num">12B</span><span class="role-dot" style="background:#ce7866"></span>The Supply Route</a>
-    <a class="navbtn" data-link="pages/mission-13.html" href="pages/mission-13.html"><span class="num">13</span><span class="role-dot" style="background:#7ab9c4"></span>An Unexpected Reaction</a>
-    <a class="navbtn" data-link="pages/mission-14.html" href="pages/mission-14.html"><span class="num">14</span><span class="role-dot" style="background:#7ab9c4"></span>Seasonal Chemistry</a>
-    <div class="branch-name">B2 · Route A</div>
-    <a class="navbtn" data-link="pages/mission-15a.html" href="pages/mission-15a.html"><span class="num">15A</span><span class="role-dot" style="background:#d4a94f"></span>Terms of Delivery</a>
-    <a class="navbtn" data-link="pages/mission-16a.html" href="pages/mission-16a.html"><span class="num">16A</span><span class="role-dot" style="background:#ce7866"></span>The Freight Corridor</a>
-    <div class="branch-name">B2 · Route B</div>
-    <a class="navbtn" data-link="pages/mission-15b.html" href="pages/mission-15b.html"><span class="num">15B</span><span class="role-dot" style="background:#7ab9c4"></span>Experimental Production</a>
-    <a class="navbtn" data-link="pages/mission-16b.html" href="pages/mission-16b.html"><span class="num">16B</span><span class="role-dot" style="background:#d4a94f"></span>Commercial Scale</a>
-  </div>
-</details>
-<details class="chapter" data-chapter="3">
-  <summary><a class="actbtn" data-link="pages/chapter-3.html" href="pages/chapter-3.html"><span>The Opening Frontier<br><small>Late spring · 17–22</small></span></a></summary>
-  <div class="missionlist">
-    <a class="navbtn" data-link="pages/mission-17.html" href="pages/mission-17.html"><span class="num">17</span><span class="role-dot" style="background:#85b47d"></span>New Arrivals</a>
-    <a class="navbtn" data-link="pages/mission-18.html" href="pages/mission-18.html"><span class="num">18</span><span class="role-dot" style="background:#85b47d"></span>The Habitable Frontier</a>
-    <a class="navbtn" data-link="pages/mission-19.html" href="pages/mission-19.html"><span class="num">19</span><span class="role-dot" style="background:#d4a94f"></span>A Place on the Map</a>
-    <a class="navbtn" data-link="pages/mission-20.html" href="pages/mission-20.html"><span class="num">20</span><span class="role-dot" style="background:#d4a94f"></span>Competing Claims</a>
-    <div class="branch-name">B3 · Route A</div>
-    <a class="navbtn" data-link="pages/mission-21a.html" href="pages/mission-21a.html"><span class="num">21A</span><span class="role-dot" style="background:#85b47d"></span>Public Commitments</a>
-    <a class="navbtn" data-link="pages/mission-22a.html" href="pages/mission-22a.html"><span class="num">22A</span><span class="role-dot" style="background:#d4a94f"></span>Recognized Rights</a>
-    <div class="branch-name">B3 · Route B</div>
-    <a class="navbtn" data-link="pages/mission-21b.html" href="pages/mission-21b.html"><span class="num">21B</span><span class="role-dot" style="background:#ce7866"></span>Contested Property</a>
-    <a class="navbtn" data-link="pages/mission-22b.html" href="pages/mission-22b.html"><span class="num">22B</span><span class="role-dot" style="background:#ce7866"></span>Maintaining Operations</a>
-  </div>
-</details>
-<details class="chapter" data-chapter="4">
-  <summary><a class="actbtn" data-link="pages/chapter-4.html" href="pages/chapter-4.html"><span>The Heat of Industry<br><small>Summer · 23–28</small></span></a></summary>
-  <div class="missionlist">
-    <a class="navbtn" data-link="pages/mission-23.html" href="pages/mission-23.html"><span class="num">23</span><span class="role-dot" style="background:#7ab9c4"></span>The Changing Ground</a>
-    <a class="navbtn" data-link="pages/mission-24.html" href="pages/mission-24.html"><span class="num">24</span><span class="role-dot" style="background:#7ab9c4"></span>A Living Frontier</a>
-    <a class="navbtn" data-link="pages/mission-25.html" href="pages/mission-25.html"><span class="num">25</span><span class="role-dot" style="background:#85b47d"></span>Downwind</a>
-    <a class="navbtn" data-link="pages/mission-26.html" href="pages/mission-26.html"><span class="num">26</span><span class="role-dot" style="background:#85b47d"></span>The Summer Rains</a>
-    <div class="branch-name">B4 · Route A</div>
-    <a class="navbtn" data-link="pages/mission-27a.html" href="pages/mission-27a.html"><span class="num">27A</span><span class="role-dot" style="background:#d4a94f"></span>The Cost of Recovery</a>
-    <a class="navbtn" data-link="pages/mission-28a.html" href="pages/mission-28a.html"><span class="num">28A</span><span class="role-dot" style="background:#85b47d"></span>A Community Preserved</a>
-    <div class="branch-name">B4 · Route B</div>
-    <a class="navbtn" data-link="pages/mission-27b.html" href="pages/mission-27b.html"><span class="num">27B</span><span class="role-dot" style="background:#ce7866"></span>The Withdrawal</a>
-    <a class="navbtn" data-link="pages/mission-28b.html" href="pages/mission-28b.html"><span class="num">28B</span><span class="role-dot" style="background:#85b47d"></span>Higher Ground</a>
-  </div>
-</details>
-<details class="chapter" data-chapter="5">
-  <summary><a class="actbtn" data-link="pages/chapter-5.html" href="pages/chapter-5.html"><span>Interests Beyond Commerce<br><small>Early autumn · 29–34</small></span></a></summary>
-  <div class="missionlist">
-    <a class="navbtn" data-link="pages/mission-29.html" href="pages/mission-29.html"><span class="num">29</span><span class="role-dot" style="background:#7ab9c4"></span>Before the Settlements</a>
-    <a class="navbtn" data-link="pages/mission-30.html" href="pages/mission-30.html"><span class="num">30</span><span class="role-dot" style="background:#7ab9c4"></span>The Deep Network</a>
-    <a class="navbtn" data-link="pages/mission-31.html" href="pages/mission-31.html"><span class="num">31</span><span class="role-dot" style="background:#d4a94f"></span>A Network of Interests</a>
-    <a class="navbtn" data-link="pages/mission-32.html" href="pages/mission-32.html"><span class="num">32</span><span class="role-dot" style="background:#d4a94f"></span>The Proposal</a>
-    <div class="branch-name">B5 · Route A</div>
-    <a class="navbtn" data-link="pages/mission-33a.html" href="pages/mission-33a.html"><span class="num">33A</span><span class="role-dot" style="background:#d4a94f"></span>Founding Interests</a>
-    <a class="navbtn" data-link="pages/mission-34a.html" href="pages/mission-34a.html"><span class="num">34A</span><span class="role-dot" style="background:#ce7866"></span>A Common Responsibility</a>
-    <div class="branch-name">B5 · Route B</div>
-    <a class="navbtn" data-link="pages/mission-33b.html" href="pages/mission-33b.html"><span class="num">33B</span><span class="role-dot" style="background:#d4a94f"></span>Our Own Position</a>
-    <a class="navbtn" data-link="pages/mission-34b.html" href="pages/mission-34b.html"><span class="num">34B</span><span class="role-dot" style="background:#ce7866"></span>Independent Interests</a>
-  </div>
-</details>
-<details class="chapter" data-chapter="6">
-  <summary><a class="actbtn" data-link="pages/chapter-6.html" href="pages/chapter-6.html"><span>A Permanent Presence<br><small>Late autumn · 35–40</small></span></a></summary>
-  <div class="missionlist">
-    <a class="navbtn" data-link="pages/mission-35.html" href="pages/mission-35.html"><span class="num">35</span><span class="role-dot" style="background:#85b47d"></span>The People Who Stayed</a>
-    <a class="navbtn" data-link="pages/mission-36.html" href="pages/mission-36.html"><span class="num">36</span><span class="role-dot" style="background:#85b47d"></span>A Permanent Community</a>
-    <a class="navbtn" data-link="pages/mission-37.html" href="pages/mission-37.html"><span class="num">37</span><span class="role-dot" style="background:#ce7866"></span>The Territories Between</a>
-    <a class="navbtn" data-link="pages/mission-38.html" href="pages/mission-38.html"><span class="num">38</span><span class="role-dot" style="background:#7ab9c4"></span>The Next Generation</a>
-    <a class="navbtn" data-link="pages/mission-39.html" href="pages/mission-39.html"><span class="num">39</span><span class="role-dot" style="background:#d4a94f"></span>The Regional Charter</a>
-    <a class="navbtn" data-link="pages/mission-40.html" href="pages/mission-40.html"><span class="num">40</span><span class="role-dot" style="background:#d4a94f"></span>Deep Reserve</a>
-  </div>
-</details>
-<div class="navlabel">World and narrative</div>
-<a class="navbtn" data-link="pages/world-premise.html" href="pages/world-premise.html">Premise and historical scope</a>
-<a class="navbtn" data-link="pages/world-architecture.html" href="pages/world-architecture.html">Campaign architecture</a>
-<a class="navbtn" data-link="pages/world-canon.html" href="pages/world-canon.html">Fixed events vs. simulated consequences</a>
-<a class="navbtn" data-link="pages/world-worldstate.html" href="pages/world-worldstate.html">World state, economy and agency</a>
-<a class="navbtn" data-link="pages/world-philosophy.html" href="pages/world-philosophy.html">Varden’s philosophy and narrative function</a>
-<a class="navbtn" data-link="pages/world-relationships.html" href="pages/world-relationships.html">Hidden stakeholder relationships</a>
-<a class="navbtn" data-link="pages/world-ending.html" href="pages/world-ending.html">Closing and sequel continuity</a>
-<a class="navbtn" data-link="pages/world-onyx.html" href="pages/world-onyx.html">Onyx: deep conduits and terraforming</a>
-<a class="navbtn" data-link="pages/world-narration.html" href="pages/world-narration.html">Opening narrative device</a>
-<a class="navbtn" data-link="pages/characters.html" href="pages/characters.html">Characters &amp; stakeholders</a>
-<a class="navbtn" data-link="pages/branches.html" href="pages/branches.html">Branching paths</a>
-  `;
-  // Version the actual HTML navigation as well as its assets: cached older
-  // documents can otherwise reintroduce the old sidebar on the next click.
-  const PAGE_REVISION="whorl-grazer-1";
-  try {
-    const clean=new URL(location.href);
-    if(clean.searchParams.has("__onyx_nav")){
-      clean.searchParams.delete("__onyx_nav");
-      history.replaceState(history.state,"",clean.href);
-    }
-  } catch {}
-  const current = document.body.dataset.page;
-  const navKey = "deep-reserve-nav-v3:" + siteRoot.href;
-  const pageBranches = new Map();
-  const headingLinks = new Map();
-  const navState = new Set();
-  try { for (const key of JSON.parse(sessionStorage.getItem(navKey)||"[]")) navState.add(key); } catch {}
+
+  // This catalogue is the single source of truth for site-level navigation.
+  // Existing documents and in-page URLs are deliberately preserved.
+  const catalogue = [
+  {
+    "title": "Game design",
+    "items": [
+      {
+        "title": "Overview & player roles",
+        "items": [
+          {
+            "path": "index.html",
+            "title": "Game overview",
+            "aliases": ""
+          },
+          {
+            "path": "pages/overview-executive.html",
+            "title": "Game at a glance",
+            "aliases": ""
+          },
+          {
+            "path": "pages/overview-game-identity.html",
+            "title": "Design philosophy",
+            "aliases": ""
+          },
+          {
+            "path": "pages/overview-game-roles.html",
+            "title": "Four playable roles",
+            "aliases": "administrator research development security civilian affairs"
+          },
+          {
+            "path": "pages/overview-game-setting.html",
+            "title": "Setting & frontier",
+            "aliases": ""
+          }
+        ]
+      },
+      {
+        "title": "Game systems",
+        "items": [
+          {
+            "path": "pages/overview-game-scales.html",
+            "title": "Regional & local maps",
+            "aliases": ""
+          },
+          {
+            "path": "pages/overview-game-loop.html",
+            "title": "Core gameplay loop",
+            "aliases": ""
+          },
+          {
+            "path": "pages/overview-game-environment.html",
+            "title": "Environmental simulation",
+            "aliases": "weather temperature wind pollution"
+          },
+          {
+            "path": "pages/overview-game-economy.html",
+            "title": "Economy, mining & logistics",
+            "aliases": "harvester refinery resources"
+          },
+          {
+            "path": "pages/overview-game-science.html",
+            "title": "Research & discovery",
+            "aliases": ""
+          },
+          {
+            "path": "pages/overview-game-citizens.html",
+            "title": "People & settlements",
+            "aliases": ""
+          },
+          {
+            "path": "pages/overview-game-combat.html",
+            "title": "Combat & security",
+            "aliases": ""
+          },
+          {
+            "path": "pages/overview-game-stakeholders.html",
+            "title": "Stakeholders, rights & consequences",
+            "aliases": ""
+          },
+          {
+            "path": "pages/overview-game-modes.html",
+            "title": "Game modes & multiplayer",
+            "aliases": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Onyx · planet & life",
+    "items": [
+      {
+        "title": "Planet & atmosphere",
+        "items": [
+          {
+            "path": "pages/onyx.html",
+            "title": "Planet overview",
+            "aliases": ""
+          },
+          {
+            "path": "pages/onyx-executive.html",
+            "title": "Planet at a glance",
+            "aliases": ""
+          },
+          {
+            "path": "pages/onyx-origin.html",
+            "title": "Planetary origin",
+            "aliases": ""
+          },
+          {
+            "path": "pages/onyx-layers.html",
+            "title": "Atmospheric atlas & vertical layers",
+            "aliases": "pressure temperature lightning gravity altitude clouds"
+          },
+          {
+            "path": "pages/onyx-chemistry.html",
+            "title": "Atmospheric chemistry & sky colors",
+            "aliases": "molecular models aurora"
+          }
+        ]
+      },
+      {
+        "title": "Geography & resources",
+        "items": [
+          {
+            "path": "pages/geography.html",
+            "title": "Geography overview",
+            "aliases": ""
+          },
+          {
+            "path": "pages/onyx-aeroliths.html",
+            "title": "Floating islands & aeroliths",
+            "aliases": "lattice buoyancy"
+          },
+          {
+            "path": "pages/geography-brine-pools.html",
+            "title": "Brine pools",
+            "aliases": ""
+          },
+          {
+            "path": "pages/onyx-resources.html",
+            "title": "Mineral deposits & resources",
+            "aliases": ""
+          }
+        ]
+      },
+      {
+        "title": "Ecology & fauna",
+        "items": [
+          {
+            "path": "pages/fauna.html",
+            "title": "Fauna overview",
+            "aliases": ""
+          },
+          {
+            "path": "pages/fauna-veil-drifters.html",
+            "title": "Veil Drifters",
+            "aliases": ""
+          },
+          {
+            "path": "pages/fauna-brine-leech.html",
+            "title": "Brine Leech",
+            "aliases": ""
+          },
+          {
+            "path": "pages/fauna-whorl-grazer.html",
+            "title": "Whorl Grazer",
+            "aliases": ""
+          },
+          {
+            "path": "pages/onyx-luminescence.html",
+            "title": "Bioluminescence & native life",
+            "aliases": "luminous biosphere lumenveil"
+          }
+        ]
+      },
+      {
+        "title": "Terraforming & science",
+        "items": [
+          {
+            "path": "pages/onyx-mechanics.html",
+            "title": "Operations & terraforming",
+            "aliases": ""
+          },
+          {
+            "path": "pages/world-onyx.html",
+            "title": "Deep conduits & terraforming",
+            "aliases": ""
+          },
+          {
+            "path": "pages/onyx-sources.html",
+            "title": "Planetary science references",
+            "aliases": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Technology & equipment",
+    "items": [
+      {
+        "path": "pages/technology.html",
+        "title": "Technology overview",
+        "aliases": ""
+      },
+      {
+        "title": "Suits & personal equipment",
+        "items": [
+          {
+            "path": "pages/technology-suits.html",
+            "title": "Environmental protection suits (EPS)",
+            "aliases": "space suits armor science suit outrider security vanguard"
+          },
+          {
+            "path": "pages/technology-suits.html#science-suit",
+            "title": "Science field suit",
+            "aliases": "research civilian"
+          },
+          {
+            "path": "pages/technology-suits.html#outrider-suit",
+            "title": "Outrider suit",
+            "aliases": "vanguard security armor rescue tactical environmental suit OTES"
+          },
+          {
+            "path": "pages/onyx-equipment.html",
+            "title": "Personnel & field equipment",
+            "aliases": "industrial EPS aerostat deep vehicle"
+          }
+        ]
+      },
+      {
+        "title": "Buildings, vehicles & infrastructure",
+        "items": [
+          {
+            "path": "pages/technology-mobility.html",
+            "title": "Mobile HQ, Citadel & expedition systems",
+            "aliases": "settlement base docking vehicles"
+          },
+          {
+            "path": "pages/technology-construction.html",
+            "title": "Robotic construction",
+            "aliases": "rail welder scaffolding"
+          },
+          {
+            "path": "pages/technology-power.html",
+            "title": "Power & cables",
+            "aliases": "electricity distribution anchors"
+          }
+        ]
+      },
+      {
+        "title": "Materials, repair & development",
+        "items": [
+          {
+            "path": "pages/technology-materials.html",
+            "title": "Peryn™ structural composites",
+            "aliases": "polymer plastic armor"
+          },
+          {
+            "path": "pages/technology-performance.html",
+            "title": "Strength & durability",
+            "aliases": ""
+          },
+          {
+            "path": "pages/technology-maintenance.html",
+            "title": "Damage, repair & reuse",
+            "aliases": ""
+          },
+          {
+            "path": "pages/technology-development.html",
+            "title": "Technology development",
+            "aliases": ""
+          },
+          {
+            "path": "pages/technology-research.html",
+            "title": "Engineering references",
+            "aliases": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Story & characters",
+    "items": [
+      {
+        "title": "World & narrative",
+        "items": [
+          {
+            "path": "pages/world-premise.html",
+            "title": "Premise & historical scope",
+            "aliases": ""
+          },
+          {
+            "path": "pages/world-narration.html",
+            "title": "Opening narrative & letters",
+            "aliases": ""
+          },
+          {
+            "path": "pages/world-philosophy.html",
+            "title": "Varden’s philosophy",
+            "aliases": ""
+          },
+          {
+            "path": "pages/world-worldstate.html",
+            "title": "World state, economy & agency",
+            "aliases": ""
+          },
+          {
+            "path": "pages/world-relationships.html",
+            "title": "Hidden stakeholder relationships",
+            "aliases": ""
+          }
+        ]
+      },
+      {
+        "title": "Characters & factions",
+        "items": [
+          {
+            "path": "pages/characters.html",
+            "title": "Character overview",
+            "aliases": ""
+          },
+          {
+            "path": "pages/characters-elias-varden.html",
+            "title": "Elias Varden",
+            "aliases": ""
+          },
+          {
+            "path": "pages/characters-the-independent-landowner.html",
+            "title": "The Independent Landowner",
+            "aliases": ""
+          },
+          {
+            "path": "pages/characters-deep-reserve-administrator.html",
+            "title": "Deep Reserve Administrator",
+            "aliases": ""
+          },
+          {
+            "path": "pages/characters-r-d-director.html",
+            "title": "R&D Director",
+            "aliases": ""
+          },
+          {
+            "path": "pages/characters-security-advisor.html",
+            "title": "Security Advisor",
+            "aliases": ""
+          },
+          {
+            "path": "pages/characters-civilian-affairs-director.html",
+            "title": "Civilian Affairs Director",
+            "aliases": ""
+          },
+          {
+            "path": "pages/characters-government-representative.html",
+            "title": "Government Representative",
+            "aliases": ""
+          },
+          {
+            "path": "pages/characters-independent-research-institution.html",
+            "title": "Independent Research Institution",
+            "aliases": ""
+          },
+          {
+            "path": "pages/characters-conservation-and-scientific-groups.html",
+            "title": "Conservation and scientific groups",
+            "aliases": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Campaign",
+    "items": [
+      {
+        "path": "pages/campaign.html",
+        "title": "Campaign overview",
+        "aliases": ""
+      },
+      {
+        "path": "pages/campaign-structure.html",
+        "title": "Campaign structure",
+        "aliases": ""
+      },
+      {
+        "path": "pages/campaign-chapters.html",
+        "title": "Chapter index",
+        "aliases": ""
+      },
+      {
+        "path": "pages/world-architecture.html",
+        "title": "Campaign architecture",
+        "aliases": ""
+      },
+      {
+        "path": "pages/world-canon.html",
+        "title": "Canon & simulated consequences",
+        "aliases": ""
+      },
+      {
+        "title": "Chapters & missions",
+        "items": [
+          {
+            "title": "Chapter 1 · A Foothold on Onyx",
+            "items": [
+              {
+                "path": "pages/chapter-1.html",
+                "title": "Chapter 1 overview",
+                "aliases": "Winter · 01–10"
+              },
+              {
+                "path": "pages/mission-01.html",
+                "title": "First Light",
+                "number": "01",
+                "color": "#7ab9c4"
+              },
+              {
+                "path": "pages/mission-02.html",
+                "title": "Whiteout",
+                "number": "02",
+                "color": "#ce7866"
+              },
+              {
+                "path": "pages/mission-03.html",
+                "title": "Something in the Snow",
+                "number": "03",
+                "color": "#ce7866"
+              },
+              {
+                "path": "pages/mission-04.html",
+                "title": "A Breath of Onyx",
+                "number": "04",
+                "color": "#7ab9c4"
+              },
+              {
+                "path": "pages/mission-05.html",
+                "title": "The First Foothold",
+                "number": "05",
+                "color": "#d4a94f"
+              },
+              {
+                "path": "pages/mission-06.html",
+                "title": "A Private Discovery",
+                "number": "06",
+                "color": "#d4a94f"
+              },
+              {
+                "path": "pages/mission-07.html",
+                "title": "Beneath the Snow",
+                "number": "07",
+                "color": "#7ab9c4"
+              },
+              {
+                "path": "pages/mission-08.html",
+                "title": "Proof of Concept",
+                "number": "08",
+                "color": "#7ab9c4"
+              },
+              {
+                "path": "pages/mission-09.html",
+                "title": "A Commercial Interest",
+                "number": "09",
+                "color": "#d4a94f"
+              },
+              {
+                "path": "pages/mission-10.html",
+                "title": "Winter Quarters",
+                "number": "10",
+                "color": "#85b47d"
+              }
+            ]
+          },
+          {
+            "title": "Chapter 2 · The Thaw",
+            "items": [
+              {
+                "path": "pages/chapter-2.html",
+                "title": "Chapter 2 overview",
+                "aliases": "Early spring · 11–16"
+              },
+              {
+                "label": "B1 · Route A"
+              },
+              {
+                "path": "pages/mission-11a.html",
+                "title": "A Shared Future",
+                "number": "11A",
+                "color": "#85b47d"
+              },
+              {
+                "path": "pages/mission-12a.html",
+                "title": "Mutual Obligations",
+                "number": "12A",
+                "color": "#d4a94f"
+              },
+              {
+                "label": "B1 · Route B"
+              },
+              {
+                "path": "pages/mission-11b.html",
+                "title": "Beyond the Outpost",
+                "number": "11B",
+                "color": "#85b47d"
+              },
+              {
+                "path": "pages/mission-12b.html",
+                "title": "The Supply Route",
+                "number": "12B",
+                "color": "#ce7866"
+              },
+              {
+                "path": "pages/mission-13.html",
+                "title": "An Unexpected Reaction",
+                "number": "13",
+                "color": "#7ab9c4"
+              },
+              {
+                "path": "pages/mission-14.html",
+                "title": "Seasonal Chemistry",
+                "number": "14",
+                "color": "#7ab9c4"
+              },
+              {
+                "label": "B2 · Route A"
+              },
+              {
+                "path": "pages/mission-15a.html",
+                "title": "Terms of Delivery",
+                "number": "15A",
+                "color": "#d4a94f"
+              },
+              {
+                "path": "pages/mission-16a.html",
+                "title": "The Freight Corridor",
+                "number": "16A",
+                "color": "#ce7866"
+              },
+              {
+                "label": "B2 · Route B"
+              },
+              {
+                "path": "pages/mission-15b.html",
+                "title": "Experimental Production",
+                "number": "15B",
+                "color": "#7ab9c4"
+              },
+              {
+                "path": "pages/mission-16b.html",
+                "title": "Commercial Scale",
+                "number": "16B",
+                "color": "#d4a94f"
+              }
+            ]
+          },
+          {
+            "title": "Chapter 3 · The Opening Frontier",
+            "items": [
+              {
+                "path": "pages/chapter-3.html",
+                "title": "Chapter 3 overview",
+                "aliases": "Late spring · 17–22"
+              },
+              {
+                "path": "pages/mission-17.html",
+                "title": "New Arrivals",
+                "number": "17",
+                "color": "#85b47d"
+              },
+              {
+                "path": "pages/mission-18.html",
+                "title": "The Habitable Frontier",
+                "number": "18",
+                "color": "#85b47d"
+              },
+              {
+                "path": "pages/mission-19.html",
+                "title": "A Place on the Map",
+                "number": "19",
+                "color": "#d4a94f"
+              },
+              {
+                "path": "pages/mission-20.html",
+                "title": "Competing Claims",
+                "number": "20",
+                "color": "#d4a94f"
+              },
+              {
+                "label": "B3 · Route A"
+              },
+              {
+                "path": "pages/mission-21a.html",
+                "title": "Public Commitments",
+                "number": "21A",
+                "color": "#85b47d"
+              },
+              {
+                "path": "pages/mission-22a.html",
+                "title": "Recognized Rights",
+                "number": "22A",
+                "color": "#d4a94f"
+              },
+              {
+                "label": "B3 · Route B"
+              },
+              {
+                "path": "pages/mission-21b.html",
+                "title": "Contested Property",
+                "number": "21B",
+                "color": "#ce7866"
+              },
+              {
+                "path": "pages/mission-22b.html",
+                "title": "Maintaining Operations",
+                "number": "22B",
+                "color": "#ce7866"
+              }
+            ]
+          },
+          {
+            "title": "Chapter 4 · The Heat of Industry",
+            "items": [
+              {
+                "path": "pages/chapter-4.html",
+                "title": "Chapter 4 overview",
+                "aliases": "Summer · 23–28"
+              },
+              {
+                "path": "pages/mission-23.html",
+                "title": "The Changing Ground",
+                "number": "23",
+                "color": "#7ab9c4"
+              },
+              {
+                "path": "pages/mission-24.html",
+                "title": "A Living Frontier",
+                "number": "24",
+                "color": "#7ab9c4"
+              },
+              {
+                "path": "pages/mission-25.html",
+                "title": "Downwind",
+                "number": "25",
+                "color": "#85b47d"
+              },
+              {
+                "path": "pages/mission-26.html",
+                "title": "The Summer Rains",
+                "number": "26",
+                "color": "#85b47d"
+              },
+              {
+                "label": "B4 · Route A"
+              },
+              {
+                "path": "pages/mission-27a.html",
+                "title": "The Cost of Recovery",
+                "number": "27A",
+                "color": "#d4a94f"
+              },
+              {
+                "path": "pages/mission-28a.html",
+                "title": "A Community Preserved",
+                "number": "28A",
+                "color": "#85b47d"
+              },
+              {
+                "label": "B4 · Route B"
+              },
+              {
+                "path": "pages/mission-27b.html",
+                "title": "The Withdrawal",
+                "number": "27B",
+                "color": "#ce7866"
+              },
+              {
+                "path": "pages/mission-28b.html",
+                "title": "Higher Ground",
+                "number": "28B",
+                "color": "#85b47d"
+              }
+            ]
+          },
+          {
+            "title": "Chapter 5 · Interests Beyond Commerce",
+            "items": [
+              {
+                "path": "pages/chapter-5.html",
+                "title": "Chapter 5 overview",
+                "aliases": "Early autumn · 29–34"
+              },
+              {
+                "path": "pages/mission-29.html",
+                "title": "Before the Settlements",
+                "number": "29",
+                "color": "#7ab9c4"
+              },
+              {
+                "path": "pages/mission-30.html",
+                "title": "The Deep Network",
+                "number": "30",
+                "color": "#7ab9c4"
+              },
+              {
+                "path": "pages/mission-31.html",
+                "title": "A Network of Interests",
+                "number": "31",
+                "color": "#d4a94f"
+              },
+              {
+                "path": "pages/mission-32.html",
+                "title": "The Proposal",
+                "number": "32",
+                "color": "#d4a94f"
+              },
+              {
+                "label": "B5 · Route A"
+              },
+              {
+                "path": "pages/mission-33a.html",
+                "title": "Founding Interests",
+                "number": "33A",
+                "color": "#d4a94f"
+              },
+              {
+                "path": "pages/mission-34a.html",
+                "title": "A Common Responsibility",
+                "number": "34A",
+                "color": "#ce7866"
+              },
+              {
+                "label": "B5 · Route B"
+              },
+              {
+                "path": "pages/mission-33b.html",
+                "title": "Our Own Position",
+                "number": "33B",
+                "color": "#d4a94f"
+              },
+              {
+                "path": "pages/mission-34b.html",
+                "title": "Independent Interests",
+                "number": "34B",
+                "color": "#ce7866"
+              }
+            ]
+          },
+          {
+            "title": "Chapter 6 · A Permanent Presence",
+            "items": [
+              {
+                "path": "pages/chapter-6.html",
+                "title": "Chapter 6 overview",
+                "aliases": "Late autumn · 35–40"
+              },
+              {
+                "path": "pages/mission-35.html",
+                "title": "The People Who Stayed",
+                "number": "35",
+                "color": "#85b47d"
+              },
+              {
+                "path": "pages/mission-36.html",
+                "title": "A Permanent Community",
+                "number": "36",
+                "color": "#85b47d"
+              },
+              {
+                "path": "pages/mission-37.html",
+                "title": "The Territories Between",
+                "number": "37",
+                "color": "#ce7866"
+              },
+              {
+                "path": "pages/mission-38.html",
+                "title": "The Next Generation",
+                "number": "38",
+                "color": "#7ab9c4"
+              },
+              {
+                "path": "pages/mission-39.html",
+                "title": "The Regional Charter",
+                "number": "39",
+                "color": "#d4a94f"
+              },
+              {
+                "path": "pages/mission-40.html",
+                "title": "Deep Reserve",
+                "number": "40",
+                "color": "#d4a94f"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Choices & branches",
+        "items": [
+          {
+            "path": "pages/branches.html",
+            "title": "Branching paths overview",
+            "aliases": ""
+          },
+          {
+            "path": "pages/branches-b1-the-settlement-question.html",
+            "title": "B1 · The settlement question",
+            "aliases": ""
+          },
+          {
+            "path": "pages/branches-b2-purchasing-or-producing.html",
+            "title": "B2 · Purchasing or producing",
+            "aliases": ""
+          },
+          {
+            "path": "pages/branches-b3-recognition-or-opposition.html",
+            "title": "B3 · Recognition or opposition",
+            "aliases": ""
+          },
+          {
+            "path": "pages/branches-b4-preserve-or-relocate.html",
+            "title": "B4 · Preserve or relocate",
+            "aliases": ""
+          },
+          {
+            "path": "pages/branches-b5-the-political-question.html",
+            "title": "B5 · The political question",
+            "aliases": ""
+          }
+        ]
+      },
+      {
+        "path": "pages/world-ending.html",
+        "title": "Ending & sequel continuity",
+        "aliases": ""
+      }
+    ]
+  }
+];
+  const current=document.body.dataset.page || "index.html";
+  const PAGE_REVISION="structure-2";
+  try{const clean=new URL(location.href);if(clean.searchParams.has("__onyx_nav")){clean.searchParams.delete("__onyx_nav");history.replaceState(history.state,"",clean.href);}}catch{}
+  const navKey="deep-reserve-nav-v4:"+siteRoot.href;
+  const navState=new Set();
+  const headingLinks=new Map();
+  const pageLinks=new Map();
+  const records=[];
+  try{for(const key of JSON.parse(sessionStorage.getItem(navKey)||"[]"))navState.add(key);}catch{}
+  sidebar.replaceChildren();
   const node = (tag,cls,content) => {const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el;};
   const directBranches = parent => [...parent.children].filter(el=>el.matches("details[data-nav-key]"));
   const managed = el => el?.matches?.("details[data-nav-key]");
@@ -176,46 +889,38 @@
   /* The HTML heading outline is the source of truth. Existing section IDs
      take precedence; headings without IDs receive deterministic anchors.
      Exclude UI-component/internal headings and hero subtitles, not content. */
+  /*
+   * The global catalogue owns page links. The local TOC is intentionally
+   * editorial: authors opt in only substantial scroll destinations with
+   * data-nav-section on a heading or on its enclosing named section.
+   * All previously generated anchors still exist for incoming URLs, but
+   * summary cards, bullet groups, small headings and component labels do not
+   * automatically get sidebar buttons.
+   */
   function discoverSections(doc){
     const main=doc.querySelector("main");if(!main)return [];
-    const used=new Set([...doc.querySelectorAll("[id]")].map(el=>el.id)),root=[],stack=[];
+    const used=new Set([...doc.querySelectorAll("[id]")].map(el=>el.id)),root=[];
     for(const heading of main.querySelectorAll("h2,h3,h4,h5,h6")){
-      if(heading.closest("nav,aside,dialog,header,footer,[data-nav-ignore],[data-onyx-atlas],.hero,.game-hero,.tech-hero"))continue;
       const section=heading.closest("section"),first=section?.querySelector("h1,h2,h3,h4,h5,h6");
+      const optedIn=heading.hasAttribute("data-nav-section")||(section?.hasAttribute("data-nav-section")&&first===heading);
+      const ignored=heading.closest("nav,aside,dialog,header,footer,[data-nav-ignore],[data-onyx-atlas],.hero,.game-hero,.tech-hero");
+      if(ignored&&!optedIn)continue;
+      // Preserve the previous automatic-anchor algorithm even for headings
+      // which are not displayed in the navigation.
       const sectionTarget=section&&first===heading&&section.id&&!section.hasAttribute("data-page-body")?section:null;
       const target=sectionTarget||heading;
       const title=(heading.dataset.navTitle||(sectionTarget?.dataset.navTitle)||heading.textContent).trim().replace(/\s+/g," ");
       if(!title)continue;
       if(!target.id){let id="nav-"+slug(title),n=2;while(used.has(id))id="nav-"+slug(title)+"-"+n++;target.id=id;used.add(id);target.classList.add("nav-auto-anchor");}
-      const level=Number(heading.tagName.slice(1)),item={id:target.id,title,level,children:[],element:target};
-      while(stack.length&&stack.at(-1).level>=level)stack.pop();
-      (stack.length?stack.at(-1).children:root).push(item);stack.push(item);
+      if(optedIn)root.push({id:target.id,title,level:Number(heading.tagName.slice(1)),children:[],element:target});
     }
     return root;
   }
-  const flatten = items => items.flatMap(item=>[item,...flatten(item.children)]);
-  const localOutline=discoverSections(document);
-  const localItems=flatten(localOutline);
-  const outlineCache=new Map([[current,Promise.resolve(localOutline)]]);
-  /* Remote pages are read only when their disclosure is opened. Template
-     parsing keeps scripts and images inert; links resolve to real HTML pages. */
-  function getOutline(path){
-    if(!outlineCache.has(path)){
-      const task=fetch(new URL(path,siteRoot),{credentials:"same-origin"}).then(response=>{
-        if(!response.ok)throw new Error("Page unavailable");
-        return response.text();
-      }).then(html=>{
-        const template=document.createElement("template");template.innerHTML=html;
-        return discoverSections(template.content);
-      }).catch(err=>{outlineCache.delete(path);throw err;});
-      outlineCache.set(path,task);
-    }
-    return outlineCache.get(path);
-  }
-  // All generated levels share the same disclosure controller. Keep the
-  // native details open during exit so its content can animate to zero.
-  // Native named-details exclusivity is deliberately replaced with logical
-  // sibling state; otherwise the browser hides the previous branch instantly.
+  const catalogueAnchors=new Set();
+  function registerAnchors(entries){for(const entry of entries){if(entry.path?.startsWith(current+"#"))catalogueAnchors.add(entry.path.split("#")[1]);if(entry.items)registerAnchors(entry.items);}}
+  registerAnchors(catalogue);
+  const localOutline=discoverSections(document).filter(item=>!catalogueAnchors.has(item.id));
+  const localItems=localOutline;
   const disclosureStates=new WeakMap();
   let animateNavigation=false;
   const motionQuery=matchMedia("(prefers-reduced-motion: reduce)");
@@ -253,8 +958,7 @@
       }
       details.dataset.navExpanded="true";
       state.summary.setAttribute("aria-expanded","true");state.shell.inert=false;
-      const record=pageBranches.get(details.dataset.navKey);
-      if(record&&record.path!==current)loadBranch(record);
+
     }else{
       if(state.shell.contains(document.activeElement))state.summary.focus({preventScroll:true});
       details.dataset.navExpanded="false";
@@ -276,215 +980,161 @@
   function saveState(){
     try{sessionStorage.setItem(navKey,JSON.stringify([...sidebar.querySelectorAll('details[data-nav-key][data-nav-expanded="true"]')].map(d=>d.dataset.navKey)));}catch{}
   }
-  function showOutline(record,show){
-    const shell=record.outlineShell;
-    if(show&&shell.dataset.revealed!=="true"){
-      record.outline.hidden=false;
-      if(animateNow())shell.getBoundingClientRect();
-      shell.dataset.revealed="true";
-    }else if(!show){shell.dataset.revealed="false";record.outline.hidden=true;}
-  }
 
-  function renderOutline(items,parent,path){
-    for(const item of items){
-      const link=node("a","navbtn nav-section-link",item.title);
-      const url=new URL(path,siteRoot);url.hash=item.id;link.href=url.href;
-      link.dataset.section=item.id;link.dataset.sectionPage=path;
-      if(path===current)headingLinks.set(item.id,link);
-      if(!item.children.length){parent.append(link);continue;}
-      const details=node("details","chapter nav-section-branch"),summary=node("summary"),children=node("div","missionlist nav-section-list");
-      summary.append(link);details.append(summary,children);parent.append(details);
-      assignBranch(details,path+"#"+item.id);
-      renderOutline(item.children,children,path);
-    }
-  }
-  function installOutline(record,items){
-    if(record.loaded)return;
-    record.loaded=true;record.loading=false;
-    record.outline.replaceChildren();
-    renderOutline(items,record.outline,record.path);
-    showOutline(record,!!items.length);record.branch.removeAttribute("data-nav-loading");record.branch.querySelector(":scope > summary")?.removeAttribute("aria-busy");
-    if(!items.length&&!record.hasChildren){
-      // An empty page remains a normal navigation destination, with no
-      // misleading disclosure or placeholder.
-      const {branch,link}=record;branch.replaceWith(link);pageBranches.delete(record.path);
+  const makeLink=(path,title,cls="navbtn")=>{
+    const link=node("a",cls,title);
+    link.href=new URL(path,siteRoot).href;
+    link.dataset.link=path.split("#")[0];
+    if(path.includes("#"))link.dataset.section=path.split("#")[1];
+    return link;
+  };
+  function addCard(parent,entry,ancestors){
+    if(entry.label){parent.append(node("div","branch-name",entry.label));return;}
+    if(entry.items){
+      const branch=node("details","chapter nav-catalogue-group");
+      const summary=node("summary");
+      summary.append(node("span","nav-group-label",entry.title));
+      const children=node("div","missionlist nav-catalogue-list");
+      branch.append(summary,children);parent.append(branch);
+      assignBranch(branch,"group:"+ancestors.concat(entry.title).join("/"));
+      entry.items.forEach(child=>addCard(children,child,ancestors.concat(entry.title)));
       return;
     }
-    if(record.path===current){
-      for(const d of record.outline.querySelectorAll("details[data-nav-key]"))if(navState.has(d.dataset.navKey))openBranch(d);
-      const hash=decodedHash();
-      if(hash&&headingLinks.has(hash))reveal(headingLinks.get(hash));
-      refreshSection();
+    const link=makeLink(entry.path,entry.title);
+    if(entry.number){
+      link.prepend(node("span","num",entry.number));
+      const dot=node("span","role-dot");dot.style.background=entry.color;dot.setAttribute("aria-hidden","true");link.insertBefore(dot,link.childNodes[1]);
+      const role={"#d4a94f":"Administrator","#7ab9c4":"Research & Development","#ce7866":"Security Advisor","#85b47d":"Civilian Affairs"}[entry.color];
+      if(role){link.title=role;link.setAttribute("aria-label",entry.number+" "+entry.title+" · "+role);}
+    }
+    parent.append(link);
+    records.push({...entry,ancestors,link});
+    if(!entry.path.includes("#"))pageLinks.set(entry.path,link);
+  }
+  const finder=node("div","nav-finder");
+  const search=node("input","nav-search");search.type="search";search.placeholder="Find a page…";search.setAttribute("aria-label","Find a page");search.setAttribute("autocomplete","off");
+  const resultList=node("div","nav-search-results");resultList.hidden=true;resultList.setAttribute("aria-live","polite");
+  finder.append(search,resultList);sidebar.append(finder);
+  const globalNav=node("nav","nav-catalogue");globalNav.setAttribute("aria-label","Browse by subject");sidebar.append(globalNav);
+  const home=makeLink("index.html","Home","navbtn nav-home");globalNav.append(home);
+  catalogue.forEach(group=>addCard(globalNav,group,[]));
+
+  // Local headings are separate from global page navigation. This prevents
+  // cards and detailed technical report headings from burying other pages.
+  const localNav=node("nav","nav-local");localNav.setAttribute("aria-label","On this page");
+  if(localOutline.length){
+    const localBranch=node("details","chapter nav-local-branch"),sum=node("summary"),list=node("div","missionlist nav-local-list");
+    sum.append(node("span","nav-group-label","On this page"));localBranch.append(sum,list);localNav.append(localBranch);sidebar.append(localNav);assignBranch(localBranch,"local:"+current);
+    function appendHeadings(items,parent,depth=0){
+      for(const item of items){
+        const href=new URL(current,siteRoot);href.hash=item.id;
+        const a=node("a","navbtn nav-section-link",item.title);a.href=href.href;a.dataset.section=item.id;a.dataset.sectionPage=current;
+        a.style.setProperty("--heading-depth",String(Math.min(depth,2)));parent.append(a);headingLinks.set(item.id,a);
+        appendHeadings(item.children,parent,depth+1);
+      }
+    }
+    appendHeadings(localOutline,list);
+    // Keep this compact by default; a direct section URL opens its contents.
+    if(location.hash||navState.has("local:"+current))setBranch(localBranch,true);
+  }
+  const roleKey=node("details","chapter nav-role-legend");
+  const legendSummary=node("summary");legendSummary.append(node("span","nav-group-label","Campaign role colors"));
+  const legendList=node("div","missionlist");
+  for(const [name,color] of [["Administrator","#d4a94f"],["Research & Development","#7ab9c4"],["Security Advisor","#ce7866"],["Civilian Affairs","#85b47d"]]){
+    const line=node("div","nav-role-line",name),dot=node("span","role-dot");dot.style.background=color;line.prepend(dot);legendList.append(line);
+  }
+  roleKey.append(legendSummary,legendList);sidebar.append(roleKey);assignBranch(roleKey,"role-legend");
+  if(navState.has("role-legend"))setBranch(roleKey,true);
+
+  // A page's active category always wins over previous accordion state.
+  const currentLink=pageLinks.get(current);
+  if(current==="index.html"){home.classList.add("active");home.setAttribute("aria-current","page");}
+  if(currentLink){
+    currentLink.classList.add("active");currentLink.setAttribute("aria-current","page");
+    if(current!=="index.html")reveal(currentLink);
+  }
+  if(current==="index.html")for(const d of globalNav.querySelectorAll("details[data-nav-key]"))if(navState.has(d.dataset.navKey))openBranch(d);
+  const currentRecord=records.find(r=>r.path===current);
+  const categoryHubs={"Game design":"index.html","Onyx · planet & life":"pages/onyx.html","Technology & equipment":"pages/technology.html","Story & characters":"pages/characters.html","Campaign":"pages/campaign.html"};
+  const main=document.querySelector("main");
+  if(currentRecord&&main&&current!=="index.html"){
+    const crumb=node("nav","crumb nav-breadcrumb");crumb.setAttribute("aria-label","Breadcrumb");crumb.dataset.navIgnore="";
+    const root=node("a",null,"Home");root.href=new URL("index.html",siteRoot).href;crumb.append(root);
+    const group=currentRecord.ancestors[0],hub=categoryHubs[group];
+    for(const [i,label] of currentRecord.ancestors.entries()){
+      crumb.append(node("span","nav-crumb-separator","/"));
+      if(i===0&&hub&&hub!==current){const a=node("a",null,label);a.href=new URL(hub,siteRoot).href;crumb.append(a);}
+      else crumb.append(node("span",null,label));
+    }
+    crumb.append(node("span","nav-crumb-separator","/"),node("span","nav-crumb-current",currentRecord.title));crumb.lastChild.setAttribute("aria-current","page");
+    const existing=main.querySelector(":scope > .crumb");if(existing)existing.replaceWith(crumb);else main.prepend(crumb);
+  }
+  function normalized(str){return str.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
+  const searchable=records.map(r=>({...r,hay:normalized([r.title,r.aliases||"",r.number||"",...r.ancestors].join(" ")),normalizedTitle:normalized(r.title)}));
+  function find(){
+    const q=normalized(search.value),tokens=q.split(" ").filter(Boolean);
+    resultList.replaceChildren();globalNav.hidden=!!tokens.length;localNav.hidden=!!tokens.length;roleKey.hidden=!!tokens.length;resultList.hidden=!tokens.length;
+    if(!tokens.length)return;
+    const matches=searchable.filter(r=>tokens.every(t=>r.hay.includes(t))).sort((a,b)=>{
+      const score=r=>r.normalizedTitle===q?0:r.normalizedTitle.startsWith(q)?1:r.normalizedTitle.includes(q)?2:tokens.every(t=>r.normalizedTitle.includes(t))?3:4;
+      return score(a)-score(b)||a.title.localeCompare(b.title);
+    });
+    resultList.append(node("div","nav-search-count",matches.length?matches.length+" matching "+(matches.length===1?"page":"pages"):"No matching pages"));
+    for(const r of matches){
+      const a=makeLink(r.path,r.number?r.number+" · "+r.title:r.title,"navbtn nav-search-result");
+      a.append(node("small","nav-search-context",r.ancestors.join(" / ")));resultList.append(a);
     }
   }
-  function loadBranch(record){
-    if(record.loaded||record.loading)return;
-    record.loading=true;record.branch.dataset.navLoading="true";record.branch.querySelector(":scope > summary")?.setAttribute("aria-busy","true");
-    getOutline(record.path).then(items=>installOutline(record,items)).catch(()=>{
-      record.loading=false;record.branch.removeAttribute("data-nav-loading");record.branch.querySelector(":scope > summary")?.removeAttribute("aria-busy");record.outline.replaceChildren();
-      const retry=node("button","navbtn nav-section-retry","Retry loading sections");retry.type="button";
-      retry.addEventListener("click",()=>loadBranch(record));
-      record.outline.append(node("span","nav-section-status","Sections unavailable here. Open the page to see its headings."),retry);showOutline(record,true);
-    });
+  search.addEventListener("input",find);
+  search.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){search.value="";find();}
+    if(e.key==="Enter"){const first=resultList.querySelector("a");if(first){e.preventDefault();first.click();}}
+  });
+  function highlightHash(){
+    let hash="";try{hash=decodeURIComponent(location.hash.slice(1));}catch{}
+    for(const r of records)if(r.path.includes("#")){
+      const [page,id]=r.path.split("#"),active=page===current&&id===hash;
+      r.link.classList.toggle("active",active);if(active)r.link.setAttribute("aria-current","location");else r.link.removeAttribute("aria-current");
+    }
+    if(hash&&headingLinks.has(hash))reveal(headingLinks.get(hash));
   }
-
-  // Each directory item is a real child document, not a same-page heading.
-  const contentPages = {"index.html":[{"path":"pages/overview-executive.html","title":"Onyx at a glance"},{"path":"pages/overview-game-roles.html","title":"Four roles, one organization"},{"path":"pages/overview-game-setting.html","title":"The frontier: Onyx"},{"path":"pages/overview-game-scales.html","title":"Two interconnected maps"},{"path":"pages/overview-game-loop.html","title":"The operating cycle"},{"path":"pages/overview-game-environment.html","title":"Environment as an active system"},{"path":"pages/overview-game-economy.html","title":"Resources, logistics and industry"},{"path":"pages/overview-game-science.html","title":"Research and technological discovery"},{"path":"pages/overview-game-citizens.html","title":"People, settlements and workforce"},{"path":"pages/overview-game-combat.html","title":"Deliberate tactical control"},{"path":"pages/overview-game-stakeholders.html","title":"Stakeholders, rights and consequences"},{"path":"pages/overview-game-modes.html","title":"Campaign and persistent multiplayer"},{"path":"pages/overview-game-identity.html","title":"What makes Deep Reserve different"}],"pages/onyx.html":[{"path":"pages/onyx-executive.html","title":"Onyx at a glance"},{"path":"pages/onyx-origin.html","title":"Planetary origin"},{"path":"pages/onyx-layers.html","title":"Vertical geography"},{"path":"pages/onyx-aeroliths.html","title":"Aerolith anatomy and buoyancy"},{"path":"pages/onyx-chemistry.html","title":"Atmospheric chemistry and visual identity"},{"path":"pages/onyx-luminescence.html","title":"The luminous biosphere — why light matters on Onyx"},{"path":"pages/onyx-resources.html","title":"Two modes of mineralization"},{"path":"pages/onyx-mechanics.html","title":"Operational systems and terraforming"},{"path":"pages/onyx-equipment.html","title":"Personnel and equipment"},{"path":"pages/onyx-sources.html","title":"Scientific basis and references"}],"pages/geography.html":[{"path":"pages/geography-brine-pools.html","title":"Brine Pools"}],"pages/fauna.html":[{"path":"pages/fauna-veil-drifters.html","title":"Veil Drifters"},{"path":"pages/fauna-brine-leech.html","title":"Brine Leech"},{"path":"pages/fauna-whorl-grazer.html","title":"Whorl Grazer"}],"pages/technology.html":[{"path":"pages/technology-materials.html","title":"Peryn™ structural composites"},{"path":"pages/technology-performance.html","title":"Strength, durability and service life"},{"path":"pages/technology-construction.html","title":"Rail-based robotic construction"},{"path":"pages/technology-power.html","title":"Cable-based power distribution"},{"path":"pages/technology-mobility.html","title":"Mobile settlements and expedition mechanics"},{"path":"pages/technology-suits.html","title":"Environmental protection suits (EPS)"},{"path":"pages/technology-maintenance.html","title":"Modular damage, repair and reuse"},{"path":"pages/technology-development.html","title":"Technology development"},{"path":"pages/technology-research.html","title":"Scientific basis and design status"}],"pages/campaign.html":[{"path":"pages/campaign-structure.html","title":"Structure"},{"path":"pages/campaign-chapters.html","title":"Chapters"}],"pages/characters.html":[{"path":"pages/characters-elias-varden.html","title":"Elias Varden"},{"path":"pages/characters-the-independent-landowner.html","title":"The Independent Landowner"},{"path":"pages/characters-deep-reserve-administrator.html","title":"Deep Reserve Administrator"},{"path":"pages/characters-r-d-director.html","title":"R&D Director"},{"path":"pages/characters-security-advisor.html","title":"Security Advisor"},{"path":"pages/characters-civilian-affairs-director.html","title":"Civilian Affairs Director"},{"path":"pages/characters-government-representative.html","title":"Government Representative"},{"path":"pages/characters-independent-research-institution.html","title":"Independent Research Institution"},{"path":"pages/characters-conservation-and-scientific-groups.html","title":"Conservation and scientific groups"}],"pages/branches.html":[{"path":"pages/branches-b1-the-settlement-question.html","title":"B1 · The settlement question"},{"path":"pages/branches-b2-purchasing-or-producing.html","title":"B2 · Purchasing or producing"},{"path":"pages/branches-b3-recognition-or-opposition.html","title":"B3 · Recognition or opposition"},{"path":"pages/branches-b4-preserve-or-relocate.html","title":"B4 · Preserve or relocate"},{"path":"pages/branches-b5-the-political-question.html","title":"B5 · The political question"}]};
-  for(const [parent,entries] of Object.entries(contentPages)){
-    const link=[...sidebar.querySelectorAll("a[data-link]")].find(a=>a.dataset.link===parent);
-    if(!link)continue;
-    const branch=node("details","chapter"),summary=node("summary"),children=node("div","missionlist");
-    link.before(branch);summary.append(link);branch.append(summary,children);
-    for(const entry of entries){const a=node("a","navbtn",entry.title);a.dataset.link=entry.path;a.href=new URL(entry.path,siteRoot).href;children.append(a);}
-  }
-  // Upgrade every registered page link, including mission and narrative
-  // pages. Existing campaign chapter branches keep their authored missions.
-  const links=[...sidebar.querySelectorAll("a[data-link]")];
-  for(const link of links){
-    const path=link.dataset.link;link.href=new URL(path,siteRoot).href;
-    let branch=link.closest("summary")?.parentElement;
-    const hasChildren=branch?.matches("details.chapter")||false;
-    if(!hasChildren){
-      branch=node("details","chapter nav-page-branch");
-      const summary=node("summary"),children=node("div","missionlist nav-page-children");
-      link.before(branch);summary.append(link);branch.append(summary,children);
-    }else branch.classList.add("nav-page-branch");
-    const children=branch.querySelector(":scope > .missionlist");
-    const outline=node("nav","nav-page-outline");outline.setAttribute("aria-label","Page sections");
-    const outlineShell=node("div","nav-outline-reveal"),outlineClip=node("div","nav-disclosure-clip");outlineShell.dataset.revealed="false";outlineShell.append(outlineClip);outlineClip.append(outline);outline.hidden=true;children.prepend(outlineShell);
-    assignBranch(branch,path);
-    const record={path,branch,link,outline,outlineShell,hasChildren,loaded:false,loading:false};
-    pageBranches.set(path,record);
-    if(path===current){link.classList.add("active");link.setAttribute("aria-current","page");}
-  }
-
   let queued=false;
-  function decodedHash(){try{return decodeURIComponent(location.hash.slice(1));}catch{return "";}}
   function updateSection(){
     queued=false;if(!localItems.length)return;
-    const header=document.querySelector("header");
-    const threshold=(header?.getBoundingClientRect().height||0)+28;
+    const threshold=(document.querySelector("header")?.getBoundingClientRect().height||0)+28;
     let active=localItems[0]?.id;
-    for(const item of localItems){if(item.element.getBoundingClientRect().top<=threshold)active=item.id;}
+    for(const item of localItems)if(item.element.getBoundingClientRect().top<=threshold)active=item.id;
     if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2)active=localItems.at(-1)?.id;
-    for(const [id,link] of headingLinks){
-      const selected=id===active;link.classList.toggle("active",selected);
-      if(selected)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");
-    }
-    // Highlight ancestor branches without reopening a branch deliberately
-    // closed by the user while scrolling or inspecting another page.
-    for(const d of sidebar.querySelectorAll(".nav-section-branch"))d.classList.toggle("contains-active",!!d.querySelector(".nav-section-link.active"));
+    for(const [id,link] of headingLinks){const selected=id===active;link.classList.toggle("active",selected);if(selected)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");}
   }
   function refreshSection(){if(!queued){queued=true;requestAnimationFrame(updateSection);}}
-  function revealHash(){const link=headingLinks.get(decodedHash());if(link){reveal(link);saveState();}refreshSection();}
-  const currentRecord=pageBranches.get(current);
-  if(currentRecord){
-    // The current page wins over any previously expanded sibling.
-    reveal(currentRecord.link);
-    installOutline(currentRecord,localOutline);
-    revealHash();
-  }
-  // Initial restored state is laid out immediately, before enabling motion.
-  saveState();requestAnimationFrame(()=>{animateNavigation=true;sidebar.classList.add("nav-motion-ready");});
+  highlightHash();refreshSection();saveState();
+  requestAnimationFrame(()=>{animateNavigation=true;sidebar.classList.add("nav-motion-ready");});
   const settleReducedMotion=()=>{if(reduceMotion())for(const d of sidebar.querySelectorAll('details[data-nav-key][data-nav-expanded="false"][open]'))finishClose(d);};
   motionQuery.addEventListener("change",settleReducedMotion);window.addEventListener("onyx:settings",settleReducedMotion);
-  window.addEventListener("scroll",refreshSection,{passive:true});
-  window.addEventListener("hashchange",revealHash);
-  window.addEventListener("resize",refreshSection);
-  window.addEventListener("load",()=>{refreshSection();const hash=decodedHash(),target=hash&&document.getElementById(hash);if(hash.startsWith("nav-")&&target&&performance.getEntriesByType("navigation")[0]?.type==="navigate"&&Math.abs(target.getBoundingClientRect().top)>window.innerHeight)target.scrollIntoView({block:"start"});},{once:true});
-  refreshSection();
-  // Native documents still own their URLs and history. For a cross-page
-  // TOC selection, prepare the destination outline in the *current* sidebar,
-  // finish its accordion transition, then navigate; the destination page
-  // already has the matching outline on first paint.
-  let navigationIntent=0;
-  const transferKey="deep-reserve-nav-transfer:"+siteRoot.href;
+  window.addEventListener("scroll",refreshSection,{passive:true});window.addEventListener("resize",refreshSection);
+  window.addEventListener("hashchange",()=>{highlightHash();refreshSection();});
+  window.addEventListener("load",()=>{refreshSection();const id=location.hash.slice(1),target=id&&document.getElementById(id);if(id.startsWith("nav-")&&target&&performance.getEntriesByType("navigation")[0]?.type==="navigate"&&Math.abs(target.getBoundingClientRect().top)>window.innerHeight)target.scrollIntoView({block:"start"});},{once:true});
+  let intent=0;
   const plainActivation=e=>e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey;
-  function cancelPageTransition(){navigationIntent++;document.body.classList.remove("nav-page-leaving");}
-  function restoreTransferredSidebar(){
-    try{
-      const raw=sessionStorage.getItem(transferKey);if(!raw)return;
-      const record=JSON.parse(raw);
-      if(record.href===location.href&&Date.now()-record.time<15000){
-        sessionStorage.removeItem(transferKey);
-        sidebar.scrollTop=record.top;
-      }
-    }catch{}
-  }
-  restoreTransferredSidebar();
-  function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
-  function disclosureTime(){
-    const text=getComputedStyle(document.documentElement).getPropertyValue("--onyx-disclosure-duration").trim();
-    const value=parseFloat(text);return Number.isFinite(value)?(text.endsWith("ms")?value:value*1000):340;
-  }
-  async function navigateFromSidebar(link,path){
-    cancelPageTransition();const intent=navigationIntent,url=new URL(link.href,location.href);
-    if(!animateNow()){const fresh=new URL(url);fresh.searchParams.set("__onyx_nav",PAGE_REVISION);location.assign(fresh.href);return;}
-    const record=pageBranches.get(path);
-    // Prepare offscreen. A closed destination grows from zero with all its
-    // real headings, not an expanding placeholder followed by a sudden swap.
-    if(record&&!record.loaded){
-      try{
-        const items=await Promise.race([getOutline(path),delay(850).then(()=>null)]);
-        if(intent!==navigationIntent)return;
-        if(items)installOutline(record,items);
-      }catch{}
-    }
-    if(intent!==navigationIntent)return;
-    reveal(link);
-    // Apply the destination's selection styling before leaving this document.
-    for(const a of sidebar.querySelectorAll("a[data-link].active,a[data-section].active"))a.classList.remove("active");
-    const pageLink=pageBranches.get(path)?.link||link;
-    pageLink.classList.add("active");if(link!==pageLink)link.classList.add("active");
-    document.body.classList.add("nav-page-leaving");
-    // Wait for both sibling collapse and destination expansion. CSS owns the
-    // easing; this is only a bounded navigation gate.
-    await delay(Math.max(200,disclosureTime()+48));
-    if(intent!==navigationIntent)return;
-    saveState();
-    try{sessionStorage.setItem(transferKey,JSON.stringify({href:url.href,top:sidebar.scrollTop,time:Date.now()}));}catch{}
-    const fresh=new URL(url);fresh.searchParams.set("__onyx_nav",PAGE_REVISION);location.assign(fresh.href);
-  }
-  // Prewarm outlines only when the pointer actually rests on a destination.
-  let warmTimer=0;
-  sidebar.addEventListener("pointerover",e=>{
-    const link=e.target.closest("a[data-link]");if(!link||link.contains(e.relatedTarget))return;
-    clearTimeout(warmTimer);const path=link.dataset.link;
-    if(path&&path!==current)warmTimer=setTimeout(()=>getOutline(path).catch(()=>{}),120);
-  });
-  sidebar.addEventListener("pointerout",e=>{const link=e.target.closest("a[data-link]");if(link&&!link.contains(e.relatedTarget))clearTimeout(warmTimer);});
-  window.addEventListener("pageshow",e=>{if(e.persisted){cancelPageTransition();restoreTransferredSidebar();refreshSection();}});
+  const mobileNav=document.getElementById("mobileNav"),narrow=matchMedia("(max-width:810px)");
+  function setMobileNav(open){sidebar.classList.toggle("hide-mobile",narrow.matches&&!open);mobileNav?.setAttribute("aria-expanded",String(!narrow.matches||open));}
+  setMobileNav(false);narrow.addEventListener("change",()=>setMobileNav(false));mobileNav?.addEventListener("click",()=>setMobileNav(sidebar.classList.contains("hide-mobile")));
   sidebar.addEventListener("click",e=>{
-    const summary=e.target.closest("summary"),branch=summary?.parentElement,link=e.target.closest("a[href]");
-    if(!link){if(managed(branch)){e.preventDefault();cancelPageTransition();toggleBranch(branch);}return;}
+    const summary=e.target.closest("summary"),link=e.target.closest("a[href]");
+    if(!link){if(managed(summary?.parentElement)){e.preventDefault();toggleBranch(summary.parentElement);}return;}
     if(!plainActivation(e)||link.hasAttribute("download")||(link.target&&link.target!=="_self"))return;
-    const path=link.dataset.link||link.dataset.sectionPage;
-    if(path&&path!==current){
-      e.preventDefault();navigateFromSidebar(link,path);return;
-    }
-    cancelPageTransition();
-    if(link.dataset.link===current&&managed(branch)){e.preventDefault();toggleBranch(branch);}
-    else if(link.dataset.sectionPage===current){reveal(link);saveState();}
+    const url=new URL(link.href,location.href);
+    const canon=p=>p.replace(/\/index\.html$/,"/");
+    const same=canon(url.pathname)===canon(location.pathname);
+    if(same&&url.hash){if(narrow.matches)setMobileNav(false);return;}
+    if(same&&!url.hash&&!location.hash){e.preventDefault();if(narrow.matches)setMobileNav(false);window.scrollTo({top:0,behavior:reduceMotion()?"instant":"smooth"});return;}
+    e.preventDefault();const token=++intent;
+    const dest=pageLinks.get(link.dataset.link);if(dest)reveal(dest);
+    document.body.classList.add("nav-page-leaving");
+    const go=()=>{if(token!==intent)return;url.searchParams.set("__onyx_nav",PAGE_REVISION);location.assign(url.href);};
+    if(animateNow())setTimeout(go,380);else go();
   });
-  const mobileNav = document.getElementById("mobileNav");
-  const narrow = matchMedia("(max-width:810px)");
-  function setMobileNav(open) {
-    sidebar.classList.toggle("hide-mobile", narrow.matches && !open);
-    mobileNav.setAttribute("aria-expanded", String(!narrow.matches || open));
-  }
-  setMobileNav(false);
-  narrow.addEventListener("change", () => setMobileNav(false));
-  mobileNav.addEventListener("click", () => setMobileNav(sidebar.classList.contains("hide-mobile")));
-  sidebar.addEventListener("click", e => {
-    if (narrow.matches && !e.defaultPrevented && e.target.closest("a[href]")) setMobileNav(false);
-  });
-  // Wide tables remain locally scrollable, never force page-level scrolling.
-  for (const wrap of document.querySelectorAll(".geo-table-wrap")) {
-    wrap.tabIndex = 0;
-    wrap.setAttribute("role", "region");
-    wrap.setAttribute("aria-label", "Scrollable reference table");
-  }
+  window.addEventListener("pageshow",e=>{if(e.persisted){intent++;document.body.classList.remove("nav-page-leaving");refreshSection();}});
+  for(const wrap of document.querySelectorAll(".geo-table-wrap")){wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label","Scrollable reference table");}
 })();
-
-
-
