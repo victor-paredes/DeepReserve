@@ -59,7 +59,7 @@
           {
             "path": "pages/overview-game-roles.html",
             "title": "Four playable roles",
-            "aliases": "administrator research development security civilian affairs"
+            "aliases": "administrator research development security chief engineer engineering operations civilian services"
           },
           {
             "path": "pages/overview-game-setting.html",
@@ -89,7 +89,7 @@
           {
             "path": "pages/overview-game-economy.html",
             "title": "Economy, mining & logistics",
-            "aliases": "harvester refinery resources"
+            "aliases": "harvester refinery resources chief engineer mining construction maintenance staffing"
           },
           {
             "path": "pages/overview-game-science.html",
@@ -99,7 +99,7 @@
           {
             "path": "pages/overview-game-citizens.html",
             "title": "People & settlements",
-            "aliases": ""
+            "aliases": "population civilians families children employees workforce hiring recruitment staffing shifts accommodation family reunification terraforming"
           },
           {
             "path": "pages/overview-game-combat.html",
@@ -382,8 +382,8 @@
             "aliases": ""
           },
           {
-            "path": "pages/characters-civilian-affairs-director.html",
-            "title": "Civilian Affairs Director",
+            "path": "pages/characters-chief-engineer.html",
+            "title": "Chief Engineer",
             "aliases": ""
           },
           {
@@ -600,7 +600,7 @@
                 "path": "pages/mission-17.html",
                 "title": "New Arrivals",
                 "number": "17",
-                "color": "#85b47d"
+                "color": "#d4a94f"
               },
               {
                 "path": "pages/mission-18.html",
@@ -627,7 +627,7 @@
                 "path": "pages/mission-21a.html",
                 "title": "Public Commitments",
                 "number": "21A",
-                "color": "#85b47d"
+                "color": "#d4a94f"
               },
               {
                 "path": "pages/mission-22a.html",
@@ -792,7 +792,7 @@
                 "path": "pages/mission-35.html",
                 "title": "The People Who Stayed",
                 "number": "35",
-                "color": "#85b47d"
+                "color": "#d4a94f"
               },
               {
                 "path": "pages/mission-36.html",
@@ -872,7 +872,7 @@
   }
 ];
   const current=document.body.dataset.page || "index.html";
-  const PAGE_REVISION="structure-2";
+  const PAGE_REVISION="settlement-1";
   try{const clean=new URL(location.href);if(clean.searchParams.has("__onyx_nav")){clean.searchParams.delete("__onyx_nav");history.replaceState(history.state,"",clean.href);}}catch{}
   const navKey="deep-reserve-nav-v4:"+siteRoot.href;
   const navState=new Set();
@@ -1004,7 +1004,7 @@
     if(entry.number){
       link.prepend(node("span","num",entry.number));
       const dot=node("span","role-dot");dot.style.background=entry.color;dot.setAttribute("aria-hidden","true");link.insertBefore(dot,link.childNodes[1]);
-      const role={"#d4a94f":"Administrator","#7ab9c4":"Research & Development","#ce7866":"Security Advisor","#85b47d":"Civilian Affairs"}[entry.color];
+      const role={"#d4a94f":"Administrator","#7ab9c4":"Research & Development","#ce7866":"Security Advisor","#85b47d":"Chief Engineer"}[entry.color];
       if(role){link.title=role;link.setAttribute("aria-label",entry.number+" "+entry.title+" · "+role);}
     }
     parent.append(link);
@@ -1040,7 +1040,7 @@
   const roleKey=node("details","chapter nav-role-legend");
   const legendSummary=node("summary");legendSummary.append(node("span","nav-group-label","Campaign role colors"));
   const legendList=node("div","missionlist");
-  for(const [name,color] of [["Administrator","#d4a94f"],["Research & Development","#7ab9c4"],["Security Advisor","#ce7866"],["Civilian Affairs","#85b47d"]]){
+  for(const [name,color] of [["Administrator","#d4a94f"],["Research & Development","#7ab9c4"],["Security Advisor","#ce7866"],["Chief Engineer","#85b47d"]]){
     const line=node("div","nav-role-line",name),dot=node("span","role-dot");dot.style.background=color;line.prepend(dot);legendList.append(line);
   }
   roleKey.append(legendSummary,legendList);sidebar.append(roleKey);assignBranch(roleKey,"role-legend");
