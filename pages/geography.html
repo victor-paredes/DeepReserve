@@ -45,9 +45,32 @@
         <div class="geo-grid">
           <article class="geo-card"><h3>Atmospheric system</h3><p>An interactive 3D atlas of separated archipelagos, with orbit, zoom, elevation and region selection. Platforms are widely distributed across atmospheric elevations; stacked islands are common. Surveying gradually improves partial geographic, hazard and resource information.</p></article>
           <article class="geo-card"><h3>Landmass and region</h3><p>Major platforms contain multiple regional territories defined by terrain and administrative boundaries. Separate organizations may compete, cooperate and share infrastructure on the same platform. Previously developed territories become increasingly visible during the campaign alongside untouched areas.</p></article>
-          <article class="geo-card"><h3>Playable sector</h3><p>A sector is a detailed RTS map, either adjoining other sectors or isolated as a mission requires. All of a landmass is potentially usable, but only relevant sectors require authored detail. Adjacent sectors should agree on terrain edges and shared landmarks. Do not assume a physical width from the reported 512 × 512 game units; confirm the engine scale in feet with Claude before allocating sectors.</p></article>
+          <article class="geo-card"><h3>Playable sector</h3><p>A sector is a detailed RTS map, either adjoining other sectors or isolated as a mission requires. All of a landmass is potentially usable, but only relevant sectors require authored detail. Adjacent sectors should agree on terrain edges and shared landmarks. Use the measured engine scale below. Sector boundaries can be irregular and can enclose several map-sized areas; they do not have to form a square grid.</p></article>
           <article class="geo-card"><h3>Travel</h3><p>Aircraft and Mobile HQ travel between separated landmasses. Engineered bridges serve only sufficiently close platforms; rare natural bridges form alternative routes. Travel is normally strategic, with playable journeys for exceptional campaign events.</p></article>
         </div>
+      </section>
+      <section class="section geo-section" id="game-scale">
+        <h2 data-nav-section>Game scale and sector dimensions</h2>
+        <p><strong>Measured engine scale: 1 game unit = approximately 4.23 feet.</strong> Claude reported this from the game's own scale calculation, calibrated against the Standard adult height of 5 feet 10 inches. Feet ÷ 4.23 = game units. The older assumption of two meters per game unit is obsolete. Dimensions below are rounded from the reported engine scale.</p>
+        <div class="geo-table-wrap"><table class="geo-table"><thead><tr><th scope="col">Map</th><th scope="col">Game units</th><th scope="col">Width (feet)</th><th scope="col">Width (miles)</th><th scope="col">Total square area</th></tr></thead><tbody>
+          <tr><td>Common Ground (existing)</td><td>384 × 384</td><td>1,625</td><td>0.31</td><td>61 acres</td></tr>
+          <tr><td>Large (size preset; not a current map)</td><td>512 × 512</td><td>2,166</td><td>0.41</td><td>108 acres</td></tr>
+          <tr><td>The Onyx Reach (existing main map)</td><td>768 × 768</td><td>3,249</td><td>0.62</td><td>242 acres</td></tr>
+        </tbody></table></div>
+        <p>Map-square area includes open sky between platforms and any other unbuildable terrain. It is not the usable surface area of a landmass.</p>
+        <p><strong>Building reference:</strong> Refinery, 24 units across (about 102 feet); Citadel, 30 units across (about 127 feet); Mobile HQ, 15 units long (about 63 feet).</p>
+        <h3>Landmass planning reference</h3>
+        <div class="geo-table-wrap"><table class="geo-table"><thead><tr><th scope="col">Landmass width</th><th scope="col">Approx. game units</th><th scope="col">Large map widths</th><th scope="col">Onyx Reach map widths</th></tr></thead><tbody>
+          <tr><td>1 mile</td><td>1,248</td><td>2.44</td><td>1.63</td></tr>
+          <tr><td>1.2 miles</td><td>1,498</td><td>2.93</td><td>1.95</td></tr>
+          <tr><td>1.8 miles</td><td>2,247</td><td>4.39</td><td>2.93</td></tr>
+          <tr><td>2.4 miles</td><td>2,996</td><td>5.85</td><td>3.90</td></tr>
+          <tr><td>3 miles</td><td>3,745</td><td>7.31</td><td>4.88</td></tr>
+          <tr><td>3.6 miles</td><td>4,494</td><td>8.78</td><td>5.85</td></tr>
+          <tr><td>5 miles</td><td>6,241</td><td>12.19</td><td>8.13</td></tr>
+          <tr><td>10 miles</td><td>12,482</td><td>24.38</td><td>16.25</td></tr>
+        </tbody></table></div>
+        <p>These are linear spans, not numbers of playable maps. For example, a one-mile platform spans roughly 2.44 Large map widths or 1.63 Onyx Reach widths. Irregular platform outlines, sky, overlap, terrain and the mission-specific sector selection determine actual playable area. A regional atlas remains a separate, lightweight representation rather than one enormous RTS scene.</p>
       </section>
       <section class="section geo-section" id="regional-change">
         <h2 data-nav-section>Campaign-driven environmental change</h2>
@@ -66,7 +89,7 @@
           <article class="geo-card"><h3>03 · Windstep</h3><p><strong>1.2 miles across · Upper energy band</strong></p><canvas class="region-study" data-study="wind" width="640" height="360" role="img" aria-label="Wind-exposed crescent-shaped raised platform with leeward shelf and two nearby detached rocks">Windstep: raised exposed plateau with leeward shelf and detached rocks.</canvas><p>High, exposed terrain with a long elevated crest, a sheltered leeward shelf and scattered satellite rocks. Sparse wind-tolerant native growth. Useful for atmospheric measurement, energy research and an exceptional Mobile HQ journey.</p><p><strong>Candidate sectors:</strong> windward research field; leeward landing shelf.</p></article>
           <article class="geo-card"><h3>04 · Twinreach</h3><p><strong>3.6 miles across · Middle development band</strong></p><canvas class="region-study" data-study="twin" width="640" height="360" role="img" aria-label="Two broad irregular areas of connected mineral terrain divided by a deep rocky saddle and two basins">Twinreach: uncommon large connected landmass with a narrow rocky saddle.</canvas><p>Two naturally fused cellular lobes linked by a narrow mineral saddle. A broad dominant native low-growth ecosystem, with wetter pockets in each lobe. The limited crossing separates large development territories; a shared or disputed corridor could matter to several organizations.</p><p><strong>Candidate sectors:</strong> western settlement belt; saddle crossing; eastern development territory; northern basin.</p></article>
         </div>
-        <p class="geo-mini">Map studies: muted greens/browns show relative terrain; muted blue-green indicates brine; fine lines indicate possible sector boundaries. Relative scale differs between studies; each displayed bar is one-quarter of the stated maximum width. Elevations, routes and boundaries will be calibrated after approval.</p>
+        <p class="geo-mini">Map studies: muted greens/browns show relative terrain; muted blue-green indicates brine; fine lines indicate possible sector boundaries. Relative scale differs between studies; each displayed bar is one-quarter of the stated maximum width. Widths are now calibrated to the engine’s measured scale; elevations, routes and actual playable boundaries remain provisional.</p>
       </section>
       <nav class="game-jump" aria-label="Geography pages" data-nav-ignore>
         <a href="geography-brine-pools.html">Brine Pools</a>
