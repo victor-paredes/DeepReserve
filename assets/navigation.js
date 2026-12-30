@@ -877,7 +877,7 @@
   }
 ];
   const current=document.body.dataset.page || "index.html";
-  const PAGE_REVISION="doctrines-1";
+  const PAGE_REVISION="responsive-2";
   try{const clean=new URL(location.href);if(clean.searchParams.has("__onyx_nav")){clean.searchParams.delete("__onyx_nav");history.replaceState(history.state,"",clean.href);}}catch{}
   const navKey="deep-reserve-nav-v4:"+siteRoot.href;
   const navState=new Set();
@@ -1122,9 +1122,24 @@
   window.addEventListener("load",()=>{refreshSection();const id=location.hash.slice(1),target=id&&document.getElementById(id);if(id.startsWith("nav-")&&target&&performance.getEntriesByType("navigation")[0]?.type==="navigate"&&Math.abs(target.getBoundingClientRect().top)>window.innerHeight)target.scrollIntoView({block:"start"});},{once:true});
   let intent=0;
   const plainActivation=e=>e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey;
-  const mobileNav=document.getElementById("mobileNav"),narrow=matchMedia("(max-width:810px)");
-  function setMobileNav(open){sidebar.classList.toggle("hide-mobile",narrow.matches&&!open);mobileNav?.setAttribute("aria-expanded",String(!narrow.matches||open));}
-  setMobileNav(false);narrow.addEventListener("change",()=>setMobileNav(false));mobileNav?.addEventListener("click",()=>setMobileNav(sidebar.classList.contains("hide-mobile")));
+  // Keep the tablet/phone disclosure synchronized with the shared stylesheet.
+  const mobileNav=document.getElementById("mobileNav"),narrow=matchMedia("(max-width:1024px)");
+  function setMobileNav(open){
+    const isOpen=Boolean(narrow.matches&&open);
+    sidebar.classList.toggle("hide-mobile",narrow.matches&&!isOpen);
+    if(mobileNav){
+      mobileNav.setAttribute("aria-expanded",String(!narrow.matches||isOpen));
+      mobileNav.textContent=isOpen?"Close navigation":"Navigation";
+    }
+  }
+  setMobileNav(false);
+  narrow.addEventListener("change",()=>setMobileNav(false));
+  mobileNav?.addEventListener("click",()=>setMobileNav(sidebar.classList.contains("hide-mobile")));
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&narrow.matches&&!sidebar.classList.contains("hide-mobile")){
+      setMobileNav(false);mobileNav?.focus({preventScroll:true});
+    }
+  });
   sidebar.addEventListener("click",e=>{
     const summary=e.target.closest("summary"),link=e.target.closest("a[href]");
     if(!link){if(managed(summary?.parentElement)){e.preventDefault();toggleBranch(summary.parentElement);}return;}
@@ -1141,5 +1156,40 @@
     if(animateNow())setTimeout(go,380);else go();
   });
   window.addEventListener("pageshow",e=>{if(e.persisted){intent++;document.body.classList.remove("nav-page-leaving");refreshSection();}});
-  for(const wrap of document.querySelectorAll(".geo-table-wrap")){wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label","Scrollable reference table");}
+  // Single-header reference tables reflow into labeled rows on small screens.
+  // Preserve native tabular relationships, and keep complex/interactive tables
+  // in their own scroll region. A spanning body cell receives all its labels.
+  const mainTables=document.querySelectorAll("main table");
+  for(const table of mainTables){
+    let wrap=table.closest(".geo-table-wrap,.suit-table-wrap,.settlement-table,.design-table-wrap,.dr-table-region");
+    if(!wrap){
+      wrap=node("div","dr-table-region");table.before(wrap);wrap.append(table);
+    }
+    wrap.tabIndex=0;wrap.setAttribute("role","region");
+    if(!wrap.hasAttribute("aria-label"))wrap.setAttribute("aria-label","Reference table");
+    if(table.classList.contains("chemistry-table"))continue;
+    const header=table.tHead;
+    const bodies=[...table.tBodies];
+    if(!header||header.rows.length!==1||!bodies.length||table.querySelector("[rowspan]:not([rowspan='1'])"))continue;
+    const headings=[...header.rows[0].cells];
+    if(!headings.length||headings.some(c=>c.colSpan!==1))continue;
+    const labels=headings.map(c=>c.textContent.trim().replace(/\s+/g," "));
+    if(labels.some(x=>!x))continue;
+    const rows=bodies.flatMap(t=>[...t.rows]);
+    if(!rows.length||rows.some(row=>[...row.cells].reduce((n,c)=>n+c.colSpan,0)!==labels.length))continue;
+    table.classList.add("dr-mobile-stack");wrap.classList.add("dr-stacked-wrapper");
+    // Explicit roles retain the table's accessible structure even when the
+    // mobile CSS changes the display mode of its rows/cells.
+    table.setAttribute("role","table");header.setAttribute("role","rowgroup");
+    header.rows[0].setAttribute("role","row");
+    headings.forEach(c=>c.setAttribute("role","columnheader"));
+    for(const body of bodies)body.setAttribute("role","rowgroup");
+    for(const row of rows){
+      let col=0;row.setAttribute("role","row");
+      for(const cell of row.cells){
+        cell.dataset.mobileLabel=labels.slice(col,col+cell.colSpan).join(" / ");
+        cell.setAttribute("role",cell.tagName==="TH"?"rowheader":"cell");col+=cell.colSpan;
+      }
+    }
+  }
 })();

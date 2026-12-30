@@ -413,3 +413,191 @@ body.nav-page-leaving main.content{animation:onyx-main-exit var(--onyx-content-e
 
 /* Persistent settlement design */
 .settlement-sub{margin-top:2.5rem;padding-top:1.1rem;border-top:1px solid rgba(190,190,210,.18)}.settlement-sub h2{margin-top:0}.settlement-figure{margin:0 0 1rem}.settlement-phases,.settlement-org-branches,.settlement-estimates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}.settlement-phases article,.settlement-profile,.settlement-calculator,.settlement-org-branches>div,.settlement-org-root{padding:1rem;border:1px solid rgba(190,190,210,.22);border-radius:8px;background:rgba(120,120,150,.08)}.settlement-phases h3{margin:0 0 .3rem}.settlement-phases p{margin:.5rem 0 0}.settlement-org{margin:1.4rem 0}.settlement-org-root{text-align:center;margin-bottom:.5rem}.settlement-org-branches>div{border-top:3px solid var(--department);color:var(--department);text-align:center;font-weight:600}.settlement-org-branches small{color:inherit;opacity:.8;font-weight:400}.settlement-chart{display:flex;overflow:hidden;border-radius:6px;margin: .6rem 0;min-height:2.4rem}.settlement-chart>div{display:flex;align-items:center;justify-content:center;min-width:0;color:#101318;font-weight:700;font-size:.87rem;padding:.25rem;white-space:nowrap}.settlement-chart:not(.detail)>div{color:#fff}.settlement-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1.2rem;list-style:none;padding:0}.settlement-legend li{display:flex;align-items:center;gap:.55rem}.settlement-legend strong{margin-left:auto}.settlement-swatch{display:inline-block;width:.85rem;height:.85rem;border-radius:3px;flex:none}.settlement-table{overflow-x:auto}.settlement-table table{border-collapse:collapse;width:100%;font-size:.95rem}.settlement-table th,.settlement-table td{padding:.6rem;text-align:left;border-bottom:1px solid rgba(190,190,210,.18)}.settlement-table thead th{color:#d4a94f}.settlement-table tbody th{font-weight:500}.settlement-profile h3{margin:0}.settlement-meter{display:grid;grid-template-columns:1fr auto;gap:.3rem;margin:.75rem 0}.settlement-meter-track{grid-column:1/-1;height:6px;background:rgba(170,170,190,.2);border-radius:3px;overflow:hidden}.settlement-meter-track>div{height:100%}.settlement-range label{display:flex;justify-content:space-between;margin:.5rem 0}.settlement-range output{font-weight:bold}.settlement-range input{appearance:none;width:100%;height:7px;background:#505565;border-radius:5px;margin:.5rem 0 1rem;cursor:pointer}.settlement-range input::-webkit-slider-thumb{appearance:none;background:#85b47d;width:18px;height:18px;border-radius:50%;border:2px solid #20282b}.settlement-range input::-moz-range-thumb{background:#85b47d;width:16px;height:16px;border-radius:50%;border:2px solid #20282b}.settlement-estimates>div{border-bottom:1px solid rgba(190,190,210,.18);padding:.5rem 0}.settlement-estimates dt{font-size:.86rem;opacity:.75}.settlement-estimates dd{font-size:1.1rem;margin:.2rem 0;font-weight:600}.settlement-shift-times{display:flex;justify-content:space-between;margin-left:5rem;font-size:.78rem}.settlement-shift{display:grid;grid-template-columns:4.5rem 1fr;align-items:center;gap:.5rem;margin:.55rem 0}.settlement-shift>div{position:relative;height:25px;background:rgba(170,170,190,.13);border-radius:4px;overflow:hidden}.settlement-shift b{position:absolute;height:100%;display:grid;place-items:center;color:#16191e;font-size:.8rem}.settlement-portrait{max-width:320px;float:right;margin:0 0 1rem 1rem}.settlement-org-branches{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:650px){.settlement-phases,.settlement-legend,.settlement-org-branches{grid-template-columns:1fr 1fr}.settlement-chart>div{font-size:.72rem;padding:0}.settlement-portrait{float:none;margin:0 0 1rem;max-width:100%}}@media(max-width:380px){.settlement-phases,.settlement-legend{grid-template-columns:1fr}}
+
+/* Responsive layout v2 — keep the desktop interface, reflow the full site on
+   tablets and phones. Match the breakpoint in navigation.js (1024px). */
+@media screen {
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  #layout { width:100%; min-width:0; }
+  body > header { width:100%; max-width:100%; min-width:0; }
+  body > header .brand { flex:1 1 auto; min-width:0; }
+  body > header .brand a { flex:0 1 auto; min-width:0; max-width:100%; }
+  body > header .brand img { display:block; max-width:100%; height:auto; }
+  body > header .brand small { flex:0 1 auto; min-width:0; overflow-wrap:anywhere; }
+  body > header .toolbar { flex:0 0 auto; min-width:0; align-items:center; }
+  #layout > #side, #layout > main { min-width:0; max-width:100%; }
+  #side { overflow-x:hidden; }
+  #main :where(section,article,div,figure,nav,form,fieldset,details,dl,ol,ul) { min-width:0; max-width:100%; }
+  #main :where(img,video,svg,canvas,iframe,object) { max-width:100%; }
+  #main :where(p,li,dt,dd,figcaption,a,summary,label,th,td,pre,code) { overflow-wrap:anywhere; }
+  #main pre { max-width:100%; overflow:auto; white-space:pre-wrap; }
+  #main :where(.hero,.game-feature,.game-role-grid,.game-role,.game-steps,.two,.geo-grid,.geo-orbit,.geography-preview,.exec-columns,.site-topic-grid,.tech-hero,.tech-feature,.tech-pair,.tech-grid,.tech-process,.design-doctrine-grid,.design-legend,.settlement-org-branches,.settlement-phases,.settlement-estimates) > * { min-width:0; }
+  #main :where(.geo-table-wrap,.suit-table-wrap,.settlement-table,.design-table-wrap,.dr-table-region) { max-width:100%; min-width:0; overflow-x:auto; overscroll-behavior-inline:contain; }
+  #main :where(.geo-table-wrap,.suit-table-wrap,.settlement-table,.design-table-wrap,.dr-table-region):focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+  #main :where(.game-jump,.mission-actions,.footer-nav,.atlas-exports,.chemistry-exports,.meta) { flex-wrap:wrap; min-width:0; max-width:100%; }
+  #main :where(.action-link,.game-jump a,.footer-nav a) { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+  #main .nav-breadcrumb > * { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+  #main .geo-figure svg { display:block; width:100%; height:auto; }
+  #main .geo-figure img, #main .game-wide { height:auto; max-width:100%; }
+}
+
+/* The sidebar becomes an in-flow disclosure, never a panel laid over the hero. */
+@media screen and (max-width:1024px) {
+  :root { --header-height:68px; }
+  body { background-attachment:scroll; font-size:15px; line-height:1.6; }
+  body > header {
+    display:grid; grid-template-columns:minmax(0,1fr) auto auto; grid-template-areas:"brand menu tools";
+    align-items:center; position:relative; top:auto; min-height:var(--header-height); height:auto;
+    gap:10px; padding:12px max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left));
+  }
+  body > header .brand { grid-area:brand; margin:0; width:100%; gap:0; }
+  body > header .brand a { display:block; width:min(100%,260px); }
+  body > header .brand img { width:100%; height:auto; }
+  body > header .brand small { display:none; }
+  body > header #mobileNav {
+    grid-area:menu; display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    width:auto; min-width:0; min-height:44px; margin:0; padding:9px 12px!important;
+    font:700 11px/1.35 var(--title-font)!important; white-space:normal; text-align:center;
+  }
+  body > header #mobileNav::after { content:""; flex:0 0 7px; width:7px; height:7px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .18s ease; }
+  body > header #mobileNav[aria-expanded="true"] { background:var(--selected); color:var(--green); }
+  body > header #mobileNav[aria-expanded="true"]::after { transform:rotate(225deg) translateY(-2px); }
+  body > header .toolbar { grid-area:tools; justify-content:flex-end; flex-wrap:nowrap; gap:6px; width:auto; margin:0; }
+  body > header .toolbar > button { min-height:44px; min-width:44px; width:auto; padding:8px 11px!important; font-size:11px!important; white-space:nowrap; }
+  body > header .toolbar > .onyx-settings-button { width:44px; height:44px; padding:8px!important; }
+  #layout { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:12px; padding:12px max(12px,env(safe-area-inset-right)) 30px max(12px,env(safe-area-inset-left)); min-height:0; }
+  #layout > #side { position:static; top:auto; inset:auto; width:100%; max-height:56vh; max-height:56dvh; margin:0; padding:12px; overflow:auto; overscroll-behavior:contain; align-self:start; }
+  #layout > #side.hide-mobile { display:none!important; }
+  #layout > main.content { width:100%; margin:0 auto; padding:4px 0 24px; align-self:start; }
+  #side .nav-catalogue-group > summary,#side .nav-local-branch > summary,#side .nav-role-legend > summary,#side .navbtn,#side .actbtn { min-height:44px; }
+  #side .nav-search { min-height:44px; font-size:16px; }
+  #side .nav-catalogue-list .navbtn,#side .nav-local-list .nav-section-link { font-size:14px; line-height:1.4; padding-block:10px; }
+  #side .nav-catalogue-list .nav-group-label { font-size:14px; }
+  #main .nav-auto-anchor,#main section[id],#main .geo-section { scroll-margin-top:12px; }
+  #main h1 { font-size:clamp(25px,4.5vw,42px); line-height:1.16; margin:6px 0 14px; overflow-wrap:anywhere; text-wrap:balance; }
+  #main h2 { font-size:clamp(18px,2.9vw,24px); line-height:1.27; overflow-wrap:anywhere; text-wrap:pretty; }
+  #main h3 { font-size:clamp(15px,2.3vw,17px); line-height:1.4; }
+  #main .lead { font-size:clamp(14px,2.1vw,16px); line-height:1.6; }
+  #main .crumb { font-size:clamp(10px,1.65vw,12px); line-height:1.5; gap:4px; margin-bottom:12px; }
+  #main .section,#main .exec { padding:clamp(14px,2.7vw,24px); margin:14px 0 18px; }
+  #main .section > h2,#main .exec > h2 { padding-bottom:10px; }
+  #main .game-feature { grid-template-columns:minmax(0,1fr); gap:16px; }
+  #main .game-jump,#main .mission-actions { gap:8px; margin-block:16px; }
+  #main .action-link,#main .game-jump a,#main .footer-nav a { min-height:44px; max-width:100%; padding:10px 12px; display:inline-flex; align-items:center; justify-content:center; }
+  #main .act-choices .action-link { align-items:flex-start; }
+  #main :is(.hero,.two,.geo-orbit) { grid-template-columns:minmax(0,1fr); gap:16px; }
+  #main .design-record-date { font-size:.86rem; }
+  #main.design-record .design-section { font-size:inherit; }
+  #main :where(.atlas-toolbar,.atlas-main,.atlas-inspector,.atlas-groups,.cutaway-layout,.suit-layout,.fauna-model-layout,.chem-body) > * { min-width:0; }
+  #main .geo-figure figcaption,#main .game-caption,#main .art-caption { line-height:1.5; }
+}
+
+/* Phone: logo and tools above one full-width navigation control. */
+@media screen and (max-width:560px) {
+  :root { --header-height:108px; }
+  body > header {
+    grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"brand tools" "menu menu";
+    gap:8px 10px; padding-block:9px; min-height:0;
+  }
+  body > header .brand a { width:min(100%,255px); }
+  body > header #mobileNav { width:100%; justify-content:space-between; min-height:44px; padding-inline:14px!important; font-size:12px!important; }
+  body > header .toolbar > button { padding-inline:9px!important; font-size:10px!important; }
+  body > header .toolbar > .onyx-settings-button { padding:8px!important; }
+  #layout { gap:10px; padding-top:10px; padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right)); }
+  #layout > main.content { font-size:clamp(14px,3.65vw,15px); line-height:1.6; padding-top:3px; }
+  #main h1 { font-size:clamp(22px,5.8vw,30px); line-height:1.17; }
+  #main h2 { font-size:clamp(17px,4.5vw,21px); line-height:1.3; }
+  #main h3 { font-size:clamp(14px,3.8vw,16px); line-height:1.4; }
+  #main .lead { font-size:clamp(14px,3.65vw,15px); }
+  #main .crumb { font-size:10px; }
+  #main .section,#main .exec,#main .site-topic-card { padding:clamp(12px,3.4vw,16px); }
+  #main :where(p,li,dd,dt,figcaption,summary) { line-height:1.6; }
+  #main :where(.geo-figure figcaption,.game-caption,.art-caption,.note,.geo-mini,.design-record-date,.design-doctrine figcaption) { font-size:12px; }
+  #main .section :where(ol,ul) { padding-inline-start:18px; }
+  #main .section :where(ol,ul)[class] { max-width:100%; }
+  #main figure { margin-inline:0; }
+  #main .game-role-grid,#main .game-role,#main .game-steps,#main .geo-grid,#main .exec-columns,#main .geography-preview,#main .site-topic-grid,#main .act-choices,#main .design-doctrine-grid,#main .design-legend,
+  #main .technology-page .tech-pair,#main.technology-page .tech-hero,#main.technology-page .tech-feature,#main.technology-page .tech-pair,#main.technology-page .tech-grid,#main.technology-page .tech-process {
+    grid-template-columns:minmax(0,1fr); gap:12px;
+  }
+  #main .game-role img,#main .game-role .role-art { width:100%; height:auto; min-height:0; aspect-ratio:4/3; object-fit:cover; object-position:center 25%; }
+  #main .game-role-body,#main .game-step,#main .geo-card { padding:14px; }
+  #main .game-role-body p,#main .game-step p,#main .exec li { font-size:inherit; }
+  #main .geography-preview img { width:100%; height:auto; min-height:0; max-height:none; aspect-ratio:16/9; object-fit:cover; }
+  #main .geography-preview > div { padding:0 14px 16px; }
+  #main .footer-nav > * { max-width:100%; flex:1 1 100%; }
+  #main .mission-actions > *,#main .game-jump > a { flex:1 1 140px; }
+  #main .design-review-list li { grid-template-columns:minmax(0,1fr); gap:.4rem; }
+  #main .design-review-list .design-status { justify-self:start; }
+  #main .settlement-phases,#main .settlement-estimates,#main .settlement-legend { grid-template-columns:minmax(0,1fr); }
+  #main .settlement-org-branches { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #main .settlement-org-branches > div { padding:.7rem .4rem; overflow-wrap:anywhere; }
+  #main .settlement-chart > div { font-size:clamp(.6rem,2.5vw,.75rem); padding:0; }
+  #main .settlement-shift-times { margin-left:0; gap:.25rem; font-size:.7rem; flex-wrap:wrap; }
+  #main .settlement-shift { grid-template-columns:minmax(0,1fr); }
+  #main .settlement-portrait { float:none; max-width:100%; margin:0 0 1rem; }
+  #main input:not([type=checkbox]):not([type=radio]):not([type=range]),#main select,#main textarea { font-size:16px; }
+  #main .tech-feature.reverse figure { order:0; }
+  #main .design-status { white-space:normal; max-width:100%; font-size:.75rem; }
+}
+
+/* Use the original hero artwork as a separate responsive image, not an
+   oversized background fighting the navigation or text, on narrow screens. */
+@media screen and (max-width:700px) {
+  #main .game-hero { display:flex; flex-direction:column; align-items:stretch; min-height:0; height:auto; padding:0; gap:0; isolation:isolate; }
+  #main .game-hero::before { display:none; }
+  #main .game-hero > img { position:relative; inset:auto; z-index:auto; display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:center; border-bottom:1px solid var(--line); }
+  #main .game-hero > div { width:100%; max-width:100%; padding:clamp(14px,4vw,22px); }
+  #main .game-hero h1 { font-size:clamp(19px,5.3vw,36px); line-height:1.15; letter-spacing:0; margin:9px 0 12px; overflow-wrap:anywhere; }
+  #main .game-hero h2 { font-size:clamp(16px,3.8vw,21px); line-height:1.35; }
+  #main .game-hero .lead { max-width:100%; margin:12px 0 0; font-size:clamp(14px,3.6vw,15px); }
+  #main .game-hero .eyebrow { font-size:11px; }
+  #main.technology-page .tech-hero,#main.technology-page .tech-feature,#main.technology-page .tech-material-layout { grid-template-columns:minmax(0,1fr); gap:14px; }
+  #main.technology-page .tech-feature.reverse figure { order:0; }
+}
+
+/* Plain reference tables become accessible labeled rows instead of forcing
+   phone users to swipe across a table. Complex diagrams/tables keep a local
+   scroll area, never a page-wide scrollbar. Navigation.js adds the labels. */
+@media screen and (max-width:650px) {
+  #main table.dr-mobile-stack {
+    display:block!important; width:100%!important; min-width:0!important; max-width:100%!important;
+    table-layout:auto!important; border:0; border-collapse:separate; font-size:inherit; line-height:1.5;
+  }
+  #main table.dr-mobile-stack > thead { position:absolute; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden; clip:rect(0,0,0,0); clip-path:inset(50%); white-space:nowrap; border:0; }
+  #main table.dr-mobile-stack > tbody { display:grid; width:100%; min-width:0; max-width:100%; gap:10px; }
+  #main table.dr-mobile-stack > tbody > tr {
+    display:grid; grid-template-columns:minmax(0,1fr); width:100%; min-width:0; max-width:100%;
+    padding:10px 12px; border:1px solid var(--line); background:var(--panel); border-radius:4px;
+  }
+  #main table.dr-mobile-stack > tbody > tr > :is(th,td) {
+    display:block!important; width:100%!important; min-width:0!important; max-width:100%!important;
+    padding:8px 0!important; border:0; border-bottom:1px solid var(--line); text-align:left!important;
+    font-size:inherit; line-height:1.55; font-weight:400; background:transparent; white-space:normal;
+  }
+  #main table.dr-mobile-stack > tbody > tr > :is(th,td):first-child { padding-top:0!important; font-weight:700; color:var(--text); }
+  #main table.dr-mobile-stack > tbody > tr > :is(th,td):last-child { padding-bottom:0!important; border-bottom:0; }
+  #main table.dr-mobile-stack > tbody > tr > :is(th,td)::before {
+    content:attr(data-mobile-label); display:block; color:var(--muted); font:600 11px/1.35 system-ui,sans-serif; margin-bottom:4px; white-space:normal;
+  }
+  #main .dr-stacked-wrapper { padding:0; border:0; overflow:visible; }
+  #main :where(.geo-table-wrap,.suit-table-wrap,.settlement-table,.design-table-wrap,.dr-table-region):not(.dr-stacked-wrapper) { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  #main .chemistry-table { width:100%; max-width:100%; }
+  #main .chemistry-table :is(td,th) { overflow-wrap:anywhere; }
+  #main .atlas-stage,#main .cutaway-stage,#main .suit-stage,#main .fauna-stage { max-width:100%; }
+  #main :where(.cutaway-layout,.suit-layout,.fauna-model-layout) { grid-template-columns:minmax(0,1fr); }
+}
+@media screen and (max-width:370px) {
+  body > header { gap:7px; padding-inline:8px; }
+  #layout { padding-inline:8px; }
+  #main .section,#main .exec { padding:11px; }
+  #main .settlement-org-branches { grid-template-columns:minmax(0,1fr); }
+}
+@media screen and (prefers-reduced-motion:reduce) {
+  body > header #mobileNav::after { transition:none; }
+}
+/* Prevent decorative paint/rounded fractional viewport edges from creating a
+   horizontal document scrollbar. Data tables above retain their own scrolling. */
+@media screen and (max-width:1024px) {
+  @supports (overflow:clip) { body { overflow-x:clip; } }
+}
