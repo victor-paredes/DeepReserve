@@ -4,6 +4,8 @@
 
 [Open the interactive Onyx Atmospheric Atlas](https://victor-paredes.github.io/DeepReserve/pages/onyx-layers.html) · [Fauna / Veil Drifters](https://victor-paredes.github.io/DeepReserve/pages/fauna-veil-drifters.html) · [Fauna / Whorl Grazer](https://victor-paredes.github.io/DeepReserve/pages/fauna-whorl-grazer.html) · [Technology](https://victor-paredes.github.io/DeepReserve/pages/technology.html) · [Outrider suit](https://victor-paredes.github.io/DeepReserve/pages/technology-suits.html#outrider-suit)
 
+[Mobile HQ & Citadel combat doctrines — living design record](https://victor-paredes.github.io/DeepReserve/pages/overview-combat-doctrines.html) (accepted direction, provisional ideas and review queue).
+
 Open index.html in Safari or Chrome, or deploy the folder contents to your static website host. No build process is needed.
 
 Content is ordinary HTML. Major subsections are individual pages, with in-page anchors for deeper topics and compatibility redirects from former section URLs:

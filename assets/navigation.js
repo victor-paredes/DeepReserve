@@ -104,7 +104,12 @@
           {
             "path": "pages/overview-game-combat.html",
             "title": "Combat & security",
-            "aliases": ""
+            "aliases": "tactics tactical control strategy skirmish"
+          },
+          {
+            "path": "pages/overview-combat-doctrines.html",
+            "title": "Mobile HQ & Citadel combat doctrines",
+            "aliases": "fleet warfare expeditionary modular attachments configuration conversion variants carrier bastion arsenal tender disruption orbital strike ion cannon force field forcefield shield Vantage polyhedral translucent dock docking undocked construction repair medical power drones pillboxes compatibility permanent reversible salvage balance revisit provisional accepted"
           },
           {
             "path": "pages/overview-game-stakeholders.html",
@@ -872,7 +877,7 @@
   }
 ];
   const current=document.body.dataset.page || "index.html";
-  const PAGE_REVISION="settlement-1";
+  const PAGE_REVISION="doctrines-1";
   try{const clean=new URL(location.href);if(clean.searchParams.has("__onyx_nav")){clean.searchParams.delete("__onyx_nav");history.replaceState(history.state,"",clean.href);}}catch{}
   const navKey="deep-reserve-nav-v4:"+siteRoot.href;
   const navState=new Set();
