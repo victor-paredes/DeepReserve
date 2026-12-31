@@ -48,9 +48,9 @@ details.chapter[open]>.missionlist{margin-bottom:8px}
 /* Deep Reserve — Age of Onyx game-interface theme.
    The original layout and content remain the shared foundation for all pages. */
 @font-face{font-family:"Moga";src:url("moga-regular.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Onyx";src:url("onyx-regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Onyx";src:url("onyx-bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
-@font-face{font-family:"Reserve Display";src:url("display-extra-wide.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Onyx";src:url("onyx-regular-v5.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Onyx";src:url("onyx-bold-v5.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"Reserve Display";src:url("display-regular-v1.2.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
 :root{
   --bg:#090f1b;--panel:rgba(12,23,39,.92);--ink:#080f19;
   --line:#365579;--text:#dce7f4;--muted:#a0b4cd;--green:#b8ed79;--accent:#e1b17f;
@@ -601,3 +601,6 @@ body.nav-page-leaving main.content{animation:onyx-main-exit var(--onyx-content-e
 @media screen and (max-width:1024px) {
   @supports (overflow:clip) { body { overflow-x:clip; } }
 }
+
+/* Use the spacing and contextual kerning supplied by the updated fonts. */
+body{font-kerning:normal;font-feature-settings:"kern" 1;}
