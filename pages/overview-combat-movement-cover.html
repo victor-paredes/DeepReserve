@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Deep Reserve combat mechanics: movement recovery, defensive posture, directional cover and parity between manual and automated orders.">
+  <title>Movement recovery, posture &amp; cover — Deep Reserve</title>
+  <link rel="stylesheet" href="../assets/site.css?v=responsive-2">
+  <link rel="stylesheet" href="../assets/design-status.css?v=1">
+  <link rel="stylesheet" href="../assets/combat-mechanics.css?v=1">
+</head>
+<body data-page="pages/overview-combat-movement-cover.html" data-chapter="">
+  <header>
+    <div class="brand">DEEP RESERVE<small>GAME OVERVIEW · ONYX CAMPAIGN</small></div>
+    <button type="button" id="mobileNav" aria-controls="side" aria-expanded="true">Navigation</button>
+    <div class="toolbar"><button type="button" id="print">Print</button></div>
+  </header>
+  <div id="layout">
+    <aside id="side" aria-label="Site navigation"></aside>
+    <main class="content design-record" id="main" tabindex="-1">
+      <div class="crumb"><a href="overview-game-combat.html" data-page-parent>Deep Reserve / Combat &amp; security</a></div>
+      <h1 class="geo-title">Movement recovery, posture &amp; cover</h1>
+      <p class="lead">Combat effectiveness is determined by the unit's physical condition, position and surroundings. Repeated commands do not accelerate recovery or bypass the simulation.</p>
+      <p class="design-record-date">Living design record · 30 December 2026 · Combat mechanics</p>
+      <div class="design-legend" aria-label="Design status legend">
+        <div><span class="design-status design-status--accepted">Accepted direction</span><span>Agreed gameplay mechanics.</span></div>
+        <div><span class="design-status design-status--proposal">Provisional</span><span>Illustrative model or implementation candidate.</span></div>
+        <div><span class="design-status design-status--revisit">Revisit</span><span>Parameters and implementation to test.</span></div>
+      </div>
+      <section class="section game-block design-section" id="movement-recovery" data-nav-section>
+        <h2>Movement recovery</h2>
+        <p><span class="design-status design-status--accepted">Accepted direction</span> Every unit tracks elapsed simulation time since its last significant movement. Movement reduces accuracy; normal unit accuracy is recovered only after the applicable period of uninterrupted stationary time. Any further movement interrupts recovery. Clicking faster, issuing stop orders repeatedly or switching commands never shortens that physical interval.</p>
+        <p>Normal accuracy is a unit-specific capability rather than a universal value. The duration and severity of recovery may vary by unit, equipment, stabilization and personnel condition. The time unit is not prescribed; milliseconds, seconds or simulation ticks are implementation choices.</p>
+        <div class="design-callout combat-demo" data-nav-ignore>
+          <h3>Movement recovery model</h3>
+          <p class="game-caption">Illustrative continuous recovery curve. Test values are not finalized game statistics.</p>
+          <div class="combat-control-grid">
+            <label class="onyx-field"><span class="onyx-field-label">Normal accuracy <output id="base-value">75%</output></span><input id="base-accuracy" type="range" min="30" max="95" step="5" value="75"></label>
+            <label class="onyx-field"><span class="onyx-field-label">Recovery duration <output id="duration-value">3.0 s</output></span><input id="recovery-duration" type="range" min=".5" max="6" step=".5" value="3"></label>
+            <label class="onyx-field"><span class="onyx-field-label">Time since movement <output id="elapsed-value">1.0 s</output></span><input id="elapsed-time" type="range" min="0" max="6" step=".1" value="1"></label>
+          </div>
+          <div class="combat-plot"><canvas id="recovery-chart" width="700" height="265" role="img" aria-label="Illustrative accuracy recovery curve"></canvas></div>
+          <div class="combat-demo-result"><span>Effective accuracy</span><strong id="effective-accuracy">43%</strong><span id="recovery-state">Recovering</span></div>
+          <button type="button" class="onyx-button" id="simulate-movement">Simulate new movement</button>
+        </div>
+      </section>
+      <section class="section game-block design-section" id="defensive-posture" data-nav-section>
+        <h2>Defensive posture</h2>
+        <p><span class="design-status design-status--accepted">Accepted direction</span> Hunkering down is a persistent stationary combat posture. Once the unit has settled it operates at its normal accuracy, according to its attributes. The posture is not a temporary ability that must be repeatedly activated, nor does selecting it erase an existing recovery period.</p>
+        <div class="geo-table-wrap design-table-wrap"><table class="design-table"><thead><tr><th scope="col">State</th><th scope="col">Accuracy and protection</th></tr></thead><tbody>
+          <tr><th scope="row">Moving</th><td>Movement-related accuracy reduction is active.</td></tr>
+          <tr><th scope="row">Stationary</th><td>Uninterrupted recovery restores inherited normal accuracy.</td></tr>
+          <tr><th scope="row">Hunkered down</th><td>Maintains the settled defensive posture and normal unit accuracy when recovered; no automatic physical cover bonus.</td></tr>
+          <tr><th scope="row">Behind cover</th><td>Separate directional protection derived from the intervening obstacle, independent of posture.</td></tr>
+        </tbody></table></div>
+        <p>Manual orders and standing combat policies can request the same posture; both use identical state transitions and effectiveness. Changing a posture or policy remains available at any time, subject to physical execution.</p>
+      </section>
+      <section class="section game-block design-section" id="directional-cover" data-nav-section>
+        <h2>Directional cover</h2>
+        <p><span class="design-status design-status--accepted">Accepted direction</span> Cover reduces the opponent's effective accuracy against a unit only when the opponent is on the obstructed side of the cover. Protection is evaluated from the relationship between the source, the target and an intervening physical object; it is not a blanket defensive modifier granted merely for standing near an object.</p>
+        <p>A change in the direction of incoming fire can change the protection provided by the same obstacle. Hunkering down and cover remain independent conditions. Height, geometry, material, integrity and the amount of exposed target are candidates for determining effectiveness.</p>
+        <div class="design-callout combat-demo" data-nav-ignore>
+          <h3>Directional cover demonstration</h3>
+          <p class="game-caption">Move the opposing unit around the defender. The diagram models a single abstract barrier; the resulting protection is illustrative, not a balance value.</p>
+          <label class="onyx-field"><span class="onyx-field-label">Direction <output id="cover-angle-value">180°</output></span><input id="cover-angle" type="range" min="0" max="360" step="5" value="180"></label>
+          <div class="combat-plot"><canvas id="cover-chart" width="700" height="340" role="img" aria-label="Top-down directional cover relationship"></canvas></div>
+          <div class="combat-demo-result"><span>Cover state</span><strong id="cover-state">Protected</strong><span id="cover-description">Barrier intersects the line of fire.</span></div>
+        </div>
+      </section>
+      <section class="section game-block design-section" id="execution-parity" data-nav-section>
+        <h2>Manual and automated execution</h2>
+        <p><span class="design-status design-status--accepted">Accepted direction</span> Players may micromanage or establish standing orders, but neither control method intrinsically improves accuracy, movement, recovery, response speed or protection. Both drive the same physical state machine. The quality of decisions determines outcomes, not input frequency.</p>
+        <div class="design-callout"><h3>Core rule</h3><p>Command frequency must never circumvent physical simulation. Repeated movement and firing commands cannot cancel aiming recovery, create artificial accuracy bonuses or bypass positional limitations.</p></div>
+        <p><span class="design-status design-status--revisit">Revisit</span> Test recovery durations, movement thresholds, accuracy curve shape, posture transitions, equipment distinctions and partial cover evaluation in a dedicated combat test map. The diagrams are conceptual demonstrations, not final numerical specifications.</p>
+      </section>
+      <div class="game-jump" data-nav-ignore><a href="overview-game-combat.html">Combat &amp; security</a><a href="overview-combat-doctrines.html">Mobile HQ &amp; Citadel combat doctrines</a></div>
+    </main>
+  </div>
+  <script src="../assets/navigation.js?v=responsive-2"></script>
+  <script src="../assets/scroll.js"></script>
+  <script src="../assets/combat-mechanics.js?v=1"></script>
+</body>
+</html>

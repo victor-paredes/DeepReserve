@@ -102,14 +102,24 @@
             "aliases": "population civilians families children employees workforce hiring recruitment staffing shifts accommodation family reunification terraforming"
           },
           {
-            "path": "pages/overview-game-combat.html",
-            "title": "Combat & security",
-            "aliases": "tactics tactical control strategy skirmish"
-          },
-          {
-            "path": "pages/overview-combat-doctrines.html",
-            "title": "Mobile HQ & Citadel combat doctrines",
-            "aliases": "fleet warfare expeditionary modular attachments configuration conversion variants carrier bastion arsenal tender disruption orbital strike ion cannon force field forcefield shield Vantage polyhedral translucent dock docking undocked construction repair medical power drones pillboxes compatibility permanent reversible salvage balance revisit provisional accepted"
+            "title": "Combat mechanics",
+            "items": [
+              {
+                "path": "pages/overview-game-combat.html",
+                "title": "Combat & security",
+                "aliases": "tactics tactical control strategy skirmish"
+              },
+              {
+                "path": "pages/overview-combat-movement-cover.html",
+                "title": "Movement recovery, posture & cover",
+                "aliases": "accuracy aiming stability movement recovery hunker down defensive posture directional cover line of sight stutter stepping kiting manual automation"
+              },
+              {
+                "path": "pages/overview-combat-doctrines.html",
+                "title": "Mobile HQ & Citadel combat doctrines",
+                "aliases": "fleet warfare expeditionary modular attachments configuration conversion variants carrier bastion arsenal tender disruption orbital strike ion cannon force field forcefield shield Vantage polyhedral translucent dock docking undocked construction repair medical power drones pillboxes compatibility permanent reversible salvage balance revisit provisional accepted"
+              }
+            ]
           },
           {
             "path": "pages/overview-game-stakeholders.html",
