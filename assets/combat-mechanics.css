@@ -1,0 +1,12 @@
+/* Page-specific layout for combat demonstrations; shared site and design-record UI provide all typography, colors and navigation. */
+.combat-control-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.combat-demo .onyx-field{display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.combat-demo .onyx-field-label{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem}
+.combat-demo output{color:var(--green);font-variant-numeric:tabular-nums}
+.combat-demo input[type=range]{width:100%;margin:.25rem 0;accent-color:var(--green)}
+.combat-plot{margin:1rem 0;border:1px solid var(--line);border-radius:5px;background:var(--panel);overflow:hidden}
+.combat-plot canvas{display:block;width:100%;height:auto}
+.combat-demo-result{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;padding:.65rem 0;color:var(--muted)}
+.combat-demo-result strong{color:var(--green);font-size:1.25rem}
+.combat-demo-result strong.is-exposed{color:#ce7866}
+@media(max-width:720px){.combat-control-grid{grid-template-columns:1fr;gap:.65rem}}
